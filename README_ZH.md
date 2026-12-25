@@ -16,6 +16,23 @@
 
 ---
 
+## 📊 榜单总览（`Overall → Protein → RNA → Molecule`）
+
+<p align="center">
+  <img src="assets/bdfe_leaderboard_overall.png" alt="BDFE Overall 总榜" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/bdfe_leaderboard_protein.png" alt="BDFE Protein 蛋白设计榜单" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/bdfe_leaderboard_rna.png" alt="BDFE RNA 设计榜单" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/bdfe_leaderboard_molecule.png" alt="BDFE Small-Molecule 小分子设计榜单" width="100%" />
+</p>
+
+---
+
 ## ✨ 为什么需要 BDFE？
 
 一个模型生成的蛋白骨架可以把不连续三维基序（motif）贴合到 **0.094 Å** 的亚埃精度，但经结构预测模型从头重折后，整体骨架却漂移了 **6.88 Å**。**BDFE** 是首个在统一 2026 时间切分数据集（**449 个独立 2026 PDB 结构 + 90 个从头设计规格，共 539 个目标**）上，横跨 **蛋白质、RNA、DNA、小分子** 四大类，公平对比 **10 个前沿大模型（单轮无工具 / 离线 Harbor 代码智能体）** 与 **28 个领域专家模型** 的三维设计评测基准。
@@ -117,21 +134,6 @@ bdfe report --run ./runs/my-model-a0 --run ./runs/my-model-a1 --views scoreboard
 ---
 
 ## 📊 全赛道总榜与「从局部到全局」分数梯度
-
-### 全模型与四大维度榜单总览（`Overall → Protein → RNA → Molecule`）
-
-<p align="center">
-  <img src="assets/bdfe_leaderboard_overall.png" alt="BDFE Overall 总榜" width="100%" />
-</p>
-<p align="center">
-  <img src="assets/bdfe_leaderboard_protein.png" alt="BDFE Protein 蛋白设计榜单" width="100%" />
-</p>
-<p align="center">
-  <img src="assets/bdfe_leaderboard_rna.png" alt="BDFE RNA 设计榜单" width="100%" />
-</p>
-<p align="center">
-  <img src="assets/bdfe_leaderboard_molecule.png" alt="BDFE Small-Molecule 小分子设计榜单" width="100%" />
-</p>
 
 ### 多赛道核心得分（机会校正后 %，`BDFE-v3.0-hardened`）
 

@@ -16,6 +16,23 @@
 
 ---
 
+## 📊 Leaderboard Overview (`Overall → Protein → RNA → Molecule`)
+
+<p align="center">
+  <img src="assets/bdfe_leaderboard_overall.png" alt="BDFE Overall BDFE@1 Leaderboard" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/bdfe_leaderboard_protein.png" alt="BDFE Protein Design Leaderboard" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/bdfe_leaderboard_rna.png" alt="BDFE RNA Design Leaderboard" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/bdfe_leaderboard_molecule.png" alt="BDFE Small-Molecule Design Leaderboard" width="100%" />
+</p>
+
+---
+
 ## ✨ Why BDFE?
 
 A designed protein backbone can satisfy a discontinuous 3D motif to **0.094 Å** yet fold into an unrelated structure **6.88 Å** away once verified by a structure predictor. **BDFE** is the first unified benchmark evaluating **10 frontier models**, **air-gapped Harbor coding agents**, and **28 pre-2026 domain specialists** across **539 targets** (449 distinct 2026 PDB structures + 90 de novo structural specifications) spanning **proteins, RNA, DNA, and small molecules**.
@@ -117,21 +134,6 @@ bdfe report --run ./runs/my-model-a0 --run ./runs/my-model-a1 --views scoreboard
 ---
 
 ## 📊 Multi-Track Leaderboard & Local → Global Progression
-
-### Benchmark Results Across All Models & Modalities (`Overall → Protein → RNA → Molecule`)
-
-<p align="center">
-  <img src="assets/bdfe_leaderboard_overall.png" alt="BDFE Overall BDFE@1 Leaderboard" width="100%" />
-</p>
-<p align="center">
-  <img src="assets/bdfe_leaderboard_protein.png" alt="BDFE Protein Design Leaderboard" width="100%" />
-</p>
-<p align="center">
-  <img src="assets/bdfe_leaderboard_rna.png" alt="BDFE RNA Design Leaderboard" width="100%" />
-</p>
-<p align="center">
-  <img src="assets/bdfe_leaderboard_molecule.png" alt="BDFE Small-Molecule Design Leaderboard" width="100%" />
-</p>
 
 ### Official Multi-Track Summary (Chance-Corrected %, `BDFE-v3.0-hardened`)
 
