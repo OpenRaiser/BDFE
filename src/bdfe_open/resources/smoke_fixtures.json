@@ -1,0 +1,129 @@
+{
+  "description": "Synthetic CPU-only smoke fixtures for BDFE-open CLI verification (zero GPU/weights required).",
+  "targets": {
+    "M3": [
+      {
+        "task_id": "M3",
+        "target_id": "SYNTH_M3_001",
+        "duplex_length_bp": 12,
+        "design_window_1based": [
+          4,
+          9
+        ],
+        "design_window_length_bp": 6,
+        "both_strands_masked_in_window": true,
+        "minimal_pdb": "ATOM      1  P   DN  A   1       0.000   0.000   0.000  1.00  0.00           P"
+      },
+      {
+        "task_id": "M3",
+        "target_id": "SYNTH_M3_002",
+        "duplex_length_bp": 12,
+        "design_window_1based": [
+          4,
+          9
+        ],
+        "design_window_length_bp": 6,
+        "both_strands_masked_in_window": true,
+        "minimal_pdb": "ATOM      1  P   DN  A   1       0.000   0.000   0.000  1.00  0.00           P"
+      }
+    ],
+    "M1": [
+      {
+        "task_id": "M1",
+        "target_id": "SYNTH_M1_001",
+        "length": 20,
+        "minimal_pdb": "ATOM      1  N   UNK A   1       0.000   0.000   0.000  1.00  0.00           N"
+      }
+    ],
+    "M7": [
+      {
+        "task_id": "M7",
+        "target_id": "SYNTH_M7_001",
+        "motif_len": 4,
+        "segment_lengths": [
+          2,
+          2
+        ],
+        "length_range": [
+          20,
+          40
+        ],
+        "minimal_pdb": "ATOM      1  CA  ALA A   1       0.000   0.000   0.000  1.00  0.00           C"
+      }
+    ]
+  },
+  "private_refs": {
+    "M3": [
+      {
+        "target_id": "SYNTH_M3_001",
+        "native_window_sense_seq": "ACGTAC"
+      },
+      {
+        "target_id": "SYNTH_M3_002",
+        "native_window_sense_seq": "TTGGCC"
+      }
+    ]
+  },
+  "predictions": [
+    {
+      "track": "A0",
+      "model": "demo-model",
+      "task_id": "M3",
+      "variant": "main",
+      "target_id": "SYNTH_M3_001",
+      "sample_idx": 0,
+      "ok": true,
+      "text": "{\"window_sequence\": \"ACGTAC\"}"
+    },
+    {
+      "track": "A0",
+      "model": "demo-model",
+      "task_id": "M3",
+      "variant": "main",
+      "target_id": "SYNTH_M3_002",
+      "sample_idx": 0,
+      "ok": true,
+      "text": "```json\n{\"window_sequence\": \"AAAAAA\"}\n```"
+    },
+    {
+      "track": "A0",
+      "model": "demo-model",
+      "task_id": "M1",
+      "variant": "main",
+      "target_id": "SYNTH_M1_001",
+      "sample_idx": 0,
+      "ok": true,
+      "text": "{\"sequence\": \"ACDEFGHIKLMNPQRSTVWY\"}"
+    },
+    {
+      "track": "A0",
+      "model": "demo-model",
+      "task_id": "M7",
+      "variant": "main",
+      "target_id": "SYNTH_M7_001",
+      "sample_idx": 0,
+      "ok": true,
+      "text": "{\"sequence\": \"ACDEFGHIKLMNPQRSTVWY\", \"motif_placement_1based\": [1,2,10,11], \"pdb\": \"ATOM      1  N   ALA A   1       0.000   0.000   0.000\\nATOM      2  CA  ALA A   1       1.458   0.000   0.000\\nATOM      3  C   ALA A   1       2.009   1.420   0.000\\nATOM      4  O   ALA A   1       1.251   2.390   0.000\\nATOM      5  N   GLY A   2       3.330   1.510   0.000\\nATOM      6  CA  GLY A   2       3.990   2.810   0.000\\nATOM      7  C   GLY A   2       5.500   2.670   0.000\\nATOM      8  O   GLY A   2       6.050   1.580   0.000\"}"
+    }
+  ],
+  "oracle_replay": {
+    "SYNTH_M1_001:0": {
+      "strict_pass": true,
+      "failure_category": null,
+      "metrics": {
+        "esm_scrmsd": 1.12,
+        "esm_tm": 0.91,
+        "esm_plddt": 88.4
+      }
+    },
+    "SYNTH_M7_001:0": {
+      "strict_pass": false,
+      "failure_category": "global_sc_rmsd_fail",
+      "metrics": {
+        "submitted_motif_rmsd": 0.11,
+        "global_ca_rmsd": 6.84,
+        "tm": 0.54
+      }
+    }
+  }
+}

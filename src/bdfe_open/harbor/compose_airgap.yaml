@@ -1,0 +1,4 @@
+# Strict air-gap overlay for Harbor coding-agent containers (zero outbound network access).
+services:
+  main:
+    network_mode: "none"

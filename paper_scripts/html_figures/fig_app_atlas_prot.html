@@ -1,0 +1,200 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  @font-face { font-family: "Termes"; src: url("file:///usr/local/lib64/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "Termes"; src: url("file:///usr/local/lib64/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralBol.ttf"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "Termes"; src: url("file:///usr/local/lib64/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralItalic.ttf"); font-weight: 400; font-style: italic; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; font-family: "Termes", serif; color: #161B22; }
+  .fig { width: 908px; background: #fff; padding: 2px 0; }
+  .task-row { margin-bottom: 12px; }
+  .task-row:last-child { margin-bottom: 0; }
+  .row-bar {
+    display: flex; justify-content: space-between; align-items: baseline;
+    border-bottom: 1.4px solid #CBD5E1; padding: 0 2px 3px 2px; margin-bottom: 6px;
+  }
+  .row-title { font-size: 14.4px; font-weight: 700; color: #0F172A; letter-spacing: 0.01em; }
+  .row-meta { font-size: 12.6px; color: #475569; font-style: italic; }
+  .cards-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; align-items: stretch; }
+  .card {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 2px 2px 3px 2px; background: transparent; border: none;
+  }
+  .card-spec { background: transparent; border: none; }
+  .c-head {
+    display: flex; align-items: center; justify-content: center; gap: 3px;
+    font-size: 12.6px; line-height: 1.15; margin-bottom: 4px; white-space: nowrap;
+  }
+  .ico { width: 12px; height: 12px; object-fit: contain; flex-shrink: 0; }
+  .spec-dot { width: 7px; height: 7px; border-radius: 50%; background: #0B8C7A; display: inline-block; flex-shrink: 0; }
+  .mname { font-weight: 700; color: #0F172A; }
+  .trk { font-size: 11.8px; color: #64748B; }
+  .trk-sp { font-size: 11.8px; color: #0B8C7A; font-weight: 700; }
+  .pill {
+    font-size: 11.8px; font-weight: 700; padding: 0px 4px; border-radius: 3px;
+    margin-left: 2px; line-height: 1.2;
+  }
+  .pill-pass { background: #E3F6EE; color: #0E6B58; }
+  .pill-fail { background: #FCEAE7; color: #B43824; }
+  .img-box {
+    width: 100%; height: 114px; display: flex; align-items: center; justify-content: center;
+    margin: 2px 0 4px 0;
+  }
+  .m3d { max-width: 100%; max-height: 114px; object-fit: contain; display: block; }
+  .m-line1 { font-size: 12.2px; font-weight: 700; color: #1E293B; line-height: 1.22; white-space: nowrap; }
+  .m-line2 { font-size: 12.0px; color: #475569; line-height: 1.2; white-space: nowrap; }
+</style></head><body>
+<div class="fig">
+  <div class="task-row">
+    <div class="row-bar">
+      <span class="row-title">M5 · De Novo Protein Backbone</span>
+      <span class="row-meta">Shared target M5_009 · 78 aa · all-α 3-helix</span>
+    </div>
+    <div class="cards-grid">
+      <div class="card card-spec">
+        <div class="c-head"><span class="spec-dot"></span><span class="mname">RFD-Fold</span> <span class="trk-sp">Spec.</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M5_M5_009_rfd_fold.png" alt="RFD-Fold"></div>
+        <div class="m-line1">scRMSD 0.41 Å · TM 0.98</div>
+        <div class="m-line2">pLDDT 94.3</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/openai.png"><span class="mname">Astra</span> <span class="trk">(A0)</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M5_M5_009_astra.png" alt="Astra"></div>
+        <div class="m-line1">scRMSD 0.96 Å · TM 0.92</div>
+        <div class="m-line2">pLDDT 91.2</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/openai.png"><span class="mname">Sol</span> <span class="trk">(A1)</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M5_M5_009_sol.png" alt="Sol"></div>
+        <div class="m-line1">scRMSD 0.76 Å · TM 0.95</div>
+        <div class="m-line2">pLDDT 86.3</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/moonshot-kimi.png"><span class="mname">Kimi K3.1</span> <span class="trk">(A0)</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M5_M5_009_kimi.png" alt="Kimi"></div>
+        <div class="m-line1">scRMSD 0.95 Å · TM 0.94</div>
+        <div class="m-line2">pLDDT 78.6</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/alibaba-qwen.png"><span class="mname">Qwen4 Max</span> <span class="trk">(A1)</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M5_M5_009_qwen4.png" alt="Qwen4"></div>
+        <div class="m-line1">scRMSD 1.01 Å · TM 0.93</div>
+        <div class="m-line2">pLDDT 85.4</div>
+      </div>
+    </div>
+  </div>
+  <div class="task-row">
+    <div class="row-bar">
+      <span class="row-title">M6 · Flanking-Context Protein Loop</span>
+      <span class="row-meta">Shared 2026 target M6_015 (PDB 9OWR)</span>
+    </div>
+    <div class="cards-grid">
+      <div class="card card-spec">
+        <div class="c-head"><span class="spec-dot"></span><span class="mname">RFD-MPNN</span> <span class="trk-sp">Spec.</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M6_M6_015_rfd_mpnn.png" alt="RFD-MPNN"></div>
+        <div class="m-line1">Ctx 0.36 Å · Loop 0.10 Å</div>
+        <div class="m-line2">pLDDT 93.4</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/openai.png"><span class="mname">Astra</span> <span class="trk">(A1)</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M6_M6_015_astra.png" alt="Astra"></div>
+        <div class="m-line1">Ctx 0.15 Å · Loop 0.07 Å</div>
+        <div class="m-line2">pLDDT 92.7</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/minimax.png"><span class="mname">MiniMax M4</span> <span class="trk">(A1)</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M6_M6_015_minimax.png" alt="MiniMax"></div>
+        <div class="m-line1">Ctx 0.84 Å · Loop 0.31 Å</div>
+        <div class="m-line2">pLDDT 87.3</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/deepseek.png"><span class="mname">DS Flash</span> <span class="trk">(A1)</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M6_M6_015_ds_flash.png" alt="DS Flash"></div>
+        <div class="m-line1">Ctx 0.85 Å · Loop 0.09 Å</div>
+        <div class="m-line2">pLDDT 88.8</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/tencent-hunyuan.png"><span class="mname">HY4</span> <span class="trk">(A1)</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M6_M6_015_hy4.png" alt="HY4"></div>
+        <div class="m-line1">Ctx 0.42 Å · Loop 0.12 Å</div>
+        <div class="m-line2">pLDDT 88.9</div>
+      </div>
+    </div>
+  </div>
+  <div class="task-row">
+    <div class="row-bar">
+      <span class="row-title">M7 · Discontinuous Protein Motif</span>
+      <span class="row-meta">Shared 2026 target M7_022 (PDB 9X7X)</span>
+    </div>
+    <div class="cards-grid">
+      <div class="card card-spec">
+        <div class="c-head"><span class="spec-dot"></span><span class="mname">RFD-MPNN</span> <span class="trk-sp">Spec.</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M7_M7_022_rfd_mpnn.png" alt="RFD-MPNN"></div>
+        <div class="m-line1">Motif 0.38 Å · Glob 0.61 Å</div>
+        <div class="m-line2">TM 0.97 · pLDDT 92.2</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/openai.png"><span class="mname">Astra</span> <span class="trk">(A0)</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M7_M7_022_astra.png" alt="Astra"></div>
+        <div class="m-line1">Motif 1.26 Å · Glob 2.11 Å</div>
+        <div class="m-line2">TM 0.82 · pLDDT 77.8</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/openai.png"><span class="mname">Sol</span> <span class="trk">(A0)</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M7_M7_022_sol.png" alt="Sol"></div>
+        <div class="m-line1">Motif 1.32 Å · Glob 2.70 Å</div>
+        <div class="m-line2">TM 0.66 · pLDDT 84.1</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/zhipu-glm.png"><span class="mname">GLM-5.4</span> <span class="trk">(A1)</span><span class="pill pill-fail">Fail</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M7_M7_022_glm_54.png" alt="GLM-5.4"></div>
+        <div class="m-line1">Motif 3.65 Å · Glob 6.58 Å</div>
+        <div class="m-line2">TM 0.61 · pLDDT 87.4</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/deepseek.png"><span class="mname">DS Flash</span> <span class="trk">(A0)</span><span class="pill pill-fail">Fail</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M7_M7_022_ds_flash.png" alt="DS Flash"></div>
+        <div class="m-line1">Motif 3.11 Å · Glob 70.77 Å</div>
+        <div class="m-line2">TM 0.13 · pLDDT 38.7</div>
+      </div>
+    </div>
+  </div>
+  <div class="task-row">
+    <div class="row-bar">
+      <span class="row-title">M8a · Peptide Binder Co-Design</span>
+      <span class="row-meta">Shared 2026 target M8a_020 (PDB 9X8Z)</span>
+    </div>
+    <div class="cards-grid">
+      <div class="card card-spec">
+        <div class="c-head"><span class="spec-dot"></span><span class="mname">BoltzGen</span> <span class="trk-sp">Spec.</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M8a_M8a_020_boltzgen.png" alt="BoltzGen"></div>
+        <div class="m-line1">ipTM 0.71 · Pose 3.05 Å</div>
+        <div class="m-line2">pLDDT 89.0</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/openai.png"><span class="mname">Astra</span> <span class="trk">(A0)</span><span class="pill pill-pass">Pass</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M8a_M8a_020_astra.png" alt="Astra"></div>
+        <div class="m-line1">ipTM 0.67 · Pose 4.30 Å</div>
+        <div class="m-line2">pLDDT 86.0</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/openai.png"><span class="mname">Sol</span> <span class="trk">(A1)</span><span class="pill pill-fail">Fail</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M8a_M8a_020_sol.png" alt="Sol"></div>
+        <div class="m-line1">ipTM 0.62 · Pose 24.31 Å</div>
+        <div class="m-line2">pLDDT 87.1</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/moonshot-kimi.png"><span class="mname">Kimi K3.1</span> <span class="trk">(A1)</span><span class="pill pill-fail">Fail</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M8a_M8a_020_kimi.png" alt="Kimi"></div>
+        <div class="m-line1">ipTM 0.50 · Pose 22.42 Å</div>
+        <div class="m-line2">pLDDT 87.1</div>
+      </div>
+      <div class="card">
+        <div class="c-head"><img class="ico" src="icons/zhipu-glm.png"><span class="mname">GLM-5.4</span> <span class="trk">(A1)</span><span class="pill pill-fail">Fail</span></div>
+        <div class="img-box"><img class="m3d" src="blender/atlas50/M8a_M8a_020_glm_54.png" alt="GLM-5.4"></div>
+        <div class="m-line1">Hotspots 4 · Clashes 2</div>
+        <div class="m-line2">Stage-1 pose fail</div>
+      </div>
+    </div>
+  </div>
+</div></body></html>

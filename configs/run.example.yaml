@@ -1,0 +1,45 @@
+# BDFE Open-Source Run Configuration Example
+# Credentials MUST be supplied via environment variables — never commit keys.
+
+dataset:
+  version: "BDFE-v3.1"
+  evaluator_version: "BDFE-v3.0-hardened"
+  data_dir: "./data/bdfe_v3.1"      # Path to downloaded BDFE public targets
+  output_dir: "./runs"
+
+provider:
+  # Supported types: "openai", "anthropic", "openai-compatible"
+  type: "openai"
+  model: "gpt-4o"
+  api_key_env: "OPENAI_API_KEY"     # Or ANTHROPIC_API_KEY / custom env var
+  base_url: null                    # e.g. "https://api.example.com/v1" for openai-compatible
+
+track_a0:
+  # Single-shot zero-tool evaluation
+  tasks: "all"                      # "all" (13 tasks) or comma-separated e.g. "M1,M3,M7"
+  k: 4                              # Samples per target (Pass@1 uses idx 0; Pass@4 uses idx 0..3)
+  max_output_tokens: 32768
+  temperature: null                 # Omit / null for reasoning models that reject temperature
+  reasoning_effort: "high"          # Optional: low | medium | high | xhigh (provider-dependent)
+  concurrency: 4
+  max_attempts: 2                   # Transport retries only; strict first-attempt policy on terminal stops
+  connect_timeout_sec: 30
+  read_timeout_sec: 180
+  wall_timeout_sec: 1800
+
+track_a1:
+  # Air-gapped Harbor coding-agent evaluation
+  harbor_bin: "harbor"
+  agent: "terminus-2"
+  tasks: "all"
+  max_turns: 25
+  agent_timeout_sec: 3600           # Directly baked into generated Harbor task.toml
+  verifier_timeout_sec: 180
+  network_mode: "none"              # Enforced air-gap (zero internet, zero neural folding predictors)
+  docker_image: "bdfe-open-base:v3.1"
+  concurrency: 4
+
+evaluation:
+  stage: "all"                      # "1" (CPU geometry/chemistry), "2" (GPU oracles/Vina), or "all"
+  device: "cuda:0"                  # "cpu" for M3/M4/M8b/M11 or Stage-1 only
+  workers: 4

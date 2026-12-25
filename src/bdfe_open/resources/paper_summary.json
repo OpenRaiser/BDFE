@@ -1,0 +1,2102 @@
+{
+  "dataset_version": "BDFE-v3.1",
+  "evaluator_version": "BDFE-v3.0-hardened",
+  "n_tasks": 13,
+  "n_targets": 539,
+  "n_pdb_targets": 449,
+  "n_spec_targets": 90,
+  "n_clusters": 508,
+  "n_cells": 9,
+  "n_primary_evals": 25879,
+  "n_specialists": 28,
+  "n_sanitized_records": 23723,
+  "scoreboard": [
+    {
+      "track": "Native",
+      "model": "Native PDB / Ref. Replay",
+      "bdfe_p1": 46.38,
+      "bdfe_p4": null,
+      "task_eq_13": 47.6,
+      "local_4": 91.86,
+      "seq_if_2": 30.61,
+      "struct_3": 21.75,
+      "codesign_4": 31.23,
+      "global_9": 27.93,
+      "macro3d_7": 27.17,
+      "protein_6": 36.9,
+      "rna_3": 10.0,
+      "per_task_p1": {
+        "M1": 51.22,
+        "M2": 10.0,
+        "M3": 100.0,
+        "M4": 71.43,
+        "M5": 4.0,
+        "M6": 56.25,
+        "M7": 59.09,
+        "M8a": 7.5,
+        "M8b": 96.0,
+        "M8c": 43.33,
+        "M9": 5.0,
+        "M10": 15.0,
+        "M11": 100.0
+      }
+    },
+    {
+      "track": "B",
+      "model": "Best Specialists (28 models)",
+      "bdfe_p1": 42.05,
+      "bdfe_p4": 50.49,
+      "task_eq_13": 44.7,
+      "local_4": 61.17,
+      "seq_if_2": 36.49,
+      "struct_3": 49.22,
+      "codesign_4": 28.94,
+      "global_9": 37.38,
+      "macro3d_7": 37.63,
+      "protein_6": 46.99,
+      "rna_3": 18.17,
+      "per_task_p1": {
+        "M1": 60.98,
+        "M2": 12.0,
+        "M3": 79.59,
+        "M4": 21.43,
+        "M5": 66.0,
+        "M6": 41.67,
+        "M7": 34.09,
+        "M8a": 22.5,
+        "M8b": 84.0,
+        "M8c": 56.67,
+        "M9": 40.0,
+        "M10": 2.5,
+        "M11": 62.5
+      }
+    },
+    {
+      "track": "Random",
+      "model": "Random Baseline",
+      "bdfe_p1": 0.0,
+      "bdfe_p4": 0.0,
+      "task_eq_13": 0.0,
+      "local_4": 0.0,
+      "seq_if_2": 0.0,
+      "struct_3": 0.0,
+      "codesign_4": 0.0,
+      "global_9": 0.0,
+      "macro3d_7": 0.0,
+      "protein_6": 0.0,
+      "rna_3": 0.0,
+      "per_task_p1": {
+        "M1": 0.0,
+        "M2": 0.0,
+        "M3": 12.24,
+        "M4": 0.0,
+        "M5": 0.0,
+        "M6": 0.0,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 0.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0
+      }
+    },
+    {
+      "track": "A0",
+      "model": "GPT-6.3 Astra",
+      "bdfe_p1": 45.74,
+      "bdfe_p4": 55.78,
+      "task_eq_13": 42.37,
+      "local_4": 89.35,
+      "seq_if_2": 16.76,
+      "struct_3": 41.5,
+      "codesign_4": 8.85,
+      "global_9": 21.49,
+      "macro3d_7": 22.84,
+      "protein_6": 16.57,
+      "rna_3": 31.33,
+      "per_task_p1": {
+        "M1": 19.51,
+        "M2": 14.0,
+        "M3": 81.63,
+        "M4": 83.33,
+        "M5": 32.0,
+        "M6": 37.5,
+        "M7": 4.55,
+        "M8a": 2.5,
+        "M8b": 100.0,
+        "M8c": 3.33,
+        "M9": 55.0,
+        "M10": 25.0,
+        "M11": 95.0
+      }
+    },
+    {
+      "track": "A1",
+      "model": "GPT-6.2 Sol",
+      "bdfe_p1": 40.47,
+      "bdfe_p4": null,
+      "task_eq_13": 38.09,
+      "local_4": 86.94,
+      "seq_if_2": 9.88,
+      "struct_3": 35.69,
+      "codesign_4": 5.15,
+      "global_9": 16.38,
+      "macro3d_7": 18.24,
+      "protein_6": 12.07,
+      "rna_3": 25.0,
+      "per_task_p1": {
+        "M1": 9.76,
+        "M2": 10.0,
+        "M3": 89.8,
+        "M4": 61.9,
+        "M5": 30.0,
+        "M6": 27.08,
+        "M7": 2.27,
+        "M8a": 0.0,
+        "M8b": 100.0,
+        "M8c": 3.33,
+        "M9": 50.0,
+        "M10": 15.0,
+        "M11": 97.5
+      }
+    },
+    {
+      "track": "A1",
+      "model": "GPT-6.3 Astra",
+      "bdfe_p1": 35.13,
+      "bdfe_p4": null,
+      "task_eq_13": 34.56,
+      "local_4": 74.47,
+      "seq_if_2": 16.2,
+      "struct_3": 29.61,
+      "codesign_4": 7.54,
+      "global_9": 16.82,
+      "macro3d_7": 17.0,
+      "protein_6": 18.06,
+      "rna_3": 14.33,
+      "per_task_p1": {
+        "M1": 24.39,
+        "M2": 8.0,
+        "M3": 69.39,
+        "M4": 54.76,
+        "M5": 38.0,
+        "M6": 33.33,
+        "M7": 6.82,
+        "M8a": 2.5,
+        "M8b": 88.0,
+        "M8c": 3.33,
+        "M9": 17.5,
+        "M10": 17.5,
+        "M11": 90.0
+      }
+    },
+    {
+      "track": "A0",
+      "model": "GPT-6.2 Sol",
+      "bdfe_p1": 29.87,
+      "bdfe_p4": 39.14,
+      "task_eq_13": 27.8,
+      "local_4": 71.0,
+      "seq_if_2": 9.88,
+      "struct_3": 14.22,
+      "codesign_4": 3.75,
+      "global_9": 8.6,
+      "macro3d_7": 8.24,
+      "protein_6": 7.07,
+      "rna_3": 11.67,
+      "per_task_p1": {
+        "M1": 9.76,
+        "M2": 10.0,
+        "M3": 79.59,
+        "M4": 54.76,
+        "M5": 16.0,
+        "M6": 16.67,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 100.0,
+        "M8c": 0.0,
+        "M9": 10.0,
+        "M10": 15.0,
+        "M11": 52.5
+      }
+    },
+    {
+      "track": "A1",
+      "model": "Kimi K3.1 Pro",
+      "bdfe_p1": 21.25,
+      "bdfe_p4": null,
+      "task_eq_13": 21.29,
+      "local_4": 62.99,
+      "seq_if_2": 7.88,
+      "struct_3": 1.36,
+      "codesign_4": 1.25,
+      "global_9": 2.76,
+      "macro3d_7": 1.3,
+      "protein_6": 2.31,
+      "rna_3": 3.67,
+      "per_task_p1": {
+        "M1": 9.76,
+        "M2": 6.0,
+        "M3": 40.82,
+        "M4": 52.38,
+        "M5": 2.0,
+        "M6": 2.08,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 92.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 5.0,
+        "M11": 75.0
+      }
+    },
+    {
+      "track": "A1",
+      "model": "GLM-5.4",
+      "bdfe_p1": 19.83,
+      "bdfe_p4": null,
+      "task_eq_13": 18.78,
+      "local_4": 55.72,
+      "seq_if_2": 5.66,
+      "struct_3": 3.33,
+      "codesign_4": 0.0,
+      "global_9": 2.37,
+      "macro3d_7": 1.43,
+      "protein_6": 2.89,
+      "rna_3": 1.33,
+      "per_task_p1": {
+        "M1": 7.32,
+        "M2": 4.0,
+        "M3": 48.98,
+        "M4": 59.52,
+        "M5": 10.0,
+        "M6": 0.0,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 84.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 37.5
+      }
+    },
+    {
+      "track": "A1",
+      "model": "MiniMax M4",
+      "bdfe_p1": 12.92,
+      "bdfe_p4": null,
+      "task_eq_13": 12.99,
+      "local_4": 37.74,
+      "seq_if_2": 6.88,
+      "struct_3": 1.39,
+      "codesign_4": 0.0,
+      "global_9": 1.99,
+      "macro3d_7": 0.6,
+      "protein_6": 2.32,
+      "rna_3": 1.33,
+      "per_task_p1": {
+        "M1": 9.76,
+        "M2": 4.0,
+        "M3": 14.29,
+        "M4": 47.62,
+        "M5": 0.0,
+        "M6": 4.17,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 56.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 45.0
+      }
+    },
+    {
+      "track": "A0",
+      "model": "Kimi K3.1 Pro",
+      "bdfe_p1": 12.6,
+      "bdfe_p4": 16.5,
+      "task_eq_13": 11.19,
+      "local_4": 29.89,
+      "seq_if_2": 7.66,
+      "struct_3": 2.69,
+      "codesign_4": 0.62,
+      "global_9": 2.88,
+      "macro3d_7": 1.51,
+      "protein_6": 2.57,
+      "rna_3": 3.5,
+      "per_task_p1": {
+        "M1": 7.32,
+        "M2": 8.0,
+        "M3": 38.78,
+        "M4": 33.33,
+        "M5": 6.0,
+        "M6": 2.08,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 56.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 2.5,
+        "M11": 0.0
+      }
+    },
+    {
+      "track": "A1",
+      "model": "HY4",
+      "bdfe_p1": 11.5,
+      "bdfe_p4": null,
+      "task_eq_13": 11.55,
+      "local_4": 34.25,
+      "seq_if_2": 3.44,
+      "struct_3": 2.08,
+      "codesign_4": 0.0,
+      "global_9": 1.46,
+      "macro3d_7": 0.89,
+      "protein_6": 1.85,
+      "rna_3": 0.67,
+      "per_task_p1": {
+        "M1": 4.88,
+        "M2": 2.0,
+        "M3": 2.04,
+        "M4": 50.0,
+        "M5": 0.0,
+        "M6": 6.25,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 52.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 35.0
+      }
+    },
+    {
+      "track": "A1",
+      "model": "Qwen4 Max",
+      "bdfe_p1": 10.75,
+      "bdfe_p4": null,
+      "task_eq_13": 9.21,
+      "local_4": 25.38,
+      "seq_if_2": 7.1,
+      "struct_3": 1.33,
+      "codesign_4": 0.0,
+      "global_9": 2.02,
+      "macro3d_7": 0.57,
+      "protein_6": 2.7,
+      "rna_3": 0.67,
+      "per_task_p1": {
+        "M1": 12.2,
+        "M2": 2.0,
+        "M3": 12.24,
+        "M4": 59.52,
+        "M5": 4.0,
+        "M6": 0.0,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 32.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 10.0
+      }
+    },
+    {
+      "track": "A0",
+      "model": "GLM-5.4",
+      "bdfe_p1": 10.05,
+      "bdfe_p4": 14.18,
+      "task_eq_13": 8.83,
+      "local_4": 22.98,
+      "seq_if_2": 7.66,
+      "struct_3": 1.39,
+      "codesign_4": 0.83,
+      "global_9": 2.54,
+      "macro3d_7": 1.07,
+      "protein_6": 2.47,
+      "rna_3": 2.67,
+      "per_task_p1": {
+        "M1": 7.32,
+        "M2": 8.0,
+        "M3": 28.57,
+        "M4": 33.33,
+        "M5": 0.0,
+        "M6": 4.17,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 40.0,
+        "M8c": 3.33,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0
+      }
+    },
+    {
+      "track": "A0",
+      "model": "Qwen4 Max",
+      "bdfe_p1": 9.5,
+      "bdfe_p4": 14.14,
+      "task_eq_13": 7.96,
+      "local_4": 21.62,
+      "seq_if_2": 6.44,
+      "struct_3": 1.39,
+      "codesign_4": 0.0,
+      "global_9": 1.89,
+      "macro3d_7": 0.6,
+      "protein_6": 1.51,
+      "rna_3": 2.67,
+      "per_task_p1": {
+        "M1": 4.88,
+        "M2": 8.0,
+        "M3": 22.45,
+        "M4": 42.86,
+        "M5": 0.0,
+        "M6": 4.17,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 32.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0
+      }
+    },
+    {
+      "track": "A0",
+      "model": "DeepSeek V4.1 Flash",
+      "bdfe_p1": 8.84,
+      "bdfe_p4": 14.15,
+      "task_eq_13": 7.19,
+      "local_4": 21.16,
+      "seq_if_2": 4.44,
+      "struct_3": 0.0,
+      "codesign_4": 0.0,
+      "global_9": 0.99,
+      "macro3d_7": 0.0,
+      "protein_6": 0.81,
+      "rna_3": 1.33,
+      "per_task_p1": {
+        "M1": 4.88,
+        "M2": 4.0,
+        "M3": 30.61,
+        "M4": 35.71,
+        "M5": 0.0,
+        "M6": 0.0,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 28.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0
+      }
+    },
+    {
+      "track": "A0",
+      "model": "MiniMax M4",
+      "bdfe_p1": 7.71,
+      "bdfe_p4": 12.06,
+      "task_eq_13": 7.33,
+      "local_4": 19.51,
+      "seq_if_2": 8.66,
+      "struct_3": 0.0,
+      "codesign_4": 0.0,
+      "global_9": 1.92,
+      "macro3d_7": 0.0,
+      "protein_6": 1.22,
+      "rna_3": 3.33,
+      "per_task_p1": {
+        "M1": 7.32,
+        "M2": 10.0,
+        "M3": 18.37,
+        "M4": 19.05,
+        "M5": 0.0,
+        "M6": 0.0,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 52.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0
+      }
+    },
+    {
+      "track": "A1",
+      "model": "DeepSeek V4.1 Flash",
+      "bdfe_p1": 7.5,
+      "bdfe_p4": null,
+      "task_eq_13": 6.74,
+      "local_4": 18.52,
+      "seq_if_2": 4.66,
+      "struct_3": 1.39,
+      "codesign_4": 0.0,
+      "global_9": 1.5,
+      "macro3d_7": 0.6,
+      "protein_6": 1.92,
+      "rna_3": 0.67,
+      "per_task_p1": {
+        "M1": 7.32,
+        "M2": 2.0,
+        "M3": 6.12,
+        "M4": 38.1,
+        "M5": 0.0,
+        "M6": 4.17,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 36.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0
+      }
+    },
+    {
+      "track": "A1",
+      "model": "DeepSeek V4 Pro",
+      "bdfe_p1": 6.61,
+      "bdfe_p4": null,
+      "task_eq_13": 6.05,
+      "local_4": 17.96,
+      "seq_if_2": 3.44,
+      "struct_3": 0.0,
+      "codesign_4": 0.0,
+      "global_9": 0.76,
+      "macro3d_7": 0.0,
+      "protein_6": 0.81,
+      "rna_3": 0.67,
+      "per_task_p1": {
+        "M1": 4.88,
+        "M2": 2.0,
+        "M3": 2.04,
+        "M4": 33.33,
+        "M5": 0.0,
+        "M6": 0.0,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 36.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 2.5
+      }
+    },
+    {
+      "track": "A1",
+      "model": "Claude Opus 5.5",
+      "bdfe_p1": 5.3,
+      "bdfe_p4": null,
+      "task_eq_13": 3.67,
+      "local_4": 10.71,
+      "seq_if_2": 2.44,
+      "struct_3": 0.0,
+      "codesign_4": 0.0,
+      "global_9": 0.54,
+      "macro3d_7": 0.0,
+      "protein_6": 0.81,
+      "rna_3": 0.0,
+      "per_task_p1": {
+        "M1": 4.88,
+        "M2": 0.0,
+        "M3": 0.0,
+        "M4": 42.86,
+        "M5": 0.0,
+        "M6": 0.0,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 0.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0
+      }
+    },
+    {
+      "track": "A0",
+      "model": "Claude Opus 5.5",
+      "bdfe_p1": 3.4,
+      "bdfe_p4": null,
+      "task_eq_13": 2.36,
+      "local_4": 6.55,
+      "seq_if_2": 2.22,
+      "struct_3": 0.0,
+      "codesign_4": 0.0,
+      "global_9": 0.49,
+      "macro3d_7": 0.0,
+      "protein_6": 0.41,
+      "rna_3": 0.67,
+      "per_task_p1": {
+        "M1": 2.44,
+        "M2": 2.0,
+        "M3": 10.2,
+        "M4": 26.19,
+        "M5": 0.0,
+        "M6": 0.0,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 0.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0
+      }
+    },
+    {
+      "track": "A0",
+      "model": "DeepSeek V4 Pro",
+      "bdfe_p1": 3.33,
+      "bdfe_p4": 7.99,
+      "task_eq_13": 2.61,
+      "local_4": 6.17,
+      "seq_if_2": 4.66,
+      "struct_3": 0.0,
+      "codesign_4": 0.0,
+      "global_9": 1.04,
+      "macro3d_7": 0.0,
+      "protein_6": 1.22,
+      "rna_3": 0.67,
+      "per_task_p1": {
+        "M1": 7.32,
+        "M2": 2.0,
+        "M3": 12.24,
+        "M4": 16.67,
+        "M5": 0.0,
+        "M6": 0.0,
+        "M7": 0.0,
+        "M8a": 0.0,
+        "M8b": 8.0,
+        "M8c": 0.0,
+        "M9": 0.0,
+        "M10": 0.0,
+        "M11": 0.0
+      }
+    }
+  ],
+  "track_b_per_task_best": {
+    "M1": {
+      "p1_model": "ESM3",
+      "p1_score": 60.98,
+      "p4_model": "ESM3",
+      "p4_score": 68.29
+    },
+    "M2": {
+      "p1_model": "RDesign",
+      "p1_score": 12.0,
+      "p4_model": "ComplexMPNN",
+      "p4_score": 14.0
+    },
+    "M3": {
+      "p1_model": "ComplexMPNN",
+      "p1_score": 79.59,
+      "p4_model": "ComplexMPNN",
+      "p4_score": 81.63
+    },
+    "M4": {
+      "p1_model": "PGMG",
+      "p1_score": 21.43,
+      "p4_model": "PGMG",
+      "p4_score": 38.1
+    },
+    "M5": {
+      "p1_model": "RFdiffusion-Fold",
+      "p1_score": 66.0,
+      "p4_model": "RFdiffusion-Fold",
+      "p4_score": 86.0
+    },
+    "M6": {
+      "p1_model": "RFdiffusion-MPNN",
+      "p1_score": 41.67,
+      "p4_model": "RFdiffusion-MPNN",
+      "p4_score": 56.25
+    },
+    "M7": {
+      "p1_model": "RFdiffusion-MPNN",
+      "p1_score": 34.09,
+      "p4_model": "RFdiffusion-MPNN",
+      "p4_score": 56.82
+    },
+    "M8a": {
+      "p1_model": "BoltzGen",
+      "p1_score": 22.5,
+      "p4_model": "BoltzGen",
+      "p4_score": 32.5
+    },
+    "M8b": {
+      "p1_model": "DiffLinker",
+      "p1_score": 84.0,
+      "p4_model": "DiffLinker",
+      "p4_score": 96.0
+    },
+    "M8c": {
+      "p1_model": "BoltzGen",
+      "p1_score": 56.67,
+      "p4_model": "BoltzGen",
+      "p4_score": 66.67
+    },
+    "M9": {
+      "p1_model": "ODesign",
+      "p1_score": 40.0,
+      "p4_model": "ODesign",
+      "p4_score": 55.0
+    },
+    "M10": {
+      "p1_model": "ODesign",
+      "p1_score": 2.5,
+      "p4_model": "ODesign",
+      "p4_score": 5.0
+    },
+    "M11": {
+      "p1_model": "MolPilot",
+      "p1_score": 62.5,
+      "p4_model": "MolPilot",
+      "p4_score": 92.5
+    }
+  },
+  "track_at_48": [
+    {
+      "model": "GPT-6.3 Astra",
+      "n_targets": 48,
+      "a0_pass": 20,
+      "a0_pct": 41.67,
+      "at_pass": 25,
+      "at_pct": 52.08,
+      "a1_pass": 18,
+      "a1_pct": 37.5,
+      "a1_refusals": 13,
+      "at_refusals": 0
+    },
+    {
+      "model": "GPT-6.2 Sol",
+      "n_targets": 48,
+      "a0_pass": 11,
+      "a0_pct": 22.92,
+      "at_pass": 13,
+      "at_pct": 27.08,
+      "a1_pass": 21,
+      "a1_pct": 43.75,
+      "a1_refusals": 0,
+      "at_refusals": 0
+    }
+  ],
+  "m7_stage_cliff": [
+    {
+      "model": "GPT-6.3 Astra (A0)",
+      "n": 44,
+      "stage1_geom": 37,
+      "stage2a_motif": 19,
+      "stage2b_esm": 4,
+      "stage2b_protenix": 3,
+      "drop_pp": 75.0
+    },
+    {
+      "model": "GPT-6.3 Astra (Explicit Prompt)",
+      "n": 44,
+      "stage1_geom": 37,
+      "stage2a_motif": 20,
+      "stage2b_esm": 7,
+      "stage2b_protenix": 7,
+      "drop_pp": 68.18
+    },
+    {
+      "model": "RFdiffusion-MPNN (Relaxed)",
+      "n": 44,
+      "stage1_geom": 38,
+      "stage2a_motif": 27,
+      "stage2b_esm": 25,
+      "stage2b_protenix": 28,
+      "drop_pp": 29.55
+    }
+  ],
+  "local_to_global_stage_progression": {
+    "A0:GPT-6.3 Astra": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 154,
+        "strict_passed": 138,
+        "stage1_pct": 98.72,
+        "strict_pct": 88.46,
+        "stage_drop_pp": 10.26
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 77,
+        "strict_passed": 15,
+        "stage1_pct": 84.62,
+        "strict_pct": 16.48,
+        "stage_drop_pp": 68.14
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 106,
+        "strict_passed": 56,
+        "stage1_pct": 76.81,
+        "strict_pct": 40.58,
+        "stage_drop_pp": 36.23
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 121,
+        "strict_passed": 14,
+        "stage1_pct": 78.57,
+        "strict_pct": 9.09,
+        "stage_drop_pp": 69.48
+      }
+    ],
+    "A0:GPT-6.2 Sol": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 150,
+        "strict_passed": 108,
+        "stage1_pct": 96.15,
+        "strict_pct": 69.23,
+        "stage_drop_pp": 26.92
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 71,
+        "strict_passed": 9,
+        "stage1_pct": 78.02,
+        "strict_pct": 9.89,
+        "stage_drop_pp": 68.13
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 85,
+        "strict_passed": 20,
+        "stage1_pct": 61.59,
+        "strict_pct": 14.49,
+        "stage_drop_pp": 47.1
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 89,
+        "strict_passed": 6,
+        "stage1_pct": 57.79,
+        "strict_pct": 3.9,
+        "stage_drop_pp": 53.89
+      }
+    ],
+    "A0:Kimi K3.1 Pro": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 120,
+        "strict_passed": 47,
+        "stage1_pct": 76.92,
+        "strict_pct": 30.13,
+        "stage_drop_pp": 46.79
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 63,
+        "strict_passed": 7,
+        "stage1_pct": 69.23,
+        "strict_pct": 7.69,
+        "stage_drop_pp": 61.54
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 39,
+        "strict_passed": 4,
+        "stage1_pct": 28.26,
+        "strict_pct": 2.9,
+        "stage_drop_pp": 25.36
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 47,
+        "strict_passed": 1,
+        "stage1_pct": 30.52,
+        "strict_pct": 0.65,
+        "stage_drop_pp": 29.87
+      }
+    ],
+    "A0:GLM-5.4": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 75,
+        "strict_passed": 38,
+        "stage1_pct": 48.08,
+        "strict_pct": 24.36,
+        "stage_drop_pp": 23.72
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 58,
+        "strict_passed": 7,
+        "stage1_pct": 63.74,
+        "strict_pct": 7.69,
+        "stage_drop_pp": 56.05
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 13,
+        "strict_passed": 2,
+        "stage1_pct": 9.42,
+        "strict_pct": 1.45,
+        "stage_drop_pp": 7.97
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 24,
+        "strict_passed": 1,
+        "stage1_pct": 15.58,
+        "strict_pct": 0.65,
+        "stage_drop_pp": 14.93
+      }
+    ],
+    "A0:Qwen4 Max": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 51,
+        "strict_passed": 37,
+        "stage1_pct": 32.69,
+        "strict_pct": 23.72,
+        "stage_drop_pp": 8.97
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 39,
+        "strict_passed": 6,
+        "stage1_pct": 42.86,
+        "strict_pct": 6.59,
+        "stage_drop_pp": 36.27
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 4,
+        "strict_passed": 2,
+        "stage1_pct": 2.9,
+        "strict_pct": 1.45,
+        "stage_drop_pp": 1.45
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 31,
+        "strict_passed": 0,
+        "stage1_pct": 20.13,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 20.13
+      }
+    ],
+    "A0:HY4": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 0,
+        "stage1_passed": 0,
+        "strict_passed": 0,
+        "stage1_pct": 0.0,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 0.0
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 0,
+        "stage1_passed": 0,
+        "strict_passed": 0,
+        "stage1_pct": 0.0,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 0.0
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 0,
+        "stage1_passed": 0,
+        "strict_passed": 0,
+        "stage1_pct": 0.0,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 0.0
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 0,
+        "stage1_passed": 0,
+        "strict_passed": 0,
+        "stage1_pct": 0.0,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 0.0
+      }
+    ],
+    "A0:DeepSeek V4.1 Flash": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 108,
+        "strict_passed": 37,
+        "stage1_pct": 69.23,
+        "strict_pct": 23.72,
+        "stage_drop_pp": 45.51
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 61,
+        "strict_passed": 4,
+        "stage1_pct": 67.03,
+        "strict_pct": 4.4,
+        "stage_drop_pp": 62.63
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 20,
+        "strict_passed": 0,
+        "stage1_pct": 14.49,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 14.49
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 12,
+        "strict_passed": 0,
+        "stage1_pct": 7.79,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 7.79
+      }
+    ],
+    "A0:MiniMax M4": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 113,
+        "strict_passed": 30,
+        "stage1_pct": 72.44,
+        "strict_pct": 19.23,
+        "stage_drop_pp": 53.21
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 63,
+        "strict_passed": 8,
+        "stage1_pct": 69.23,
+        "strict_pct": 8.79,
+        "stage_drop_pp": 60.44
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 4,
+        "strict_passed": 0,
+        "stage1_pct": 2.9,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 2.9
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 18,
+        "strict_passed": 0,
+        "stage1_pct": 11.69,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 11.69
+      }
+    ],
+    "A0:Claude Opus 5.5": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 28,
+        "strict_passed": 16,
+        "stage1_pct": 17.95,
+        "strict_pct": 10.26,
+        "stage_drop_pp": 7.69
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 7,
+        "strict_passed": 2,
+        "stage1_pct": 7.69,
+        "strict_pct": 2.2,
+        "stage_drop_pp": 5.49
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 0,
+        "strict_passed": 0,
+        "stage1_pct": 0.0,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 0.0
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 0,
+        "strict_passed": 0,
+        "stage1_pct": 0.0,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 0.0
+      }
+    ],
+    "A0:DeepSeek V4 Pro": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 48,
+        "strict_passed": 15,
+        "stage1_pct": 30.77,
+        "strict_pct": 9.62,
+        "stage_drop_pp": 21.15
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 28,
+        "strict_passed": 4,
+        "stage1_pct": 30.77,
+        "strict_pct": 4.4,
+        "stage_drop_pp": 26.37
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 0,
+        "strict_passed": 0,
+        "stage1_pct": 0.0,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 0.0
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 6,
+        "strict_passed": 0,
+        "stage1_pct": 3.9,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 3.9
+      }
+    ],
+    "A1:GPT-6.2 Sol": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 156,
+        "strict_passed": 134,
+        "stage1_pct": 100.0,
+        "strict_pct": 85.9,
+        "stage_drop_pp": 14.1
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 69,
+        "strict_passed": 9,
+        "stage1_pct": 75.82,
+        "strict_pct": 9.89,
+        "stage_drop_pp": 65.93
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 135,
+        "strict_passed": 48,
+        "stage1_pct": 97.83,
+        "strict_pct": 34.78,
+        "stage_drop_pp": 63.05
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 108,
+        "strict_passed": 8,
+        "stage1_pct": 70.13,
+        "strict_pct": 5.19,
+        "stage_drop_pp": 64.94
+      }
+    ],
+    "A1:GPT-6.3 Astra": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 132,
+        "strict_passed": 115,
+        "stage1_pct": 84.62,
+        "strict_pct": 73.72,
+        "stage_drop_pp": 10.9
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 44,
+        "strict_passed": 14,
+        "stage1_pct": 48.35,
+        "strict_pct": 15.38,
+        "stage_drop_pp": 32.97
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 67,
+        "strict_passed": 42,
+        "stage1_pct": 48.55,
+        "strict_pct": 30.43,
+        "stage_drop_pp": 18.12
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 36,
+        "strict_passed": 12,
+        "stage1_pct": 23.38,
+        "strict_pct": 7.79,
+        "stage_drop_pp": 15.59
+      }
+    ],
+    "A1:Kimi K3.1 Pro": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 137,
+        "strict_passed": 95,
+        "stage1_pct": 87.82,
+        "strict_pct": 60.9,
+        "stage_drop_pp": 26.92
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 52,
+        "strict_passed": 7,
+        "stage1_pct": 57.14,
+        "strict_pct": 7.69,
+        "stage_drop_pp": 49.45
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 32,
+        "strict_passed": 2,
+        "stage1_pct": 23.19,
+        "strict_pct": 1.45,
+        "stage_drop_pp": 21.74
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 49,
+        "strict_passed": 2,
+        "stage1_pct": 31.82,
+        "strict_pct": 1.3,
+        "stage_drop_pp": 30.52
+      }
+    ],
+    "A1:GLM-5.4": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 137,
+        "strict_passed": 85,
+        "stage1_pct": 87.82,
+        "strict_pct": 54.49,
+        "stage_drop_pp": 33.33
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 59,
+        "strict_passed": 5,
+        "stage1_pct": 64.84,
+        "strict_pct": 5.49,
+        "stage_drop_pp": 59.35
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 48,
+        "strict_passed": 5,
+        "stage1_pct": 34.78,
+        "strict_pct": 3.62,
+        "stage_drop_pp": 31.16
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 89,
+        "strict_passed": 0,
+        "stage1_pct": 57.79,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 57.79
+      }
+    ],
+    "A1:MiniMax M4": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 98,
+        "strict_passed": 59,
+        "stage1_pct": 62.82,
+        "strict_pct": 37.82,
+        "stage_drop_pp": 25.0
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 32,
+        "strict_passed": 6,
+        "stage1_pct": 35.16,
+        "strict_pct": 6.59,
+        "stage_drop_pp": 28.57
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 27,
+        "strict_passed": 2,
+        "stage1_pct": 19.57,
+        "strict_pct": 1.45,
+        "stage_drop_pp": 18.12
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 3,
+        "strict_passed": 0,
+        "stage1_pct": 1.95,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 1.95
+      }
+    ],
+    "A1:HY4": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 65,
+        "strict_passed": 49,
+        "stage1_pct": 41.67,
+        "strict_pct": 31.41,
+        "stage_drop_pp": 10.26
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 25,
+        "strict_passed": 3,
+        "stage1_pct": 27.47,
+        "strict_pct": 3.3,
+        "stage_drop_pp": 24.17
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 18,
+        "strict_passed": 3,
+        "stage1_pct": 13.04,
+        "strict_pct": 2.17,
+        "stage_drop_pp": 10.87
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 13,
+        "strict_passed": 0,
+        "stage1_pct": 8.44,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 8.44
+      }
+    ],
+    "A1:Qwen4 Max": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 53,
+        "strict_passed": 43,
+        "stage1_pct": 33.97,
+        "strict_pct": 27.56,
+        "stage_drop_pp": 6.41
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 27,
+        "strict_passed": 6,
+        "stage1_pct": 29.67,
+        "strict_pct": 6.59,
+        "stage_drop_pp": 23.08
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 33,
+        "strict_passed": 2,
+        "stage1_pct": 23.91,
+        "strict_pct": 1.45,
+        "stage_drop_pp": 22.46
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 2,
+        "strict_passed": 0,
+        "stage1_pct": 1.3,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 1.3
+      }
+    ],
+    "A1:DeepSeek V4.1 Flash": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 44,
+        "strict_passed": 28,
+        "stage1_pct": 28.21,
+        "strict_pct": 17.95,
+        "stage_drop_pp": 10.26
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 10,
+        "strict_passed": 4,
+        "stage1_pct": 10.99,
+        "strict_pct": 4.4,
+        "stage_drop_pp": 6.59
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 14,
+        "strict_passed": 2,
+        "stage1_pct": 10.14,
+        "strict_pct": 1.45,
+        "stage_drop_pp": 8.69
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 1,
+        "strict_passed": 0,
+        "stage1_pct": 0.65,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 0.65
+      }
+    ],
+    "A1:DeepSeek V4 Pro": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 63,
+        "strict_passed": 25,
+        "stage1_pct": 40.38,
+        "strict_pct": 16.03,
+        "stage_drop_pp": 24.35
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 11,
+        "strict_passed": 3,
+        "stage1_pct": 12.09,
+        "strict_pct": 3.3,
+        "stage_drop_pp": 8.79
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 8,
+        "strict_passed": 0,
+        "stage1_pct": 5.8,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 5.8
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 1,
+        "strict_passed": 0,
+        "stage1_pct": 0.65,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 0.65
+      }
+    ],
+    "A1:Claude Opus 5.5": [
+      {
+        "level_key": "local_chemistry",
+        "level_label": "Level 1 \u00b7 Local Chemistry (M3,M4,M8b,M11)",
+        "tasks": [
+          "M3",
+          "M4",
+          "M8b",
+          "M11"
+        ],
+        "n_targets": 156,
+        "stage1_passed": 24,
+        "strict_passed": 18,
+        "stage1_pct": 15.38,
+        "strict_pct": 11.54,
+        "stage_drop_pp": 3.84
+      },
+      {
+        "level_key": "global_sequence",
+        "level_label": "Level 2 \u00b7 Global Sequence IF (M1,M2)",
+        "tasks": [
+          "M1",
+          "M2"
+        ],
+        "n_targets": 91,
+        "stage1_passed": 4,
+        "strict_passed": 2,
+        "stage1_pct": 4.4,
+        "strict_pct": 2.2,
+        "stage_drop_pp": 2.2
+      },
+      {
+        "level_key": "global_structure",
+        "level_label": "Level 3 \u00b7 Global 3D Structure (M5,M6,M9)",
+        "tasks": [
+          "M5",
+          "M6",
+          "M9"
+        ],
+        "n_targets": 138,
+        "stage1_passed": 1,
+        "strict_passed": 0,
+        "stage1_pct": 0.72,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 0.72
+      },
+      {
+        "level_key": "global_codesign",
+        "level_label": "Level 4 \u00b7 Global 3D Co-Design (M7,M8a,M8c,M10)",
+        "tasks": [
+          "M7",
+          "M8a",
+          "M8c",
+          "M10"
+        ],
+        "n_targets": 154,
+        "stage1_passed": 0,
+        "strict_passed": 0,
+        "stage1_pct": 0.0,
+        "strict_pct": 0.0,
+        "stage_drop_pp": 0.0
+      }
+    ]
+  },
+  "paired_10model_shift": {
+    "all_9cell_pp": 3.1,
+    "all_ci": [
+      1.99,
+      4.19
+    ],
+    "local_4_pp": 11.49,
+    "local_ci": [
+      8.61,
+      14.41
+    ],
+    "folding_9_pp": 0.33,
+    "folding_ci": [
+      -0.31,
+      1.01
+    ],
+    "local_minus_folding_pp": 11.15,
+    "local_minus_folding_ci": [
+      8.22,
+      14.25
+    ]
+  },
+  "pure_native_10task": {
+    "eight_cell_pct": 54.57,
+    "astra_eight_cell_pct": 45.23,
+    "local_3_pct": 89.14,
+    "pdb_fold_7_pct": 34.63,
+    "specialists_pdb_fold_7_pct": 32.91,
+    "astra_pdb_fold_7_pct": 15.2
+  }
+}

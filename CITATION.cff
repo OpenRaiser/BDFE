@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Biomolecular Design's First Exam: Frontier Models and Coding Agents vs. Specialists in 3D Design"
+message: "If you use BDFE, its evaluation harness, or archived benchmark results, please cite this work."
+type: software
+version: "3.1.0"
+date-released: "2026-12-24"
+license: "Apache-2.0"
+authors:
+  - name: "BDFE Authors"
+keywords:
+  - biomolecular design
+  - protein design
+  - RNA design
+  - small-molecule design
+  - frontier models
+  - coding agents
+  - benchmark

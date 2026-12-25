@@ -1,0 +1,101 @@
+{
+  "version": "BDFE-v3.1",
+  "cutoff_date": "2026-01-01",
+  "max_resolution_angstrom": 3.0,
+  "tasks": {
+    "M1": {
+      "n": 41,
+      "earliest": "2026-05-27",
+      "latest": "2026-12-16",
+      "max_res": 3.0
+    },
+    "M2": {
+      "n": 50,
+      "earliest": "2026-01-14",
+      "latest": "2026-12-16",
+      "max_res": 3.0
+    },
+    "M3": {
+      "n": 49,
+      "earliest": "2026-01-07",
+      "latest": "2026-12-16",
+      "max_res": 3.0
+    },
+    "M4": {
+      "n": 42,
+      "earliest": "2026-11-04",
+      "latest": "2026-12-09",
+      "max_res": 2.4
+    },
+    "M5": {
+      "n": 50,
+      "unique_specs": 50
+    },
+    "M6": {
+      "n": 48,
+      "earliest": "2026-11-25",
+      "latest": "2026-12-16",
+      "max_res": 3.0
+    },
+    "M7": {
+      "n": 44,
+      "earliest": "2026-07-15",
+      "latest": "2026-12-16",
+      "max_res": 3.0
+    },
+    "M8a": {
+      "n": 40,
+      "earliest": "2026-01-14",
+      "latest": "2026-12-16",
+      "max_res": 3.0
+    },
+    "M8b": {
+      "n": 25,
+      "earliest": "2026-10-28",
+      "latest": "2026-12-09",
+      "max_res": 2.5
+    },
+    "M9": {
+      "n": 40,
+      "unique_specs": 40
+    },
+    "M10": {
+      "n": 40,
+      "earliest": "2026-01-14",
+      "latest": "2026-11-25",
+      "max_res": 3.0
+    },
+    "M11": {
+      "n": 40,
+      "earliest": "2026-11-04",
+      "latest": "2026-12-16",
+      "max_res": 2.8
+    },
+    "M8c": {
+      "n": 30,
+      "earliest": "2026-01-21",
+      "latest": "2026-12-16",
+      "max_res": 3.0
+    }
+  },
+  "task_counts": {
+    "M1": 41,
+    "M2": 50,
+    "M3": 49,
+    "M4": 42,
+    "M5": 50,
+    "M6": 48,
+    "M7": 44,
+    "M8a": 40,
+    "M8b": 25,
+    "M9": 40,
+    "M10": 40,
+    "M11": 40,
+    "M8c": 30
+  },
+  "total_targets": 539,
+  "unique_experimental_pdbs": 449,
+  "cross_task_pdb_overlaps": 0,
+  "certified_24pt": true,
+  "all_24_gates_passed": true
+}

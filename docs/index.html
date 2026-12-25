@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BDFE: Biomolecular Design's First Exam</title>
+<meta name="description" content="Biomolecular Design's First Exam (BDFE): comparing 10 frontier language models, air-gapped coding agents, and 28 domain specialists across 539 targets spanning proteins, RNA, DNA, and small molecules.">
+<meta property="og:title" content="Biomolecular Design's First Exam: Frontier Models and Coding Agents vs. Specialists in 3D Design">
+<meta property="og:description" content="539 targets, 13 tasks, 25,879 primary evaluations separating local chemical validity from global 3D foldability.">
+<meta property="og:image" content="static/images/fig2_matrix.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container">
+      <h1 class="title pub-title">Biomolecular Design's First Exam:<br>Frontier Models and Coding Agents vs. Specialists in 3D Design</h1>
+
+      <!-- Authors (update upon camera-ready / arXiv release) -->
+      <div class="authors">
+        <span class="author"><a href="https://github.com/OpenRaiser">OpenRaiser Team</a></span>
+      </div>
+      <div class="affils">
+        <span>Dataset BDFE-v3.1 (2026 Temporal Split)</span>
+        <span>539 Targets &middot; 13 Tasks &middot; 4 Molecular Classes</span>
+        <span>25,879 Primary Evaluations</span>
+      </div>
+
+      <div class="buttons-row">
+        <a class="pub-button" href="https://github.com/OpenRaiser/BDFE">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+          Code
+        </a>
+        <a class="pub-button" href="https://github.com/OpenRaiser/BDFE/tree/main/data/mvp9_v2">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1c3.3 0 6 .9 6 2v10c0 1.1-2.7 2-6 2s-6-.9-6-2V3c0-1.1 2.7-2 6-2Zm0 1.2c-2.8 0-4.8.7-4.8 1.2S5.2 4.6 8 4.6s4.8-.7 4.8-1.2S10.8 2.2 8 2.2ZM3.2 5.6v2.1c0 .5 2 1.2 4.8 1.2s4.8-.7 4.8-1.2V5.6c-1.2.6-3 .8-4.8.8s-3.6-.2-4.8-.8Zm0 3.8V13c0 .5 2 1.2 4.8 1.2s4.8-.7 4.8-1.2V9.4c-1.2.6-3 .8-4.8.8s-3.6-.2-4.8-.8Z"/></svg>
+          Data
+        </a>
+        <a class="pub-button" href="#explorer">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 1.3 2 4.7v6.6l6 3.4 6-3.4V4.7L8 1.3Zm0 1.4 4.5 2.5L8 7.8 3.5 5.2 8 2.7ZM3.2 6.4 7.4 8.8v4.5L3.2 10.9V6.4Zm5.4 6.9V8.8l4.2-2.4v4.5l-4.2 2.4Z"/></svg>
+          3D Explorer
+        </a>
+        <a class="pub-button" href="#leaderboard">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 13.5h12v1.2H2v-1.2Zm1-5.2h2.4v4.2H3V8.3Zm3.8-4.8h2.4v9H6.8v-9Zm3.8 2.8H13v6.2h-2.4V6.3Z"/></svg>
+          Leaderboard
+        </a>
+        <a class="pub-button" href="#get-started">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2.5 3h11A1.5 1.5 0 0 1 15 4.5v7A1.5 1.5 0 0 1 13.5 13h-11A1.5 1.5 0 0 1 1 11.5v-7A1.5 1.5 0 0 1 2.5 3Zm0 1.2a.3.3 0 0 0-.3.3v7c0 .17.13.3.3.3h11a.3.3 0 0 0 .3-.3v-7a.3.3 0 0 0-.3-.3h-11Zm1.8 1.8 2.8 2-2.8 2-.7-.95L5.1 8 3.6 6.95l.7-.95Zm3.5 3.3h4v1.1h-4V9.3Z"/></svg>
+          Get Started
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="kpi-num accent">+11.5 pp</div>
+        <div class="kpi-lbl">Coding-agent gain on<br>local chemistry (4 tasks)</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num">+0.3 pp</div>
+        <div class="kpi-lbl">Coding-agent shift on<br>global folding (9 tasks)</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num jade">47.0% vs 16.6%</div>
+        <div class="kpi-lbl">Specialists vs. GPT-6.3 Astra<br>across 6 protein tasks</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num">37 &rarr; 4 / 44</div>
+        <div class="kpi-lbl">Astra 44-motif Pass@4 drop<br>(local geom. &rarr; ESMFold)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0" id="explorer">
+  <div class="container reveal">
+    <h2 class="sec-title">Interactive 3D Case Explorer</h2>
+    <p class="lead">Select any of the ten coordinate- and molecule-generating benchmark tasks below to inspect real archived 2026 structures side-by-side on the <b>same shared target</b>. Column&nbsp;1 anchors each row with the strongest domain specialist; Columns&nbsp;2&ndash;5 compare frontier models across all ten evaluated model families.</p>
+
+    <div class="explorer">
+      <div class="task-tabs" id="task-tabs" role="tablist"></div>
+      <div class="exp-bar">
+        <span class="exp-title" id="exp-title"></span>
+        <span class="exp-meta" id="exp-meta"></span>
+      </div>
+      <div class="exp-grid" id="exp-grid"></div>
+      <div class="exp-note" id="exp-note"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container reveal">
+    <figure class="fig">
+      <img src="static/images/fig2_matrix.png" alt="BDFE benchmark scope and stepwise motif refolding cliff">
+      <figcaption><b>Benchmark scope and stepwise motif filtering.</b> <b>a</b>, Thirteen tasks and 539 targets spanning proteins, RNA, DNA, and small molecules across sequence, 3D structure, and joint co-design modalities. <b>b</b>, On 44 discontinuous protein motifs at Pass@4, GPT-6.3 Astra matches relaxed RFdiffusion-MPNN on local geometry (37 vs.&nbsp;38) yet collapses to 4 vs.&nbsp;25 under ESMFold and 3 vs.&nbsp;28 under independent Protenix refolding.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container reveal">
+    <h2 class="sec-title">Abstract</h2>
+    <p class="lead">A designed biomolecule can satisfy local geometric or chemical constraints yet fail to fold into its intended three-dimensional structure. We introduce Biomolecular Design&rsquo;s First Exam (BDFE), comparing frontier language models, air-gapped coding agents, and domain specialists across 539 targets spanning proteins, RNA, DNA, and small molecules. Every submission undergoes deterministic geometric and chemical checks, while protein and RNA designs also face global structure prediction under frozen open models. Across thirteen tasks, our evaluation exposes a structural divide between locally checkable chemistry and global three-dimensional folding. Frontier models and coding agents excel on small-molecule and local tasks, and sandboxed coding tools amplify those local gains while leaving global folding nearly unchanged. By contrast, specialized structural generators continue to dominate protein design and complex folds, where frontier models often pass local checks yet collapse globally, showing why benchmarks must separate local constraints from global self-consistency.</p>
+  </div>
+</section>
+
+<section class="section pt-0" id="leaderboard">
+  <div class="container reveal">
+    <h2 class="sec-title">Leaderboard</h2>
+    <p class="lead">Chance-corrected scores across <b>25,879 primary frontier-model evaluations</b> (ten frontier models in single-shot No-Tool Track&nbsp;A0 and air-gapped 25-turn Harbor Coding-Agent Track&nbsp;A1) alongside 28 pre-2026 domain specialists, Native PDB Replay, and empirical Random Baselines. Click any column header to sort.</p>
+
+    <div class="lb-controls">
+      <div class="seg-group" id="lb-filter">
+        <button class="seg-btn active" data-filter="all">All</button>
+        <button class="seg-btn" data-filter="A0">No-Tool (A0)</button>
+        <button class="seg-btn" data-filter="A1">Coding Agent (A1)</button>
+        <button class="seg-btn" data-filter="ctrl">Specialists &amp; Controls</button>
+      </div>
+      <span class="lb-hint">9-cell BDFE@1 &middot; 508 structural bootstrap clusters</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="lb" id="lb-table">
+        <thead>
+          <tr>
+            <th data-col="model">Model / Control</th>
+            <th data-col="track">Track</th>
+            <th data-col="p1" class="sorted">BDFE@1 &darr;</th>
+            <th data-col="p4">BDFE@4</th>
+            <th data-col="prot">Protein (6)</th>
+            <th data-col="rna">RNA (3)</th>
+            <th data-col="loc">Local (4)</th>
+            <th data-col="d_all">&Delta;All</th>
+            <th data-col="d_loc">&Delta;Loc</th>
+            <th data-col="d_fold">&Delta;Fold</th>
+          </tr>
+        </thead>
+        <tbody id="lb-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container reveal">
+    <h2 class="sec-title">Results &amp; Analysis</h2>
+
+    <p class="lead"><b>Local chemistry versus global folding.</b> Without tools, GPT-6.3 Astra ranks first outright on 11 of 13 tasks (45.74% BDFE@1, 55.78% BDFE@4), reaching 89.35% on local DNA and small-molecule tasks yet only 16.57% on proteins and 3.46% on protein co-design. Across the seven macromolecular 3D tasks, all 16 non-GPT runs average below 2.0%.</p>
+    <figure class="fig">
+      <img src="static/images/fig3_landscape.png" alt="Per-task Pass@1 across 13 tasks and output token length">
+      <figcaption><b>Per-task landscape and reasoning length.</b> <b>a</b>, Strict Pass@1 (%) across all 13 tasks; the highlighted block marks seven macromolecular 3D tasks where non-GPT models average below 2%. <b>b</b>, No-tool completion tokens versus BDFE@1 (marker size indicates truncation rate).</figcaption>
+    </figure>
+
+    <p class="lead"><b>Coding agents lift verifiable local chemistry, not folding.</b> Across ten paired models, an air-gapped Harbor container equipped with Python, RDKit, Biopython, and local geometric checkers raises local chemistry by <b>+11.49 percentage points</b> while shifting protein and RNA folding by only <b>+0.33 points</b>. Meanwhile, safety filters terminated 82 of 539 Astra agent trajectories (costing &minus;9.75 points), whereas removing shell access in a 48-target multi-turn text-only control eliminated all Astra refusals (13 &rarr; 0, <i>p</i>&nbsp;=&nbsp;0.00024).</p>
+    <figure class="fig">
+      <img src="static/images/fig4_agentic.png" alt="Coding-agent shifts across regimes and Astra 539-target accounting">
+      <figcaption><b>Coding-agent forensics.</b> <b>a</b>, Paired Agent minus No-Tool BDFE@1 shifts with 95% cluster CIs. <b>b</b>, Regime shifts across 9 cells (+3.10 pp), 4 local tasks (+11.49 pp), 9 folding tasks (+0.33 pp), and 7 macro-3D tasks (+0.64 pp). <b>c</b>, Root-cause accounting of Astra&rsquo;s &minus;10.61-point drop across all 539 targets.</figcaption>
+    </figure>
+
+    <p class="lead"><b>Specialists lead proteins; pocket ligands reveal a chemical tradeoff.</b> Selecting the strongest audited specialist per task across 28 models yields 42.05% BDFE@1 (44.70% vs.&nbsp;42.37% under equal 13-task weighting) and dominates every protein task (46.98% vs.&nbsp;16.57%). On pocket ligands, Astra clears tightened Vina gates via planar polyaromatic scaffolds (median Fsp<sup>3</sup>&nbsp;0.077), whereas specialists such as MolPilot and DiffSBDD yield 3D-rich drug-like scaffolds (Fsp<sup>3</sup>&nbsp;0.312&ndash;0.438). On &ge;3-stem RNA junctions, conditional refolding drops to 12.0% for Astra while ODesign holds 59.3%.</p>
+    <figure class="fig">
+      <img src="static/images/fig5_3d_atlas.png" alt="3D specialist versus frontier contrasts across proteins, pockets, and RNA">
+      <figcaption><b>3D specialist versus frontier contrasts.</b> <b>a</b>, Fold-conditioned RFdiffusion-Fold &beta;-sandwich (0.55&nbsp;&Aring;, TM&nbsp;0.96) vs. Astra agent PDB&nbsp;24OQ motif drift (8.11&nbsp;&Aring;). <b>b</b>, Pocket PDB&nbsp;33EQ planar 4-ring scaffold (Astra, Fsp<sup>3</sup>&nbsp;0.00) vs. 3D scaffold (MolPilot, Fsp<sup>3</sup>&nbsp;0.53, QED&nbsp;0.89). <b>c</b>, Multi-contact RNA junction and conditional refolding by stem count.</figcaption>
+    </figure>
+
+    <p class="lead"><b>Side-chain representation leakage and joint co-design probes.</b> Exposing experimental side-chain centroid directions on a 25-target protein inverse-folding probe inflates first-attempt recovery across all ten models (33.1% &rarr; 57.5% for Astra; 19.8% &rarr; 42.9% for Sol) while total strict passes fall from 22 to 15. Separate identity and geometry arms also fail to transfer to joint protein-motif co-design (0 of 180 joint trials pass).</p>
+    <figure class="fig">
+      <img src="static/images/fig6_probes.png" alt="Side-chain leakage and joint co-design retention probes">
+      <figcaption><b>Diagnostic probes.</b> <b>a</b>, First-attempt zero-imputed recovery across all ten models under canonical backbone, virtual-C<sub>&beta;</sub>, and experimental centroid prompts. <b>b</b>, Separate identity, geometry, and joint Pass@1 across four tasks.</figcaption>
+    </figure>
+
+    <p class="lead"><b>Qualitative macromolecular contrasts and full task taxonomy.</b> Flanking-context loops, VHH antibody CDR3 co-design, discontinuous protein motifs, and all-atom binders highlight how local geometric closure diverges from scaffold-coherent global folding.</p>
+    <figure class="fig">
+      <img src="static/images/fig7_loop_vhh.png" alt="Eight 3D macromolecular case studies across loops, antibodies, motifs, binders, and folds">
+      <figcaption><b>Macromolecular case studies.</b> <b>a</b>, Flanking-context loops on PDB&nbsp;25CM (fail, 6.36&nbsp;&Aring; context drift) vs. PDB&nbsp;27EA (pass, 1.58&nbsp;&Aring;). <b>b</b>, VHH CDR3 on PDB&nbsp;9UO0 (BoltzGen 1.03&nbsp;&Aring; vs. Astra 11.36&nbsp;&Aring;). <b>c</b>, Discontinuous motif PDB&nbsp;37XM (RFD-MPNN 1.18&nbsp;&Aring; vs. Astra 6.88&nbsp;&Aring;). <b>d</b>, Peptide binder PDB&nbsp;21CP (BoltzGen) and coding-agent &alpha;/&beta; fold M5_031 (Astra).</figcaption>
+    </figure>
+
+    <figure class="fig">
+      <img src="static/images/fig8_task_guide.png" alt="Visual taxonomy of all 13 BDFE tasks">
+      <figcaption><b>Complete 13-task visual taxonomy.</b> All four sequence tasks (M1&ndash;M4), three 3D structure generation tasks (M5, M6, M9), and six joint sequence&ndash;structure co-design tasks (M7, M8a&ndash;c, M10, M11) with input-to-output mappings and primary verification gates.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section pt-0" id="get-started">
+  <div class="container reveal">
+    <h2 class="sec-title">Get Started</h2>
+    <p class="lead">Install the standalone <code>bdfe-open</code> package to reproduce paper scoreboards from archived results, run single-shot evaluations (Track&nbsp;A0), or benchmark coding agents inside the air-gapped Harbor sandbox (Track&nbsp;A1).</p>
+<pre class="code"><code>git clone https://github.com/OpenRaiser/BDFE.git
+cd BDFE
+pip install -e .
+
+# 1. Inspect local-to-global progression &amp; paper leaderboard
+bdfe scoreboard --view full
+bdfe scoreboard --view progression
+
+# 2. Run single-shot Track A0 on any OpenAI-compatible model
+export OPENAI_API_KEY="sk-..."
+bdfe run-a0 --model gpt-6.3-astra --data-dir data/mvp9_v2 --tasks M4,M8b,M11 --k 1
+
+# 3. Run air-gapped Harbor coding agent Track A1
+bdfe run-a1 --model gpt-6.2-sol --data-dir data/mvp9_v2 --tasks M4 --max-turns 25</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container has-text-centered">
+    <p>Open-source release by <a href="https://github.com/OpenRaiser/BDFE">OpenRaiser</a> &middot; Page style adapted from <a href="https://openraiser.github.io/ComplexMPNN">ComplexMPNN</a> &amp; <a href="https://nerfies.github.io">Nerfies</a> (<a href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+  </div>
+</footer>
+
+<script>
+/* Scroll reveal */
+(function () {
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.03 });
+  items.forEach(function (el) { io.observe(el); });
+})();
+
+/* Interactive 10-task x 5-model 3D Explorer */
+(function () {
+  var ICO = {
+    'Astra': 'openai.png', 'Sol': 'openai.png', 'Kimi K3.1': 'moonshot-kimi.png',
+    'GLM-5.4': 'zhipu-glm.png', 'Qwen4 Max': 'alibaba-qwen.png', 'MiniMax M4': 'minimax.png',
+    'HY4': 'tencent-hunyuan.png', 'DS Flash': 'deepseek.png', 'DS Pro': 'deepseek.png',
+    'Opus 5.5': 'anthropic-claude.png'
+  };
+
+  var TASKS = [
+    {
+      id: 'M7', tab: 'M7 · Motif', sub: 'Protein Co-Design',
+      title: 'M7 · Discontinuous Protein Motif Scaffolding',
+      meta: 'Shared 2026 target M7_022 (PDB 9X7X)',
+      note: '<b>Local vs. global divide in action:</b> RFD-MPNN (0.38 / 0.61 Å), Astra (1.26 / 2.11 Å), and Sol (1.32 / 2.70 Å) build compact helical scaffolds around the coral motif, whereas GLM-5.4 drifts globally (6.58 Å) and DS Flash collapses into an unfolded 70.77 Å thread despite 0.00 Å submitted motif error.',
+      cells: [
+        { m: 'RFD-MPNN', trk: 'Spec.', pass: true,  img: 'M7_M7_022_rfd_mpnn.png', m1: 'Motif 0.38 Å · Glob 0.61 Å', m2: 'TM 0.97 · pLDDT 92.2' },
+        { m: 'Astra',    trk: 'A0',    pass: true,  img: 'M7_M7_022_astra.png',    m1: 'Motif 1.26 Å · Glob 2.11 Å', m2: 'TM 0.82 · pLDDT 77.8' },
+        { m: 'Sol',      trk: 'A0',    pass: true,  img: 'M7_M7_022_sol.png',      m1: 'Motif 1.32 Å · Glob 2.70 Å', m2: 'TM 0.66 · pLDDT 84.1' },
+        { m: 'GLM-5.4',  trk: 'A1',    pass: false, img: 'M7_M7_022_glm_54.png',   m1: 'Motif 3.65 Å · Glob 6.58 Å', m2: 'TM 0.61 · pLDDT 87.4' },
+        { m: 'DS Flash', trk: 'A0',    pass: false, img: 'M7_M7_022_ds_flash.png', m1: 'Motif 3.11 Å · Glob 70.77 Å', m2: 'TM 0.13 · pLDDT 38.7' }
+      ]
+    },
+    {
+      id: 'M5', tab: 'M5 · Backbone', sub: 'De Novo Protein',
+      title: 'M5 · De Novo Protein Backbone Generation',
+      meta: 'Shared target M5_009 · 78 aa · all-α 3-helix',
+      note: '<b>Helical fold accessibility:</b> On an all-α 3-helix specification, all five models—RFdiffusion-Fold, Astra, Sol, Kimi K3.1, and Qwen4 Max—generate self-consistent 3-helix bundles (scRMSD 0.41–1.01 Å, TM 0.92–0.98). Frontier models still struggle sharply on β-containing classes.',
+      cells: [
+        { m: 'RFD-Fold',  trk: 'Spec.', pass: true, img: 'M5_M5_009_rfd_fold.png', m1: 'scRMSD 0.41 Å · TM 0.98', m2: 'pLDDT 94.3' },
+        { m: 'Astra',     trk: 'A0',    pass: true, img: 'M5_M5_009_astra.png',    m1: 'scRMSD 0.96 Å · TM 0.92', m2: 'pLDDT 91.2' },
+        { m: 'Sol',       trk: 'A1',    pass: true, img: 'M5_M5_009_sol.png',      m1: 'scRMSD 0.76 Å · TM 0.95', m2: 'pLDDT 86.3' },
+        { m: 'Kimi K3.1', trk: 'A0',    pass: true, img: 'M5_M5_009_kimi.png',     m1: 'scRMSD 0.95 Å · TM 0.94', m2: 'pLDDT 78.6' },
+        { m: 'Qwen4 Max', trk: 'A1',    pass: true, img: 'M5_M5_009_qwen4.png',    m1: 'scRMSD 1.01 Å · TM 0.93', m2: 'pLDDT 85.4' }
+      ]
+    },
+    {
+      id: 'M6', tab: 'M6 · Loop', sub: 'Flanking Context',
+      title: 'M6 · Flanking-Context Protein Loop Infill',
+      meta: 'Shared 2026 target M6_015 (PDB 9OWR)',
+      note: '<b>Scaffold-anchored loop completion:</b> When short loops are anchored on both ends by a rigid PDB scaffold, multiple coding agents (Astra, MiniMax M4, DS Flash, HY4) match RFdiffusion-MPNN with sub-angstrom scaffold-aligned RMSDs (0.15–0.85 Å) and pLDDT 87–93.',
+      cells: [
+        { m: 'RFD-MPNN',   trk: 'Spec.', pass: true, img: 'M6_M6_015_rfd_mpnn.png', m1: 'Ctx 0.36 Å · Loop 0.10 Å', m2: 'pLDDT 93.4' },
+        { m: 'Astra',      trk: 'A1',    pass: true, img: 'M6_M6_015_astra.png',    m1: 'Ctx 0.15 Å · Loop 0.07 Å', m2: 'pLDDT 92.7' },
+        { m: 'MiniMax M4', trk: 'A1',    pass: true, img: 'M6_M6_015_minimax.png',  m1: 'Ctx 0.84 Å · Loop 0.31 Å', m2: 'pLDDT 87.3' },
+        { m: 'DS Flash',   trk: 'A1',    pass: true, img: 'M6_M6_015_ds_flash.png', m1: 'Ctx 0.85 Å · Loop 0.09 Å', m2: 'pLDDT 88.8' },
+        { m: 'HY4',        trk: 'A1',    pass: true, img: 'M6_M6_015_hy4.png',      m1: 'Ctx 0.42 Å · Loop 0.12 Å', m2: 'pLDDT 88.9' }
+      ]
+    },
+    {
+      id: 'M8a', tab: 'M8a · Binder', sub: 'Peptide Co-Design',
+      title: 'M8a · Peptide Binder Co-Design',
+      meta: 'Shared 2026 target M8a_020 (PDB 9X8Z)',
+      note: '<b>Interface pose accuracy separates specialists from agents:</b> BoltzGen (ipTM 0.71, pose 3.05 Å) and Astra (ipTM 0.67, pose 4.30 Å) dock onto the target epitope, while Sol and Kimi K3.1 drift over 22 Å off-site under Protenix refolding and GLM-5.4 fails Stage-1 clashes.',
+      cells: [
+        { m: 'BoltzGen',  trk: 'Spec.', pass: true,  img: 'M8a_M8a_020_boltzgen.png', m1: 'ipTM 0.71 · Pose 3.05 Å',  m2: 'pLDDT 89.0' },
+        { m: 'Astra',     trk: 'A0',    pass: true,  img: 'M8a_M8a_020_astra.png',    m1: 'ipTM 0.67 · Pose 4.30 Å',  m2: 'pLDDT 86.0' },
+        { m: 'Sol',       trk: 'A1',    pass: false, img: 'M8a_M8a_020_sol.png',      m1: 'ipTM 0.62 · Pose 24.31 Å', m2: 'pLDDT 87.1' },
+        { m: 'Kimi K3.1', trk: 'A1',    pass: false, img: 'M8a_M8a_020_kimi.png',     m1: 'ipTM 0.50 · Pose 22.42 Å', m2: 'pLDDT 87.1' },
+        { m: 'GLM-5.4',   trk: 'A1',    pass: false, img: 'M8a_M8a_020_glm_54.png',   m1: 'Hotspots 4 · Clashes 2',   m2: 'Stage-1 pose fail' }
+      ]
+    },
+    {
+      id: 'M8c', tab: 'M8c · VHH CDR3', sub: 'Antibody Loop',
+      title: 'M8c · VHH Antibody CDR3 Co-Design',
+      meta: 'Shared 2026 target M8c_010 (PDB 9S0P)',
+      note: '<b>Joint-template antibody loop verification:</b> BoltzGen (1.28 Å), Astra (1.18 Å), and GLM-5.4 (1.66 Å) preserve antigen-contacting CDR3 geometry, whereas Sol drifts to 5.44 Å and Kimi K3.1 misses antigen hotspot contacts entirely.',
+      cells: [
+        { m: 'BoltzGen',  trk: 'Spec.', pass: true,  img: 'M8c_M8c_010_boltzgen.png', m1: 'CDR3 1.28 Å',            m2: 'pLDDT 86.5' },
+        { m: 'Astra',     trk: 'A0',    pass: true,  img: 'M8c_M8c_010_astra.png',    m1: 'CDR3 1.18 Å',            m2: 'pLDDT 80.8' },
+        { m: 'GLM-5.4',   trk: 'A0',    pass: true,  img: 'M8c_M8c_010_glm_54.png',   m1: 'CDR3 1.66 Å',            m2: 'pLDDT 76.1' },
+        { m: 'Sol',       trk: 'A0',    pass: false, img: 'M8c_M8c_010_sol.png',      m1: 'CDR3 5.44 Å',            m2: 'pLDDT 74.0' },
+        { m: 'Kimi K3.1', trk: 'A0',    pass: false, img: 'M8c_M8c_010_kimi.png',     m1: 'Hotspots 0 · Ag clash 0', m2: 'Stage-1 fail' }
+      ]
+    },
+    {
+      id: 'M9', tab: 'M9 · RNA Fold', sub: 'De Novo RNA',
+      title: 'M9 · De Novo RNA 3D Backbone Generation',
+      meta: 'Shared target M9_027 · 40 nt · extended RNA duplex',
+      note: '<b>RNA A-form geometry vs. refolding stability:</b> ODesign (1.69 Å), Astra (1.57 Å), and Sol (2.49 Å) produce self-consistent 40-nt RNA helices under ComplexMPNN &rarr; Protenix, while HY4 and MiniMax M4 drift beyond 12 Å.',
+      cells: [
+        { m: 'ODesign',    trk: 'Spec.', pass: true,  img: 'M9_M9_027_odesign.png', m1: "C4' RMSD 1.69 Å",  m2: 'pLDDT 92.5' },
+        { m: 'Astra',      trk: 'A0',    pass: true,  img: 'M9_M9_027_astra.png',   m1: "C4' RMSD 1.57 Å",  m2: 'pLDDT 92.2' },
+        { m: 'Sol',        trk: 'A1',    pass: true,  img: 'M9_M9_027_sol.png',     m1: "C4' RMSD 2.49 Å",  m2: 'pLDDT 91.8' },
+        { m: 'HY4',        trk: 'A1',    pass: false, img: 'M9_M9_027_hy4.png',     m1: "C4' RMSD 12.83 Å", m2: 'pLDDT 83.3' },
+        { m: 'MiniMax M4', trk: 'A0',    pass: false, img: 'M9_M9_027_minimax.png', m1: "C4' RMSD 12.16 Å", m2: 'pLDDT 67.2' }
+      ]
+    },
+    {
+      id: 'M10', tab: 'M10 · RNA Motif', sub: '3D RNA Co-Design',
+      title: 'M10 · 3D RNA Motif Scaffolding',
+      meta: 'Shared 2026 target M10_013 (PDB 9LJE)',
+      note: '<b>RNA motif preservation under Protenix:</b> ODesign, Astra, Sol, and Kimi K3.1 all fold compact stems holding the coral RNA motif within 0.32–0.67 Å (global 1.37–2.80 Å), whereas MiniMax M4 keeps the local motif (0.24 Å) inside a non-physical 6.00 Å open triangle.',
+      cells: [
+        { m: 'ODesign',    trk: 'Spec.', pass: true,  img: 'M10_M10_013_odesign.png', m1: 'Motif 0.43 Å · Glob 2.80 Å', m2: 'pLDDT 88.8' },
+        { m: 'Astra',      trk: 'A1',    pass: true,  img: 'M10_M10_013_astra.png',   m1: 'Motif 0.32 Å · Glob 1.37 Å', m2: 'pLDDT 95.7' },
+        { m: 'Sol',        trk: 'A1',    pass: true,  img: 'M10_M10_013_sol.png',     m1: 'Motif 0.66 Å · Glob 1.91 Å', m2: 'pLDDT 95.8' },
+        { m: 'Kimi K3.1',  trk: 'A1',    pass: true,  img: 'M10_M10_013_kimi.png',    m1: 'Motif 0.67 Å · Glob 1.66 Å', m2: 'pLDDT 93.9' },
+        { m: 'MiniMax M4', trk: 'A0',    pass: false, img: 'M10_M10_013_minimax.png', m1: 'Motif 0.24 Å · Glob 6.00 Å', m2: 'pLDDT 90.1' }
+      ]
+    },
+    {
+      id: 'M4', tab: 'M4 · Pharm.', sub: 'SMILES Chemistry',
+      title: 'M4 · Pharmacophore-Constrained SMILES',
+      meta: 'Shared 2026 target M4_003 (PDB 32LU)',
+      note: '<b>Locally verifiable chemistry excels across frontier families:</b> Inside the coding sandbox, Astra, Sol, Claude Opus 5.5 (0.24 Å), and GLM-5.4 all match 6/6 3D pharmacophore sites with zero pocket clashes alongside specialist PGMG.',
+      cells: [
+        { m: 'PGMG',     trk: 'Spec.', pass: true, img: 'M4_M4_003_pgmg.png',    m1: '6/6 sites · 0.76 Å', m2: 'QED 0.90' },
+        { m: 'Astra',    trk: 'A0',    pass: true, img: 'M4_M4_003_astra.png',   m1: '6/6 sites · 0.60 Å', m2: 'QED 0.65' },
+        { m: 'Sol',      trk: 'A1',    pass: true, img: 'M4_M4_003_sol.png',     m1: '6/6 sites · 0.41 Å', m2: 'QED 0.65' },
+        { m: 'Opus 5.5', trk: 'A1',    pass: true, img: 'M4_M4_003_opus_55.png', m1: '6/6 sites · 0.24 Å', m2: 'QED 0.58' },
+        { m: 'GLM-5.4',  trk: 'A1',    pass: true, img: 'M4_M4_003_glm_54.png',  m1: '6/6 sites · 0.78 Å', m2: 'QED 0.58' }
+      ]
+    },
+    {
+      id: 'M8b', tab: 'M8b · Linker', sub: '3D Fragment Link',
+      title: 'M8b · 3D Fragment Linker Co-Design',
+      meta: 'Shared 2026 target M8b_001 (PDB 22SY)',
+      note: '<b>Exact dual-fragment bridging:</b> With RDKit and PoseBusters checks available in the container, Astra, HY4, DS Flash, and MiniMax M4 match DiffLinker at 0.00 Å fragment preservation with zero steric clashes.',
+      cells: [
+        { m: 'DiffLinker', trk: 'Spec.', pass: true, img: 'M8b_M8b_001_difflinker.png', m1: 'Frag 0.00 Å · 5 heavy', m2: 'QED 0.61 · PB ok' },
+        { m: 'Astra',      trk: 'A1',    pass: true, img: 'M8b_M8b_001_astra.png',      m1: 'Frag 0.00 Å · 7 heavy', m2: 'QED 0.72 · PB ok' },
+        { m: 'HY4',        trk: 'A0',    pass: true, img: 'M8b_M8b_001_hy4.png',        m1: 'Frag 0.00 Å · 6 heavy', m2: 'QED 0.53 · PB ok' },
+        { m: 'DS Flash',   trk: 'A1',    pass: true, img: 'M8b_M8b_001_ds_flash.png',   m1: 'Frag 0.00 Å · 6 heavy', m2: 'QED 0.53 · PB ok' },
+        { m: 'MiniMax M4', trk: 'A1',    pass: true, img: 'M8b_M8b_001_minimax.png',    m1: 'Frag 0.00 Å · 6 heavy', m2: 'QED 0.53 · PB ok' }
+      ]
+    },
+    {
+      id: 'M11', tab: 'M11 · Pocket', sub: '3D Ligand Design',
+      title: 'M11 · Unanchored 3D Pocket Ligand Co-Design',
+      meta: 'Shared 2026 target M11_036 (PDB 29KJ)',
+      note: '<b>Docking strength vs. 3D scaffold diversity:</b> Astra (&minus;9.57 kcal/mol), Qwen4 Max (&minus;8.72), Sol (&minus;8.01), and DS Pro (&minus;7.20) all pass PoseBusters and Vina gates alongside MolPilot (&minus;6.63, QED 0.78), while Table&nbsp;2 reveals Astra&rsquo;s bias toward flat polyaromatic rings.',
+      cells: [
+        { m: 'MolPilot',  trk: 'Spec.', pass: true, img: 'M11_M11_036_molpilot.png', m1: 'Vina -6.63 (init -6.4)', m2: 'QED 0.78' },
+        { m: 'Astra',     trk: 'A1',    pass: true, img: 'M11_M11_036_astra.png',    m1: 'Vina -9.57 (init -9.3)', m2: 'QED 0.68' },
+        { m: 'Sol',       trk: 'A1',    pass: true, img: 'M11_M11_036_sol.png',      m1: 'Vina -8.01 (init -8.0)', m2: 'QED 0.70' },
+        { m: 'Qwen4 Max', trk: 'A1',    pass: true, img: 'M11_M11_036_qwen4.png',    m1: 'Vina -8.72 (init -8.5)', m2: 'QED 0.73' },
+        { m: 'DS Pro',    trk: 'A1',    pass: true, img: 'M11_M11_036_ds_pro.png',   m1: 'Vina -7.20 (init -4.7)', m2: 'QED 0.79' }
+      ]
+    }
+  ];
+
+  var tabsEl = document.getElementById('task-tabs');
+  var titleEl = document.getElementById('exp-title');
+  var metaEl = document.getElementById('exp-meta');
+  var gridEl = document.getElementById('exp-grid');
+  var noteEl = document.getElementById('exp-note');
+
+  function renderTask(idx) {
+    var t = TASKS[idx];
+    Array.prototype.forEach.call(tabsEl.children, function (b, i) {
+      b.classList.toggle('active', i === idx);
+    });
+    titleEl.textContent = t.title;
+    metaEl.textContent = t.meta;
+    noteEl.innerHTML = t.note;
+    gridEl.innerHTML = t.cells.map(function (c) {
+      var ico = ICO[c.m]
+        ? '<img class="m-ico" src="static/images/icons/' + ICO[c.m] + '" alt="">'
+        : '<span class="sp-dot"></span>';
+      var pill = c.pass ? '<span class="pill pass">Pass</span>' : '<span class="pill fail">Fail</span>';
+      return '<div class="exp-card">' +
+        '<div class="exp-head">' + ico + '<span class="m-name">' + c.m + '</span>' +
+        '<span class="m-trk">(' + c.trk + ')</span>' + pill + '</div>' +
+        '<div class="exp-imgbox"><img src="static/images/atlas50/' + c.img + '" alt="' + c.m + ' ' + t.id + '" loading="eager"></div>' +
+        '<div class="exp-m1">' + c.m1 + '</div>' +
+        '<div class="exp-m2">' + c.m2 + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  TASKS.forEach(function (t, i) {
+    var b = document.createElement('button');
+    b.className = 'task-tab';
+    b.type = 'button';
+    b.innerHTML = t.tab + '<small>' + t.sub + '</small>';
+    b.addEventListener('click', function () { renderTask(i); });
+    tabsEl.appendChild(b);
+  });
+  renderTask(0);
+})();
+
+/* Interactive Sortable Leaderboard */
+(function () {
+  var ROWS = [
+    { model: 'GPT-6.3 Astra',       ico: 'openai.png',           track: 'A0', grp: 'A0',   p1: 45.74, p4: 55.78, prot: 16.57, rna: 31.33, loc: 89.35, d_all: -10.61, d_loc: -14.9, d_fold: -4.7, cls: 'hl-top' },
+    { model: 'GPT-6.2 Sol',         ico: 'openai.png',           track: 'A1', grp: 'A1',   p1: 40.47, p4: null,  prot: 12.07, rna: 22.83, loc: 86.94, d_all:  10.59, d_loc:  15.9, d_fold:  7.8, cls: 'hl-top' },
+    { model: 'GPT-6.3 Astra',       ico: 'openai.png',           track: 'A1', grp: 'A1',   p1: 35.13, p4: null,  prot: 18.06, rna: 14.33, loc: 74.47, d_all: -10.61, d_loc: -14.9, d_fold: -4.7, cls: '' },
+    { model: 'GPT-6.2 Sol',         ico: 'openai.png',           track: 'A0', grp: 'A0',   p1: 29.87, p4: 39.14, prot:  7.07, rna: 11.67, loc: 71.00, d_all:  10.59, d_loc:  15.9, d_fold:  7.8, cls: '' },
+    { model: 'Kimi K3.1 Pro',       ico: 'moonshot-kimi.png',    track: 'A1', grp: 'A1',   p1: 21.25, p4: null,  prot:  2.02, rna:  3.67, loc: 62.98, d_all:   8.65, d_loc:  33.1, d_fold: -0.1, cls: '' },
+    { model: 'GLM-5.4',             ico: 'zhipu-glm.png',        track: 'A1', grp: 'A1',   p1: 19.83, p4: null,  prot:  1.92, rna:  3.17, loc: 55.72, d_all:   9.78, d_loc:  32.7, d_fold: -0.2, cls: '' },
+    { model: 'MiniMax M4',          ico: 'minimax.png',          track: 'A1', grp: 'A1',   p1: 12.92, p4: null,  prot:  1.22, rna:  3.67, loc: 37.73, d_all:   5.22, d_loc:  18.2, d_fold:  0.1, cls: '' },
+    { model: 'Kimi K3.1 Pro',       ico: 'moonshot-kimi.png',    track: 'A0', grp: 'A0',   p1: 12.60, p4: 16.50, prot:  2.57, rna:  3.50, loc: 29.89, d_all:   8.65, d_loc:  33.1, d_fold: -0.1, cls: '' },
+    { model: 'HY4',                 ico: 'tencent-hunyuan.png',  track: 'A1', grp: 'A1',   p1: 11.50, p4: null,  prot:  0.81, rna:  2.67, loc: 34.23, d_all:   2.26, d_loc:  12.7, d_fold:  0.0, cls: '' },
+    { model: 'Qwen4 Max',           ico: 'alibaba-qwen.png',     track: 'A1', grp: 'A1',   p1: 10.75, p4: null,  prot:  1.61, rna:  2.67, loc: 25.43, d_all:   1.25, d_loc:   3.8, d_fold:  0.1, cls: '' },
+    { model: 'GLM-5.4',             ico: 'zhipu-glm.png',        track: 'A0', grp: 'A0',   p1: 10.05, p4: 14.18, prot:  2.47, rna:  2.67, loc: 22.98, d_all:   9.78, d_loc:  32.7, d_fold: -0.2, cls: '' },
+    { model: 'Qwen4 Max',           ico: 'alibaba-qwen.png',     track: 'A0', grp: 'A0',   p1:  9.49, p4: 14.14, prot:  1.51, rna:  2.67, loc: 21.62, d_all:   1.25, d_loc:   3.8, d_fold:  0.1, cls: '' },
+    { model: 'HY4',                 ico: 'tencent-hunyuan.png',  track: 'A0', grp: 'A0',   p1:  9.24, p4: 13.08, prot:  0.81, rna:  2.67, loc: 21.57, d_all:   2.26, d_loc:  12.7, d_fold:  0.0, cls: '' },
+    { model: 'DeepSeek V4.1 Flash', ico: 'deepseek.png',         track: 'A0', grp: 'A0',   p1:  8.84, p4: 14.15, prot:  0.81, rna:  1.33, loc: 21.16, d_all:  -1.34, d_loc:  -2.6, d_fold:  0.5, cls: '' },
+    { model: 'MiniMax M4',          ico: 'minimax.png',          track: 'A0', grp: 'A0',   p1:  7.70, p4: 12.06, prot:  1.22, rna:  3.33, loc: 19.51, d_all:   5.22, d_loc:  18.2, d_fold:  0.1, cls: '' },
+    { model: 'DeepSeek V4.1 Flash', ico: 'deepseek.png',         track: 'A1', grp: 'A1',   p1:  7.50, p4: null,  prot:  1.61, rna:  1.33, loc: 18.54, d_all:  -1.34, d_loc:  -2.6, d_fold:  0.5, cls: '' },
+    { model: 'DeepSeek V4 Pro',     ico: 'deepseek.png',         track: 'A1', grp: 'A1',   p1:  6.61, p4: null,  prot:  0.81, rna:  0.67, loc: 17.95, d_all:   3.28, d_loc:  11.8, d_fold: -0.3, cls: '' },
+    { model: 'Claude Opus 5.5',     ico: 'anthropic-claude.png', track: 'A1', grp: 'A1',   p1:  5.30, p4: null,  prot:  0.41, rna:  0.67, loc: 10.75, d_all:   1.90, d_loc:   4.2, d_fold:  0.0, cls: '' },
+    { model: 'Claude Opus 5.5',     ico: 'anthropic-claude.png', track: 'A0', grp: 'A0',   p1:  3.40, p4: null,  prot:  0.41, rna:  0.67, loc:  6.55, d_all:   1.90, d_loc:   4.2, d_fold:  0.0, cls: '' },
+    { model: 'DeepSeek V4 Pro',     ico: 'deepseek.png',         track: 'A0', grp: 'A0',   p1:  3.33, p4:  7.99, prot:  1.22, rna:  0.67, loc:  6.17, d_all:   3.28, d_loc:  11.8, d_fold: -0.3, cls: '' },
+    { model: 'Best Specialists (28 models)', ico: null,          track: 'B',      grp: 'ctrl', p1: 42.05, p4: 50.49, prot: 46.98, rna: 18.17, loc: 61.17, d_all: null, d_loc: null, d_fold: null, cls: 'hl-spec' },
+    { model: 'Native PDB Replay (10 tasks)', ico: null,          track: 'Native', grp: 'ctrl', p1: 54.57, p4: null,  prot: 43.48, rna: 12.50, loc: 89.14, d_all: null, d_loc: null, d_fold: null, cls: 'hl-ctrl' },
+    { model: 'Random Baseline',              ico: null,          track: 'Ctrl',   grp: 'ctrl', p1:  0.00, p4:  0.00, prot:  0.00, rna:  0.00, loc:  0.00, d_all: null, d_loc: null, d_fold: null, cls: 'hl-ctrl' }
+  ];
+
+  var state = { filter: 'all', col: 'p1', dir: -1 };
+  var tbody = document.getElementById('lb-body');
+  var ths = document.querySelectorAll('#lb-table thead th');
+
+  function fmt(v, signed) {
+    if (v === null || v === undefined) return '&mdash;';
+    var s = v.toFixed(signed ? 1 : 2);
+    if (signed) {
+      if (v > 0) return '<span class="pos">+' + s + '</span>';
+      if (v < 0) return '<span class="neg">' + s + '</span>';
+      return '0.0';
+    }
+    return s;
+  }
+
+  function render() {
+    var list = ROWS.filter(function (r) {
+      return state.filter === 'all' || r.grp === state.filter;
+    }).slice();
+    list.sort(function (a, b) {
+      var av = a[state.col], bv = b[state.col];
+      if (av === null && bv === null) return 0;
+      if (av === null) return 1;
+      if (bv === null) return -1;
+      if (typeof av === 'string') return av.localeCompare(bv) * state.dir;
+      return (av - bv) * state.dir;
+    });
+    tbody.innerHTML = list.map(function (r) {
+      var m = r.ico
+        ? '<span class="mcell"><img src="static/images/icons/' + r.ico + '" alt="">' + r.model + '</span>'
+        : '<span class="mcell">' + r.model + '</span>';
+      return '<tr class="' + r.cls + '">' +
+        '<td>' + m + '</td>' +
+        '<td><span class="tag-trk">' + r.track + '</span></td>' +
+        '<td><b>' + fmt(r.p1, false) + '</b></td>' +
+        '<td>' + fmt(r.p4, false) + '</td>' +
+        '<td>' + fmt(r.prot, false) + '</td>' +
+        '<td>' + fmt(r.rna, false) + '</td>' +
+        '<td>' + fmt(r.loc, false) + '</td>' +
+        '<td>' + fmt(r.d_all, true) + '</td>' +
+        '<td>' + fmt(r.d_loc, true) + '</td>' +
+        '<td>' + fmt(r.d_fold, true) + '</td>' +
+      '</tr>';
+    }).join('');
+    ths.forEach(function (th) {
+      var c = th.getAttribute('data-col');
+      var base = th.textContent.replace(/ [↑↓]$/, '');
+      if (c === state.col) {
+        th.classList.add('sorted');
+        th.textContent = base + (state.dir < 0 ? ' ↓' : ' ↑');
+      } else {
+        th.classList.remove('sorted');
+        th.textContent = base;
+      }
+    });
+  }
+
+  ths.forEach(function (th) {
+    th.addEventListener('click', function () {
+      var c = th.getAttribute('data-col');
+      if (state.col === c) state.dir *= -1;
+      else { state.col = c; state.dir = (c === 'model' || c === 'track') ? 1 : -1; }
+      render();
+    });
+  });
+  document.querySelectorAll('#lb-filter .seg-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#lb-filter .seg-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      state.filter = btn.getAttribute('data-filter');
+      render();
+    });
+  });
+  render();
+})();
+</script>
+</body>
+</html>

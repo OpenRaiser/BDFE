@@ -1,0 +1,90 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="/root/.agents/skills/rwrite/references/html-figures-pptx/assets/common.css">
+<style>
+  @font-face { font-family: "Termes"; src: url("file:///usr/local/lib64/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "Termes"; src: url("file:///usr/local/lib64/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralBol.ttf"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "Termes"; src: url("file:///usr/local/lib64/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralItalic.ttf"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "Termes"; src: url("file:///usr/local/lib64/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralBolIta.ttf"); font-weight: 700; font-style: italic; }
+  body { background: #fff; margin: 0; font-family: "Termes", serif; color: var(--ink); }
+
+  .fig { width: 900px; background: #fff; padding: 2px 4px; box-sizing: border-box; }
+  .grid { display: grid; grid-template-columns: 540px 20px 336px; align-items: stretch; }
+  table.mx { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.mx col.c-row { width: 78px; }
+  th.ent-hd { text-align: center; vertical-align: bottom; padding: 0 3px 6px; border-bottom: 1.3px solid var(--ink); }
+  .ent-img-wrap { height: 56px; display: flex; align-items: center; justify-content: center; margin-bottom: 3px; }
+  .ent-img { max-height: 54px; max-width: 98px; object-fit: contain; display: block; }
+  .ent-name { font-size: 13.8px; font-weight: 700; color: var(--ink); line-height: 1.1; }
+  .ent-meta { font-size: 12.2px; color: var(--muted); }
+  table.mx tbody tr { border-bottom: 0.65px solid #e5e9f0; }
+  table.mx tbody tr:last-child { border-bottom: 1.3px solid var(--ink); }
+  td.row-lbl { font-size: 13.2px; font-weight: 700; color: var(--ink); vertical-align: middle; text-align: left; padding: 8px 6px 8px 0; line-height: 1.18; }
+  .row-sub { display: block; font-size: 12.0px; font-weight: 400; color: var(--muted); }
+  td.cell { padding: 7px 4px; vertical-align: middle; text-align: left; line-height: 1.24; }
+  .c-box { border-left: 2.8px solid transparent; padding-left: 6px; }
+  .c-box.local { border-left-color: var(--mint-strong); }
+  .c-box.global { border-left-color: var(--blue-strong); }
+  .c-box.codes { border-left-color: var(--coral-strong); }
+  td.cell.empty { color: #98a2b3; font-size: 12.2px; font-style: italic; text-align: center; }
+  .c-title { font-size: 12.8px; font-weight: 700; color: var(--ink); display: block; }
+  .c-sub { font-size: 12.0px; color: var(--muted); display: block; margin-top: 1px; }
+  .meta-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12.4px; color: var(--ink2); margin-top: 7px; padding: 0 2px; }
+  .sw { width: 8px; height: 8px; border-radius: 1.5px; display: inline-block; margin-right: 4px; vertical-align: -0.5px; }
+  .panel-b { display: flex; flex-direction: column; justify-content: space-between; padding-top: 6px; }
+  .b-note { font-size: 12.4px; color: var(--ink2); padding: 4px 0 0 8px; line-height: 1.25; text-align: center; }
+  .sub-grid { display: grid; grid-template-columns: 540px 20px 336px; margin-top: 6px; }
+  .pv-sub { text-align: center; font-size: 13.6px; font-weight: 700; color: var(--ink); }
+</style></head><body>
+<div class="fig">
+  <div class="grid">
+    <div>
+      <table class="mx">
+        <colgroup><col class="c-row"><col><col><col><col></colgroup>
+        <thead><tr>
+          <th class="ent-hd" style="text-align:left;font-size:12.4px;color:var(--muted);font-weight:400;">Output<br>&times; Entity</th>
+          <th class="ent-hd"><div class="ent-img-wrap"><img class="ent-img" src="blender/entity_protein.png" alt="Protein"></div><div class="ent-name">Protein</div><div class="ent-meta">6 tasks &middot; 253</div></th>
+          <th class="ent-hd"><div class="ent-img-wrap"><img class="ent-img" src="blender/entity_rna.png" alt="RNA"></div><div class="ent-name">RNA</div><div class="ent-meta">3 tasks &middot; 130</div></th>
+          <th class="ent-hd"><div class="ent-img-wrap"><img class="ent-img" src="blender/entity_dna.png" alt="DNA"></div><div class="ent-name">DNA</div><div class="ent-meta">1 task &middot; 49</div></th>
+          <th class="ent-hd"><div class="ent-img-wrap"><img class="ent-img" src="blender/entity_smallmol.png" alt="Small molecule"></div><div class="ent-name">Small mol.</div><div class="ent-meta">3 tasks &middot; 107</div></th>
+        </tr></thead>
+        <tbody>
+          <tr>
+            <td class="row-lbl">Sequence<span class="row-sub">4 tasks</span></td>
+            <td class="cell"><div class="c-box global"><span class="c-title">Inverse folding</span><span class="c-sub">3D &rarr; AA seq (41)</span></div></td>
+            <td class="cell"><div class="c-box global"><span class="c-title">RNA inv. folding</span><span class="c-sub">3D &rarr; nt seq (50)</span></div></td>
+            <td class="cell"><div class="c-box local"><span class="c-title">DNA motif site</span><span class="c-sub">6-bp fill-in (49)</span></div></td>
+            <td class="cell"><div class="c-box local"><span class="c-title">Pharmacophore</span><span class="c-sub">3D &rarr; SMILES (42)</span></div></td>
+          </tr>
+          <tr>
+            <td class="row-lbl">3D Shape<span class="row-sub">3 tasks</span></td>
+            <td class="cell"><div class="c-box global"><span class="c-title">Fold backbone (50)</span><span class="c-sub">Loop infill (48)</span></div></td>
+            <td class="cell"><div class="c-box global"><span class="c-title">RNA backbone</span><span class="c-sub">De novo 3D (40)</span></div></td>
+            <td class="cell empty">Fixed B-DNA<br>duplex</td>
+            <td class="cell empty">Requires atom<br>identities</td>
+          </tr>
+          <tr>
+            <td class="row-lbl">Seq + 3D<span class="row-sub">6 tasks</span></td>
+            <td class="cell"><div class="c-box codes"><span class="c-title">Motif (44) &middot; Binder (40)</span><span class="c-sub">VHH CDR3 loop (30)</span></div></td>
+            <td class="cell"><div class="c-box codes"><span class="c-title">RNA 3D motif</span><span class="c-sub">Seq + 3D (40)</span></div></td>
+            <td class="cell empty">Determined<br>by sequence</td>
+            <td class="cell"><div class="c-box local"><span class="c-title">3D linker (25)</span><span class="c-sub">Pocket ligand (40)</span></div></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="meta-bar">
+        <div><span class="sw" style="background:var(--mint-strong);"></span>Local chemistry (4) &nbsp;<span class="sw" style="background:var(--blue-strong);"></span>Folding seq./3D (5) &nbsp;<span class="sw" style="background:var(--coral-strong);"></span>Macro co-design (4)</div>
+        <div><b>539</b> targets &middot; <b>449</b> PDBs</div>
+      </div>
+    </div>
+    <div></div>
+    <div class="panel-b">
+      <svg xmlns="http://www.w3.org/2000/svg" width="336" height="266" viewBox="0 0 336 266" style="display:block;overflow:visible;"><rect x="6" y="6" width="11" height="9" rx="2.5" fill="#2B6CB0"/><text x="21" y="14.5" font-family="Termes, serif" font-size="12.4" font-weight="700" fill="#1D4E89">Astra (Pass@4)</text><rect x="128" y="6" width="11" height="9" rx="2.5" fill="#C94D32"/><text x="143" y="14.5" font-family="Termes, serif" font-size="12.4" font-weight="700" fill="#9E331D">Astra (Fail)</text><rect x="234" y="6" width="11" height="9" rx="2.5" fill="#1B7E5E"/><text x="249" y="14.5" font-family="Termes, serif" font-size="12.4" font-weight="700" fill="#16654B">RFD-MPNN</text><text x="2" y="37" font-family="Termes, serif" font-size="12.4" font-weight="700" fill="#475569">Stepwise filters on 44 protein motifs (ESMFold)</text><line x1="106.0" y1="44" x2="106.0" y2="148" stroke="#94A3B8" stroke-width="0.9"/><line x1="153.0" y1="44" x2="153.0" y2="148" stroke="#E8EDF4" stroke-width="0.9"/><line x1="200.0" y1="44" x2="200.0" y2="148" stroke="#E8EDF4" stroke-width="0.9"/><line x1="247.0" y1="44" x2="247.0" y2="148" stroke="#E8EDF4" stroke-width="0.9"/><line x1="294.0" y1="44" x2="294.0" y2="148" stroke="#E8EDF4" stroke-width="0.9"/><text x="99" y="66.5" font-family="Termes, serif" font-size="12.4" font-weight="700" fill="#141414" text-anchor="end">1. Local geom.</text><rect x="106.0" y="52" width="158.1" height="10.5" rx="2.5" fill="#2B6CB0" opacity="0.93"/><text x="268.6" y="61.0" font-family="Termes, serif" font-size="11.6" font-weight="700" fill="#1D4E89">37/44</text><rect x="106.0" y="64.7" width="162.4" height="10.5" rx="2.5" fill="#1B7E5E" opacity="0.93"/><text x="272.9" y="73.7" font-family="Termes, serif" font-size="11.6" font-weight="700" fill="#16654B">38/44</text><text x="99" y="100.5" font-family="Termes, serif" font-size="12.4" font-weight="700" fill="#141414" text-anchor="end">2. + Motif fold</text><rect x="106.0" y="86" width="81.2" height="10.5" rx="2.5" fill="#2B6CB0" opacity="0.93"/><text x="191.7" y="95.0" font-family="Termes, serif" font-size="11.6" font-weight="700" fill="#1D4E89">19/44</text><rect x="106.0" y="98.7" width="115.4" height="10.5" rx="2.5" fill="#1B7E5E" opacity="0.93"/><text x="225.9" y="107.7" font-family="Termes, serif" font-size="11.6" font-weight="700" fill="#16654B">27/44</text><text x="99" y="134.5" font-family="Termes, serif" font-size="12.4" font-weight="700" fill="#141414" text-anchor="end">3. + Full fold</text><rect x="106.0" y="120" width="17.1" height="10.5" rx="2.5" fill="#C94D32" opacity="0.93"/><text x="127.6" y="129.0" font-family="Termes, serif" font-size="11.6" font-weight="700" fill="#9E331D">4/44</text><rect x="106.0" y="132.7" width="106.8" height="10.5" rx="2.5" fill="#1B7E5E" opacity="0.93"/><text x="217.3" y="141.7" font-family="Termes, serif" font-size="11.6" font-weight="700" fill="#16654B">25/44</text><line x1="2" y1="158" x2="332" y2="158" stroke="#CBD5E1" stroke-width="0.95" stroke-dasharray="4,3"/><text x="2" y="173" font-family="Termes, serif" font-size="12.4" font-weight="700" fill="#475569">Cross-predictor check (same 226 Stage-1 cands)</text><line x1="106.0" y1="180" x2="106.0" y2="242" stroke="#94A3B8" stroke-width="0.9"/><text x="106.0" y="255" font-family="Termes, serif" font-size="11.8" fill="#5A626E" text-anchor="middle">0</text><line x1="153.0" y1="180" x2="153.0" y2="242" stroke="#E8EDF4" stroke-width="0.9"/><text x="153.0" y="255" font-family="Termes, serif" font-size="11.8" fill="#5A626E" text-anchor="middle">11</text><line x1="200.0" y1="180" x2="200.0" y2="242" stroke="#E8EDF4" stroke-width="0.9"/><text x="200.0" y="255" font-family="Termes, serif" font-size="11.8" fill="#5A626E" text-anchor="middle">22</text><line x1="247.0" y1="180" x2="247.0" y2="242" stroke="#E8EDF4" stroke-width="0.9"/><text x="247.0" y="255" font-family="Termes, serif" font-size="11.8" fill="#5A626E" text-anchor="middle">33</text><line x1="294.0" y1="180" x2="294.0" y2="242" stroke="#E8EDF4" stroke-width="0.9"/><text x="294.0" y="255" font-family="Termes, serif" font-size="11.8" fill="#5A626E" text-anchor="middle">44</text><text x="200.0" y="268" font-family="Termes, serif" font-size="12.0" font-weight="700" fill="#141414" text-anchor="middle">Targets passing (out of 44)</text><text x="99" y="198.0" font-family="Termes, serif" font-size="12.4" font-weight="700" fill="#141414" text-anchor="end">ESMFold</text><rect x="106.0" y="184" width="17.1" height="10.5" rx="2.5" fill="#C94D32" opacity="0.93"/><text x="127.6" y="193.0" font-family="Termes, serif" font-size="11.6" font-weight="700" fill="#9E331D">4/44</text><rect x="106.0" y="196.7" width="106.8" height="10.5" rx="2.5" fill="#1B7E5E" opacity="0.93"/><text x="217.3" y="205.7" font-family="Termes, serif" font-size="11.6" font-weight="700" fill="#16654B">25/44</text><text x="99" y="228.0" font-family="Termes, serif" font-size="12.4" font-weight="700" fill="#141414" text-anchor="end">Protenix</text><rect x="106.0" y="214" width="12.8" height="10.5" rx="2.5" fill="#C94D32" opacity="0.93"/><text x="123.3" y="223.0" font-family="Termes, serif" font-size="11.6" font-weight="700" fill="#9E331D">3/44</text><rect x="106.0" y="226.7" width="119.6" height="10.5" rx="2.5" fill="#1B7E5E" opacity="0.93"/><text x="230.1" y="235.7" font-family="Termes, serif" font-size="11.6" font-weight="700" fill="#16654B">28/44</text></svg>
+      <div class="b-note">Explicit-global prompt: <b>7/44</b> vs. <b>25/44</b> (ESM) &amp; <b>28/44</b> (PTX).</div>
+    </div>
+  </div>
+  <div class="sub-grid">
+    <div class="pv-sub">(a) Thirteen benchmark tasks across four molecular classes</div>
+    <div></div>
+    <div class="pv-sub">(b) Stepwise motif filtering &amp; cross-predictor check</div>
+  </div>
+</div></body></html>

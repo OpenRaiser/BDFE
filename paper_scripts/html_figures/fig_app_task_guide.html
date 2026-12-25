@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="/root/.agents/skills/rwrite/references/html-figures-pptx/assets/common.css">
+<style>
+  @font-face { font-family: "Termes"; src: url("file:///usr/local/lib64/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneral.ttf"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "Termes"; src: url("file:///usr/local/lib64/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralBol.ttf"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "Termes"; src: url("file:///usr/local/lib64/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralItalic.ttf"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "Termes"; src: url("file:///usr/local/lib64/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/STIXGeneralBolIta.ttf"); font-weight: 700; font-style: italic; }
+  body { background: #fff; margin: 0; font-family: "Termes", serif; color: var(--ink); }
+
+  .fig { width: 900px; background: #fff; padding: 2px 4px; box-sizing: border-box; }
+  .band-title { font-size: 16.5px; font-weight: 700; color: var(--ink); margin: 10px 0 7px; padding-bottom: 3px; border-bottom: 1.2px solid #E2E8F0; display: flex; align-items: center; gap: 7px; }
+  .band-title:first-child { margin-top: 0; }
+  .dot { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  .row4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 10px; }
+  .row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 10px; }
+  .row6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 16px; }
+  .tcard { text-align: center; padding: 2px 4px; background: transparent; border: none; }
+  .t-id { font-size: 15.6px; font-weight: 700; color: var(--ink); }
+  .t-img { height: 68px; width: 100%; object-fit: contain; display: block; margin: 3px auto; }
+  .t-io { font-size: 14.8px; color: var(--ink2); line-height: 1.24; }
+  .t-or { font-size: 14.4px; color: var(--muted); margin-top: 1px; }
+</style></head><body>
+<div class="fig">
+  <div class="band-title"><span class="dot" style="background:var(--blue-strong);"></span>Sequence Design (M1&ndash;M4): Fixed 3D Context &rarr; Discrete Sequence or SMILES</div>
+  <div class="row4">
+    <div class="tcard"><div class="t-id">M1 &middot; Protein Inverse Folding</div><img class="t-img" src="blender/entity_protein.png" alt="M1"><div class="t-io">Backbone &rarr; 20-AA seq</div><div class="t-or">ESMFold RMSD &le;2.0 &Aring;</div></div>
+    <div class="tcard"><div class="t-id">M2 &middot; RNA Inverse Folding</div><img class="t-img" src="blender/entity_rna.png" alt="M2"><div class="t-io">Sugar-P backbone &rarr; nt seq</div><div class="t-or">Protenix C4&prime; &le;4.0 &Aring;</div></div>
+    <div class="tcard"><div class="t-id">M3 &middot; DNA Binding Window</div><img class="t-img" src="blender/entity_dna.png" alt="M3"><div class="t-io">Protein+dsDNA &rarr; 6-bp seq</div><div class="t-or">Sense recovery &ge;3/6</div></div>
+    <div class="tcard"><div class="t-id">M4 &middot; Pharmacophore SMILES</div><img class="t-img" src="blender/M4_001_astra_3d.png" alt="M4"><div class="t-io">Pocket+3D sites &rarr; SMILES</div><div class="t-or">6/6 sites &le;1.0 &Aring;, 0 clash</div></div>
+  </div>
+
+  <div class="band-title"><span class="dot" style="background:var(--mint-strong);"></span>3D Structure Generation (M5, M6, M9): Fold Specification or Anchors &rarr; 3D Backbone</div>
+  <div class="row3">
+    <div class="tcard"><div class="t-id">M5 &middot; De Novo Protein Backbone</div><img class="t-img" src="blender/M5_rfd_fold_beta.png" alt="M5"><div class="t-io">Fold class + R<sub>g</sub> &rarr; 3D backbone</div><div class="t-or">ProteinMPNN &rarr; ESMFold &le;2.0 &Aring;</div></div>
+    <div class="tcard"><div class="t-id">M6 &middot; Flanking-Context Loop</div><img class="t-img" src="blender/M6_002_astra.png" alt="M6"><div class="t-io">Scaffold anchors &rarr; loop seq + 3D</div><div class="t-or">Full-chain ESMFold &le;2.0 &Aring;</div></div>
+    <div class="tcard"><div class="t-id">M9 &middot; De Novo RNA Backbone</div><img class="t-img" src="blender/M9_034_odesign.png" alt="M9"><div class="t-io">Topology + R<sub>g</sub> &rarr; RNA 3D</div><div class="t-or">ComplexMPNN &rarr; Protenix &le;4.0 &Aring;</div></div>
+  </div>
+
+  <div class="band-title"><span class="dot" style="background:var(--coral-strong);"></span>Joint Sequence&ndash;Structure Co-Design (M7, M8a&ndash;c, M10, M11): Simultaneous Identity + 3D Coordinates</div>
+  <div class="row6">
+    <div class="tcard"><div class="t-id">M7 &middot; Discontinuous Protein Motif</div><img class="t-img" src="blender/M7_018_rfd.png" alt="M7"><div class="t-io">3D motif &rarr; seq + scaffold 3D</div><div class="t-or">Motif &le;1.5 &Aring;, global &le;3.0 &Aring;</div></div>
+    <div class="tcard"><div class="t-id">M8a &middot; Peptide/Protein Binder</div><img class="t-img" src="blender/M8a_boltzgen_pass.png" alt="M8a"><div class="t-io">Receptor+hotspots &rarr; binder</div><div class="t-or">Protenix ipTM &ge;0.60, pose &le;5 &Aring;</div></div>
+    <div class="tcard"><div class="t-id">M8c &middot; VHH Antibody CDR3</div><img class="t-img" src="blender/M8c_boltzgen_pass.png" alt="M8c"><div class="t-io">Antigen+VHH FW &rarr; CDR3</div><div class="t-or">Joint-template CDR3 &le;2.0 &Aring;</div></div>
+    <div class="tcard"><div class="t-id">M10 &middot; 3D RNA Motif Scaffolding</div><img class="t-img" src="blender/M9_034_astra.png" alt="M10"><div class="t-io">RNA motif &rarr; nt seq + 3D</div><div class="t-or">Protenix motif &le;2.5, glob &le;4.5 &Aring;</div></div>
+    <div class="tcard"><div class="t-id">M8b &middot; 3D Fragment Linker</div><img class="t-img" src="blender/M8b_difflinker_pass.png" alt="M8b"><div class="t-io">Pocket+2 frags &rarr; linked SDF</div><div class="t-or">Frag &le;0.15 &Aring;, PoseBusters pass</div></div>
+    <div class="tcard"><div class="t-id">M11 &middot; Unanchored Pocket Ligand</div><img class="t-img" src="blender/M11_molpilot_fsp3.png" alt="M11"><div class="t-io">Pocket cavity &rarr; SMILES + 3D</div><div class="t-or">PoseBusters + Vina &le;&minus;3.5/&minus;5.0</div></div>
+  </div>
+</div></body></html>
