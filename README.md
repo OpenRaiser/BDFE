@@ -49,8 +49,8 @@ BDFE spans **4 molecular classes × 3 output modalities** (`9` populated matrix 
 ## ⚡ Quickstart (Zero GPU Required for Scoreboard & Smoke Test)
 
 ```bash
-git clone https://github.com/bdfe-bench/bdfe-open.git
-cd bdfe-open
+git clone https://github.com/OpenRaiser/BDFE.git
+cd BDFE
 
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[test]"
@@ -117,6 +117,21 @@ bdfe report --run ./runs/my-model-a0 --run ./runs/my-model-a1 --views scoreboard
 ---
 
 ## 📊 Multi-Track Leaderboard & Local → Global Progression
+
+### Benchmark Results Across All Models & Modalities (`Overall → Protein → RNA → Molecule`)
+
+<p align="center">
+  <img src="assets/bdfe_leaderboard_overall.png" alt="BDFE Overall BDFE@1 Leaderboard" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/bdfe_leaderboard_protein.png" alt="BDFE Protein Design Leaderboard" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/bdfe_leaderboard_rna.png" alt="BDFE RNA Design Leaderboard" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/bdfe_leaderboard_molecule.png" alt="BDFE Small-Molecule Design Leaderboard" width="100%" />
+</p>
 
 ### Official Multi-Track Summary (Chance-Corrected %, `BDFE-v3.0-hardened`)
 

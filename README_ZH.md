@@ -49,8 +49,8 @@ BDFE 覆盖 **4 类分子 × 3 种输出模态**，形成 **9 个有效矩阵格
 ## ⚡ 快速上手（无需 GPU 即可跑通冒烟测试与查看全赛道榜单）
 
 ```bash
-git clone https://github.com/bdfe-bench/bdfe-open.git
-cd bdfe-open
+git clone https://github.com/OpenRaiser/BDFE.git
+cd BDFE
 
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[test]"
@@ -117,6 +117,21 @@ bdfe report --run ./runs/my-model-a0 --run ./runs/my-model-a1 --views scoreboard
 ---
 
 ## 📊 全赛道总榜与「从局部到全局」分数梯度
+
+### 全模型与四大维度榜单总览（`Overall → Protein → RNA → Molecule`）
+
+<p align="center">
+  <img src="assets/bdfe_leaderboard_overall.png" alt="BDFE Overall 总榜" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/bdfe_leaderboard_protein.png" alt="BDFE Protein 蛋白设计榜单" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/bdfe_leaderboard_rna.png" alt="BDFE RNA 设计榜单" width="100%" />
+</p>
+<p align="center">
+  <img src="assets/bdfe_leaderboard_molecule.png" alt="BDFE Small-Molecule 小分子设计榜单" width="100%" />
+</p>
 
 ### 多赛道核心得分（机会校正后 %，`BDFE-v3.0-hardened`）
 
