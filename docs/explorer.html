@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BDFE · Outputs, Prompts &amp; Agent Trajectories Explorer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/style.css">
+<style>
+:root {
+  --warn: #9a5b13; --warn-bg: #fdf5e6;
+  --purp: #5b34a5; --purp-bg: #f5f2fc;
+  --code-bg: #16191e; --code-ink: #e6eaef;
+  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+body { background: var(--paper); font-size: 13.5px; }
+
+/* Sub-toolbar below shared site-nav */
+.exp-toolbar {
+  background: var(--paper); border-bottom: 1px solid var(--rule-soft);
+}
+.exp-toolbar-inner {
+  max-width: 1480px; margin: 0 auto; padding: 10px 1.5rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.tb-left { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.tb-left h1 { font-size: 1.08rem; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin: 0; }
+.tb-stat { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.search-in {
+  border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+  padding: 0.42em 0.75em; font-family: inherit; font-size: 0.8rem; width: 205px; outline: none;
+}
+.search-in:focus { border-color: var(--ink); }
+
+.h-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+  padding: 0.42em 0.82em; font-family: inherit; font-size: 0.78rem; font-weight: 500;
+  cursor: pointer; transition: background .14s, border-color .14s, color .14s; text-decoration: none;
+}
+.h-btn:hover { border-color: var(--ink); background: var(--tint); }
+.h-btn.active, .h-btn.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+.h-btn.accent-outline { border-color: var(--accent); color: var(--accent); }
+.h-btn.accent-outline:hover { background: var(--accent); color: #fff; }
+
+/* Task strip */
+.task-strip-wrap { background: var(--tint); border-bottom: 1px solid var(--rule-soft); }
+.task-strip {
+  max-width: 1480px; margin: 0 auto; padding: 6px 1.5rem;
+  display: flex; gap: 0; overflow-x: auto;
+}
+.t-tab {
+  flex: none; border: 1px solid var(--rule); background: var(--paper); color: var(--body);
+  padding: 5px 10px; font-family: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: baseline; gap: 4px; transition: background .12s, color .12s;
+}
+.t-tab + .t-tab { border-left: none; }
+.t-tab:hover { background: var(--tint); color: var(--ink); }
+.t-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.t-tab small { font-weight: 400; font-size: 0.69rem; opacity: 0.72; }
+
+/* Matrix view */
+.page-shell { max-width: 1480px; margin: 0 auto; padding: 14px 1.5rem 28px; }
+.mat-bar { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+.mat-title { font-size: 0.98rem; font-weight: 700; color: var(--ink); }
+.mat-sub { font-size: 0.8rem; color: var(--muted); margin-left: 8px; }
+.legend { display: flex; gap: 12px; font-size: 0.76rem; color: var(--muted); flex-wrap: wrap; align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 4px; }
+.ldot { width: 9px; height: 9px; display: inline-block; }
+.ldot.pass { background: var(--jade); } .ldot.fail { background: var(--copper); }
+.ldot.refusal { background: var(--warn); } .ldot.unparseable { background: #9aa3ae; }
+
+.mat-scroll {
+  overflow: auto; max-height: calc(100vh - 210px);
+  border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink);
+  border-left: 1px solid var(--rule-soft); border-right: 1px solid var(--rule-soft);
+  background: var(--paper);
+}
+table.mat { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 0.76rem; font-variant-numeric: tabular-nums; }
+table.mat th {
+  position: sticky; top: 0; z-index: 5; background: var(--paper);
+  border-bottom: 1px solid var(--rule); border-right: 1px solid var(--rule-soft);
+  padding: 6px 5px; text-align: center; font-weight: 600; color: var(--ink); min-width: 76px; max-width: 108px;
+}
+table.mat th.sticky-col, table.mat td.sticky-col {
+  position: sticky; left: 0; z-index: 6; background: var(--paper);
+  border-right: 1px solid var(--rule); text-align: left; min-width: 175px; max-width: 220px; padding: 5px 10px;
+}
+table.mat th.sticky-col { z-index: 10; }
+table.mat td { border-bottom: 1px solid var(--rule-soft); border-right: 1px solid var(--rule-soft); padding: 3px; text-align: center; }
+table.mat tbody tr:hover td.sticky-col { background: var(--tint); }
+.trk-mini {
+  display: inline-block; font-size: 0.63rem; font-weight: 600; padding: 0px 4px;
+  border: 1px solid var(--rule-soft); background: var(--tint); color: var(--muted); margin-bottom: 2px;
+}
+.m-col-nm { display: block; font-size: 0.72rem; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-btn {
+  width: 100%; min-height: 26px; border: 1px solid transparent; cursor: pointer;
+  font-family: inherit; font-size: 0.72rem; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 2px; padding: 2px 3px;
+  transition: border-color .1s, transform .08s;
+}
+.c-btn:hover { border-color: var(--ink); transform: scale(1.03); }
+.c-pass { background: var(--jade-bg); color: var(--jade); }
+.c-fail { background: var(--copper-bg); color: var(--copper); }
+.c-refusal, .c-timeout { background: var(--warn-bg); color: var(--warn); }
+.c-unparseable { background: var(--tint); color: var(--muted); }
+.c-missing { background: transparent; color: var(--rule); cursor: default; }
+
+/* Inspector Layout */
+.insp-shell {
+  max-width: 1480px; margin: 0 auto;
+  display: grid; grid-template-columns: 235px minmax(0, 1fr);
+  min-height: calc(100vh - 140px);
+  border-left: 1px solid var(--rule-soft); border-right: 1px solid var(--rule-soft);
+}
+.sidebar {
+  border-right: 1px solid var(--rule-soft); background: var(--paper);
+  max-height: calc(100vh - 140px); overflow-y: auto; position: sticky; top: 52px;
+}
+.sb-nav {
+  display: flex; gap: 0; border-bottom: 1px solid var(--rule-soft);
+  position: sticky; top: 0; background: var(--paper); z-index: 4;
+}
+.sb-nav button {
+  flex: 1; border: none; background: var(--paper); color: var(--ink); padding: 7px 6px;
+  font-family: inherit; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+}
+.sb-nav button + button { border-left: 1px solid var(--rule-soft); }
+.sb-nav button:hover { background: var(--tint); }
+
+.tgt-row {
+  padding: 7px 11px; border-bottom: 1px solid var(--rule-soft); cursor: pointer;
+  display: flex; justify-content: space-between; align-items: center; gap: 6px;
+}
+.tgt-row:hover { background: var(--tint); }
+.tgt-row.active { background: var(--tint); border-left: 2.5px solid var(--ink); padding-left: 8.5px; }
+.tgt-id { font-weight: 700; color: var(--ink); font-size: 0.8rem; }
+.tgt-sub { font-size: 0.7rem; color: var(--muted); display: block; margin-top: 1px; }
+.tgt-cnt { font-size: 0.7rem; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tgt-cnt.good { color: var(--jade); }
+
+.main-col { padding: 14px 18px 40px; min-width: 0; }
+.tgt-head {
+  display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 10px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--rule); margin-bottom: 12px;
+}
+.tgt-head h2 { margin: 0; font-size: 1.12rem; font-weight: 800; color: var(--ink); letter-spacing: -0.015em; }
+.tgt-head .sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+/* Model strip */
+.model-strip { border: 1px solid var(--rule-soft); background: var(--tint); padding: 9px 11px; margin-bottom: 12px; }
+.mg-line { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+.mg-line:last-child { margin-bottom: 0; }
+.mg-lbl { width: 82px; flex: none; font-size: 0.69rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); padding-top: 5px; }
+.mg-list { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; }
+.mpill {
+  border: 1px solid var(--rule); background: var(--paper); color: var(--body);
+  padding: 3px 8px; font-family: inherit; font-size: 0.76rem; font-weight: 500; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.mpill:hover { border-color: var(--ink); color: var(--ink); }
+.mpill.active { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 600; }
+.sdot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.sdot.pass { background: var(--jade); } .sdot.fail { background: var(--copper); }
+.sdot.refusal, .sdot.timeout { background: var(--warn); } .sdot.unparseable { background: #9aa3ae; }
+
+/* Record header & tabs */
+.rec-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.s-grp { display: inline-flex; }
+.s-btn {
+  border: 1px solid var(--rule); background: var(--paper); color: var(--body);
+  padding: 3px 8px; font-family: inherit; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+}
+.s-btn + .s-btn { border-left: none; }
+.s-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.s-btn.ok { color: var(--jade); }
+.s-btn.active.ok { color: #fff; }
+
+.sub-tabs { display: flex; gap: 0; border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
+.st-btn {
+  border: none; background: transparent; color: var(--muted); padding: 7px 14px;
+  font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.st-btn:hover { color: var(--ink); }
+.st-btn.active { color: var(--ink); border-bottom-color: var(--ink); }
+.st-badge {
+  font-size: 0.69rem; padding: 1px 5px; margin-left: 4px;
+  background: var(--tint); border: 1px solid var(--rule-soft); color: var(--accent); font-variant-numeric: tabular-nums;
+}
+
+/* Split: left content + right persistent 3D/2D dock */
+.insp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 370px; gap: 16px; align-items: start; }
+.insp-grid.hide-dock { grid-template-columns: 1fr; }
+.insp-grid.hide-dock .dock { display: none; }
+
+.dock {
+  position: sticky; top: 64px; border: 1px solid var(--rule); background: var(--paper);
+  padding: 11px; display: flex; flex-direction: column; gap: 8px;
+}
+.dock-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.dock-top b { font-size: 0.82rem; color: var(--ink); }
+#canvas3d {
+  width: 100%; height: 320px; display: block; border: 1px solid var(--rule-soft); background: #fff; cursor: grab;
+}
+#canvas3d:active { cursor: grabbing; }
+.dock-tools { display: flex; gap: 5px; flex-wrap: wrap; }
+.dock-tools .h-btn { padding: 3px 7px; font-size: 0.72rem; }
+.mol2d-wrap { border-top: 1px solid var(--rule-soft); padding-top: 8px; }
+.mol2d-box { background: #fff; border: 1px solid var(--rule-soft); padding: 4px; text-align: center; }
+.mol2d-box svg { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+/* Content cards */
+.verdict {
+  padding: 9px 12px; border: 1px solid var(--rule); margin-bottom: 12px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  font-size: 0.82rem; font-weight: 600;
+}
+.verdict.pass { background: var(--jade-bg); border-color: var(--jade); color: var(--jade); }
+.verdict.fail { background: var(--copper-bg); border-color: var(--copper); color: var(--copper); }
+.verdict.refusal, .verdict.timeout { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+.verdict.unparseable, .verdict.missing { background: var(--tint); border-color: var(--rule); color: var(--muted); }
+
+.panel { border: 1px solid var(--rule-soft); background: var(--paper); padding: 12px; margin-bottom: 12px; }
+.lbl { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 6px; }
+.kv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(162px, 1fr)); gap: 6px; }
+.kv { border: 1px solid var(--rule-soft); background: var(--tint); padding: 6px 8px; }
+.kv-k { font-size: 0.68rem; color: var(--muted); font-family: var(--mono); word-break: break-all; }
+.kv-v { font-size: 0.79rem; font-weight: 600; color: var(--ink); font-family: var(--mono); margin-top: 2px; word-break: break-word; }
+
+/* Trajectory steps */
+.traj-bar {
+  border: 1px solid var(--rule-soft); background: var(--tint); padding: 9px 12px; margin-bottom: 10px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 0.78rem;
+}
+.traj-bar b { color: var(--ink); font-family: var(--mono); }
+.step { border: 1px solid var(--rule-soft); background: var(--paper); margin-bottom: 8px; }
+.step-h {
+  padding: 7px 11px; background: var(--tint); border-bottom: 1px solid var(--rule-soft);
+  display: flex; justify-content: space-between; align-items: center; gap: 8px; cursor: pointer; user-select: none;
+}
+.step-h:hover { background: #edf0f4; }
+.step.collapsed .step-b { display: none; }
+.step.collapsed .step-h { border-bottom: none; }
+.step-b { padding: 10px 12px; }
+.sb-tag { font-size: 0.69rem; font-weight: 700; padding: 1px 6px; margin-right: 6px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+.sb-tag.agent { border-color: var(--accent); color: var(--accent); }
+.msg-box {
+  background: var(--tint); border: 1px solid var(--rule-soft); padding: 8px 10px;
+  font-size: 0.8rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word; max-height: 360px; overflow: auto;
+}
+.reason-box {
+  background: var(--purp-bg); border-left: 2.5px solid var(--purp); padding: 8px 10px;
+  font-size: 0.78rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; max-height: 240px; overflow: auto;
+}
+.cmd-box {
+  background: var(--code-bg); color: #8cc8ff; padding: 8px 10px;
+  font-family: var(--mono); font-size: 0.76rem; line-height: 1.48; white-space: pre-wrap; word-break: break-all; max-height: 240px; overflow: auto;
+}
+.obs-box {
+  background: #101318; color: #cfd6df; padding: 8px 10px;
+  font-family: var(--mono); font-size: 0.73rem; line-height: 1.44; white-space: pre-wrap; word-break: break-all; max-height: 300px; overflow: auto;
+}
+pre.raw {
+  background: var(--code-bg); color: var(--code-ink); padding: 10px 12px; margin: 0;
+  font-family: var(--mono); font-size: 0.75rem; line-height: 1.48; white-space: pre-wrap; word-break: break-all; max-height: 520px; overflow: auto;
+}
+.empty { padding: 26px 12px; text-align: center; color: var(--muted); font-size: 0.82rem; }
+
+@media (max-width: 1120px) {
+  .insp-grid { grid-template-columns: 1fr; }
+  .dock { position: static; }
+  .insp-shell { grid-template-columns: 195px minmax(0, 1fr); }
+}
+@media (max-width: 760px) {
+  .insp-shell { grid-template-columns: 1fr; }
+  .sidebar { position: static; max-height: 220px; border-right: none; border-bottom: 1px solid var(--rule-soft); }
+}
+</style>
+</head>
+<body>
+
+<header class="site-nav wide">
+  <div class="site-nav-inner">
+    <a class="nav-brand" href="index.html">BDFE <span>OpenRaiser</span></a>
+    <nav class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="index.html#explorer">3D Showcase</a>
+      <a href="index.html#leaderboard">Leaderboard</a>
+      <a href="index.html#specialists">28 Specialists</a>
+      <a class="nav-cta active" href="explorer.html">Outputs &amp; Trajectories</a>
+      <a href="https://github.com/OpenRaiser/BDFE" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="exp-toolbar">
+  <div class="exp-toolbar-inner">
+    <div class="tb-left">
+      <h1>Outputs, Prompts &amp; Agent Trajectories</h1>
+      <span class="tb-stat" id="global-stats">Loading index...</span>
+    </div>
+    <div class="tb-right">
+      <input id="search-box" class="search-in" type="text" placeholder="Search target or PDB (e.g. 9OWR, M7_022)">
+      <div class="seg-group" id="track-seg">
+        <button class="seg-btn active" data-track="all">All</button>
+        <button class="seg-btn" data-track="A0">A0 No-Tool</button>
+        <button class="seg-btn" data-track="A1">A1 Harbor</button>
+        <button class="seg-btn" data-track="B">B Specialists</button>
+        <button class="seg-btn" data-track="AT">AT Text-Only</button>
+        <button class="seg-btn" data-track="Ctrl">Controls</button>
+      </div>
+      <div class="seg-group" id="mode-seg">
+        <button class="seg-btn active" data-mode="matrix">Matrix</button>
+        <button class="seg-btn" data-mode="inspector">Inspector</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="task-strip-wrap">
+  <div class="task-strip" id="taskbar"></div>
+</div>
+
+<!-- MATRIX VIEW -->
+<div class="page-shell" id="view-matrix">
+  <div class="mat-bar">
+    <div>
+      <span class="mat-title" id="mat-title"></span>
+      <span class="mat-sub" id="mat-sub"></span>
+    </div>
+    <div class="legend">
+      <span><i class="ldot pass"></i>Pass</span>
+      <span><i class="ldot fail"></i>Fail</span>
+      <span><i class="ldot refusal"></i>Refusal / Timeout</span>
+      <span><i class="ldot unparseable"></i>Unparseable</span>
+      <span>&bull; &ldquo;&#9889;&rdquo; Full multi-turn trajectory</span>
+      <span style="color:var(--accent);font-weight:600;">Click any cell to inspect &rarr;</span>
+    </div>
+  </div>
+  <div class="mat-scroll">
+    <table class="mat">
+      <thead id="mat-head"></thead>
+      <tbody id="mat-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- INSPECTOR VIEW -->
+<div class="insp-shell" id="view-inspector" style="display:none;">
+  <aside class="sidebar">
+    <div class="sb-nav">
+      <button id="prev-tgt">&larr; Prev</button>
+      <button id="next-tgt">Next &rarr;</button>
+    </div>
+    <div id="tgt-list"></div>
+  </aside>
+
+  <main class="main-col">
+    <div class="tgt-head">
+      <div>
+        <h2 id="insp-tgt-title">Select a target</h2>
+        <div class="sub" id="insp-tgt-meta"></div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="h-btn" id="toggle-dock-btn">Toggle 3D Dock</button>
+        <button class="h-btn accent-outline" id="jump-question-btn">Full Prompt (A0 / A1)</button>
+        <button class="h-btn" id="back-matrix-btn">&larr; Back to Matrix</button>
+      </div>
+    </div>
+
+    <div class="step collapsed" id="quick-q-card" style="margin-bottom:12px;">
+      <div class="step-h" onclick="this.parentElement.classList.toggle('collapsed')">
+        <span><span class="sb-tag agent">Prompt</span> <b style="font-size:0.78rem;color:var(--ink);">Quick Task Brief (click to expand Harbor instruction.md)</b></span>
+        <span style="font-size:0.74rem;color:var(--muted);" id="quick-q-meta">Expand</span>
+      </div>
+      <div class="step-b" id="quick-q-body"></div>
+    </div>
+
+    <div class="model-strip" id="model-groups"></div>
+
+    <div class="rec-bar" id="rec-header" style="display:none;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <b id="rec-model-title" style="font-size:0.92rem;color:var(--ink);"></b>
+        <div class="s-grp" id="sample-bar"></div>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button class="h-btn" id="copy-json-btn">Copy JSON</button>
+        <button class="h-btn" id="copy-raw-btn">Copy Raw</button>
+      </div>
+    </div>
+
+    <div class="sub-tabs" id="detail-tabs" style="display:none;">
+      <button class="st-btn" data-tab="prompt">Full Prompt (A0 / A1)</button>
+      <button class="st-btn active" data-tab="overview">Metrics &amp; Verdict</button>
+      <button class="st-btn" data-tab="trajectory">Agent Trajectory <span class="st-badge" id="traj-cnt">0</span></button>
+      <button class="st-btn" data-tab="raw">Raw Output &amp; JSON</button>
+    </div>
+
+    <div class="insp-grid" id="insp-grid">
+      <div style="min-width:0;">
+        <div id="tab-overview"></div>
+        <div id="tab-trajectory" style="display:none;"></div>
+        <div id="tab-raw" style="display:none;"></div>
+        <div id="tab-prompt" style="display:none;"></div>
+      </div>
+
+      <aside class="dock" id="struct-dock">
+        <div class="dock-top">
+          <b>Embedded 3D Preview</b>
+          <div class="seg-group" id="dock-src-seg">
+            <button class="seg-btn active" data-src="output" style="padding:3px 7px;font-size:0.71rem;">Output 3D</button>
+            <button class="seg-btn" data-src="input" style="padding:3px 7px;font-size:0.71rem;">Input 3D</button>
+          </div>
+        </div>
+        <div id="dock-caption" style="font-size:0.73rem;color:var(--muted);">Drag to rotate &middot; Scroll to zoom</div>
+        <canvas id="canvas3d" width="740" height="620" style="display:none;"></canvas>
+        <div id="dock-empty" class="empty" style="border:1px dashed var(--rule);padding:28px 10px;">No 3D coordinates for this output. Switch to &ldquo;Input 3D&rdquo; to inspect the target context.</div>
+        <div class="dock-tools">
+          <button class="h-btn" id="spin-3d-btn">Spin</button>
+          <button class="h-btn" id="reset-3d-btn">Reset</button>
+          <button class="h-btn" id="save-png-btn">Save PNG</button>
+          <a class="h-btn" id="dl-struct-btn" style="display:none;" download>Download</a>
+        </div>
+        <div class="mol2d-wrap" id="dock-2d-wrap" style="display:none;">
+          <div class="lbl">2D Chemical Structure (RDKit)</div>
+          <div class="mol2d-box" id="dock-2d-svg"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<script src="static/js/cartoon.js"></script>
+<script src="static/js/render.js"></script>
+<script>
+const S = {
+  meta: null,
+  isStatic: false,
+  task: 'M7',
+  track: 'all',
+  mode: 'matrix',
+  search: '',
+  matrixData: null,
+  targetData: null,
+  targetId: null,
+  selTrack: null,
+  selModel: null,
+  selSample: 0,
+  recordData: null,
+  recSeq: 0,
+  tab: 'overview',
+  dockSrc: 'output',
+  viewer: { yaw: 0.55, pitch: 0.32, roll: 0, zoom: 1.08, drag: false, lx: 0, ly: 0, spin: false, spinRaf: null, R: null, meshes: null, data: null, pc: null }
+};
+
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+async function api(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+function syncUrl() {
+  const u = new URL(window.location.href);
+  u.searchParams.set('task', S.task);
+  if (S.mode === 'inspector' && S.targetId) {
+    u.searchParams.set('target', S.targetId);
+    if (S.selTrack) u.searchParams.set('track', S.selTrack);
+    if (S.selModel) u.searchParams.set('model', S.selModel);
+  } else {
+    u.searchParams.delete('target'); u.searchParams.delete('track'); u.searchParams.delete('model');
+  }
+  history.replaceState(null, '', u.toString());
+}
+
+async function init() {
+  const qp = new URLSearchParams(window.location.search);
+  try {
+    const r = await fetch('/api/meta');
+    if (r.ok && (r.headers.get('content-type') || '').includes('json')) {
+      S.meta = await r.json();
+      S.isStatic = false;
+    } else {
+      throw new Error('no live api');
+    }
+  } catch (_) {
+    S.isStatic = true;
+    S.meta = await api('static/data/meta.json');
+  }
+  const st = S.meta.stats;
+  document.getElementById('global-stats').textContent = S.isStatic
+    ? `${st.targets} targets (full matrices) · 13 curated full-trajectory showcases ★ · Static GitHub Pages mode`
+    : `${st.targets} targets · ${st.eval_rows.toLocaleString()} evaluations · ${st.harbor_trials.toLocaleString()} full Harbor trajectories`;
+
+  if (qp.get('task') && S.meta.tasks.some(t => t.id === qp.get('task'))) {
+    S.task = qp.get('task');
+  }
+  renderTaskbar();
+  await loadMatrix();
+
+  const qTarget = qp.get('target');
+  if (qTarget) {
+    setMode('inspector', false);
+    const qTrk = qp.get('track');
+    const qMod = qp.get('model');
+    await openTarget(qTarget, qTrk, qMod, qTrk === 'A1' || qTrk === 'AT' || qp.get('tab') === 'trajectory');
+  }
+}
+
+function renderTaskbar() {
+  const el = document.getElementById('taskbar');
+  el.innerHTML = S.meta.tasks.map(t =>
+    `<button class="t-tab ${t.id===S.task?'active':''}" data-task="${t.id}">${t.id} <small>${t.cls} · ${t.n_targets}</small></button>`
+  ).join('');
+  el.querySelectorAll('.t-tab').forEach(b => {
+    b.onclick = async () => {
+      S.task = b.dataset.task;
+      S.targetId = null;
+      renderTaskbar();
+      await loadMatrix();
+      if (S.mode === 'inspector' && S.matrixData.rows.length) {
+        await openTarget(S.matrixData.rows[0].target_id);
+      } else {
+        syncUrl();
+      }
+    };
+  });
+}
+
+async function loadMatrix() {
+  if (!S.isStatic) {
+    S.matrixData = await api(`/api/task_matrix?task=${encodeURIComponent(S.task)}&track=${encodeURIComponent(S.track)}`);
+  } else {
+    const raw = await api(`static/data/matrix_${encodeURIComponent(S.task)}.json`);
+    if (S.track === 'all') {
+      S.matrixData = raw;
+    } else {
+      const idxs = [];
+      raw.models.forEach((m, i) => { if (m.track === S.track) idxs.push(i); });
+      S.matrixData = {
+        task: raw.task, meta: raw.meta,
+        models: idxs.map(i => raw.models[i]),
+        rows: raw.rows.map(r => ({
+          target_id: r.target_id, pdb_id: r.pdb_id, extra: r.extra,
+          n_pass: r.n_pass, n_models: r.n_models, curated: r.curated,
+          cells: idxs.map(i => r.cells[i])
+        }))
+      };
+    }
+  }
+  renderMatrix();
+  renderSidebarTargets();
+}
+
+function filteredRows() {
+  if (!S.matrixData) return [];
+  const q = S.search.trim().toLowerCase();
+  if (!q) return S.matrixData.rows;
+  return S.matrixData.rows.filter(r =>
+    r.target_id.toLowerCase().includes(q) ||
+    (r.pdb_id || '').toLowerCase().includes(q) ||
+    (r.extra || '').toLowerCase().includes(q)
+  );
+}
+
+function renderMatrix() {
+  const d = S.matrixData;
+  document.getElementById('mat-title').textContent = `${d.task} · ${d.meta.name}`;
+  document.getElementById('mat-sub').textContent = `${d.meta.cls} / ${d.meta.mod} · ${d.rows.length} targets × ${d.models.length} model tracks`;
+
+  document.getElementById('mat-head').innerHTML =
+    '<tr><th class="sticky-col">Target / PDB (Passes)</th>' +
+    d.models.map(m =>
+      `<th title="${esc(m.track + ': ' + m.model)}"><span class="trk-mini">${esc(m.track)}</span><span class="m-col-nm">${esc(m.model)}</span></th>`
+    ).join('') + '</tr>';
+
+  const body = document.getElementById('mat-body');
+  body.innerHTML = filteredRows().map(r => {
+    const cells = r.cells.map((c, idx) => {
+      const m = d.models[idx];
+      if (c.st === 'missing') return `<td><button class="c-btn c-missing" disabled>&mdash;</button></td>`;
+      const lbl = c.st === 'pass' ? `${c.p}/${c.n}` : (c.st === 'refusal' ? 'Ref' : (c.st === 'timeout' ? 'T/O' : (c.st === 'unparseable' ? 'Err' : `0/${c.n}`)));
+      const td = c.traj ? '<span style="font-size:9px;">&#9889;</span>' : '';
+      return `<td><button class="c-btn c-${c.st}" data-tid="${r.target_id}" data-tr="${esc(m.track)}" data-ml="${esc(m.model)}" title="${esc(r.target_id + ' · ' + m.track + ':' + m.model + ' · ' + c.m)}">${lbl}${td}</button></td>`;
+    }).join('');
+    const star = (S.isStatic && r.curated) ? '<span style="color:var(--accent);margin-right:3px;" title="Full prompts, 3D viewer & trajectories included on GitHub Pages">&#9733;</span>' : '';
+    return `<tr>
+      <td class="sticky-col" style="cursor:pointer;" data-open-tid="${r.target_id}">
+        ${star}<b>${r.target_id}</b> <span style="color:var(--muted);font-size:0.7rem;">${esc(r.extra)}</span>
+        <span style="float:right;font-size:0.7rem;color:${r.n_pass>0?'var(--jade)':'var(--muted)'};font-weight:700;">${r.n_pass}/${r.n_models}</span>
+      </td>${cells}</tr>`;
+  }).join('');
+
+  body.querySelectorAll('.c-btn:not([disabled])').forEach(btn => {
+    btn.onclick = () => jumpToCell(btn.dataset.tid, btn.dataset.tr, btn.dataset.ml);
+  });
+  body.querySelectorAll('td[data-open-tid]').forEach(td => {
+    td.onclick = () => { setMode('inspector', false); openTarget(td.dataset.openTid); };
+  });
+}
+
+function renderSidebarTargets() {
+  const el = document.getElementById('tgt-list');
+  el.innerHTML = filteredRows().map(r => {
+    const star = (S.isStatic && r.curated) ? '<span style="color:var(--accent);margin-right:3px;">&#9733;</span>' : '';
+    return `
+    <div class="tgt-row ${r.target_id===S.targetId?'active':''}" data-tid="${r.target_id}">
+      <div>
+        <span class="tgt-id">${star}${r.target_id}</span>
+        <span class="tgt-sub">${esc(r.extra || S.task)}</span>
+      </div>
+      <span class="tgt-cnt ${r.n_pass>0?'good':''}">${r.n_pass}/${r.n_models}</span>
+    </div>`;
+  }).join('');
+  el.querySelectorAll('.tgt-row').forEach(d => { d.onclick = () => openTarget(d.dataset.tid); });
+}
+
+function setMode(m, autoLoad = true) {
+  S.mode = m;
+  document.querySelectorAll('#mode-seg button').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+  document.getElementById('view-matrix').style.display = m === 'matrix' ? 'block' : 'none';
+  document.getElementById('view-inspector').style.display = m === 'inspector' ? 'grid' : 'none';
+  if (autoLoad && m === 'inspector' && !S.targetId && S.matrixData && S.matrixData.rows.length) {
+    const defTid = (S.isStatic && S.meta.curated && S.meta.curated[S.task]) ? S.meta.curated[S.task] : S.matrixData.rows[0].target_id;
+    openTarget(defTid);
+  } else {
+    syncUrl();
+  }
+}
+
+async function jumpToCell(tid, tr, ml) {
+  setMode('inspector', false);
+  await openTarget(tid, tr, ml, tr === 'A1' || tr === 'AT');
+}
+
+async function openTarget(tid, prefTrack = null, prefModel = null, preferTrajTab = false) {
+  S.targetId = tid;
+  renderSidebarTargets();
+  if (S.isStatic) {
+    const curatedTid = S.meta.curated && S.meta.curated[S.task];
+    if (tid !== curatedTid) {
+      S.targetData = null;
+      S.recordData = null;
+      document.getElementById('insp-tgt-title').textContent = `${tid} — Matrix Summary Only (Static GitHub Pages Mode)`;
+      document.getElementById('insp-tgt-meta').textContent = `Full 539-target score matrices are live online; curated target ★ ${curatedTid} includes complete prompts, 3D viewer, and Harbor trajectories.`;
+      document.getElementById('model-groups').innerHTML = `
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:4px 2px;">
+          <span style="font-size:0.82rem;color:var(--body);">
+            To keep GitHub Pages fast, full prompts, 3D structures, and multi-turn Harbor trajectories are pre-bundled for <b>13 curated showcase targets</b> (marked &#9733;, one per task). Run <code>python scripts/serve_explorer.py</code> locally to inspect all 539 targets &amp; 5,390 trajectories.
+          </span>
+          <button class="h-btn primary" onclick="openTarget('${esc(curatedTid)}')">Open &#9733; ${esc(curatedTid)} Full Showcase &rarr;</button>
+        </div>`;
+      document.getElementById('rec-header').style.display = 'none';
+      document.getElementById('detail-tabs').style.display = 'none';
+      document.getElementById('tab-overview').innerHTML = '';
+      document.getElementById('tab-trajectory').innerHTML = '';
+      document.getElementById('tab-raw').innerHTML = '';
+      document.getElementById('tab-prompt').innerHTML = '';
+      document.getElementById('canvas3d').style.display = 'none';
+      document.getElementById('dock-empty').style.display = 'block';
+      document.getElementById('dock-2d-wrap').style.display = 'none';
+      syncUrl();
+      return;
+    }
+    S.targetData = await api(`static/data/targets/${encodeURIComponent(tid)}.json`);
+  } else {
+    S.targetData = await api(`/api/target?task=${encodeURIComponent(S.task)}&target_id=${encodeURIComponent(tid)}`);
+  }
+  const td = S.targetData;
+  document.getElementById('insp-tgt-title').textContent =
+    `${td.target_id}${td.pdb_id ? ' · PDB ' + td.pdb_id : ''} — ${td.task_meta.name}`;
+  document.getElementById('insp-tgt-meta').textContent =
+    `${td.task_meta.cls} / ${td.task_meta.mod} · ${td.models.length} model configurations evaluated`;
+
+  renderPromptTab();
+  renderModelGroups();
+
+  let pick = null;
+  if (prefTrack && prefModel) pick = td.models.find(m => m.track === prefTrack && m.model === prefModel);
+  if (!pick && S.selTrack && S.selModel) pick = td.models.find(m => m.track === S.selTrack && m.model === S.selModel);
+  if (!pick) pick = td.models.find(m => m.track === 'A1') || td.models[0];
+  if (pick) {
+    const bestS = pick.samples.find(s => s.passed) || pick.samples[0];
+    await selectRecord(pick.track, pick.model, bestS.sample_idx, preferTrajTab);
+  }
+}
+
+function renderModelGroups() {
+  const td = S.targetData;
+  const byTrack = {};
+  const labels = { A1: 'A1 Harbor', A0: 'A0 No-Tool', B: 'B Specialists', AT: 'AT Text-Only', Ctrl: 'Controls' };
+  const order = ['A1', 'A0', 'B', 'AT', 'Ctrl'];
+  td.models.forEach(m => {
+    if (S.track !== 'all' && m.track !== S.track) return;
+    (byTrack[m.track] = byTrack[m.track] || []).push(m);
+  });
+  const el = document.getElementById('model-groups');
+  el.innerHTML = order.filter(tr => byTrack[tr] && byTrack[tr].length).map(tr => `
+    <div class="mg-line">
+      <div class="mg-lbl">${labels[tr] || tr}</div>
+      <div class="mg-list">
+        ${byTrack[tr].map(m => {
+          const act = m.track === S.selTrack && m.model === S.selModel;
+          const st = m.any_pass ? 'pass' : m.samples[0].status;
+          const pCnt = m.samples.filter(s => s.passed).length;
+          const extra = m.samples.length > 1 ? ` ${pCnt}/${m.samples.length}` : '';
+          const tdDot = m.has_traj ? ' &#9889;' : '';
+          return `<button class="mpill ${act?'active':''}" data-tr="${esc(m.track)}" data-ml="${esc(m.model)}">
+            <i class="sdot ${st}"></i>${esc(m.model)}${extra}${tdDot}
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+  `).join('') || '<div class="empty">No runs under current track filter. Switch to &ldquo;All&rdquo;.</div>';
+
+  el.querySelectorAll('.mpill').forEach(b => {
+    b.onclick = () => {
+      const mObj = td.models.find(x => x.track === b.dataset.tr && x.model === b.dataset.ml);
+      const bestS = mObj.samples.find(s => s.passed) || mObj.samples[0];
+      selectRecord(b.dataset.tr, b.dataset.ml, bestS.sample_idx, false);
+    };
+  });
+}
+
+async function selectRecord(tr, ml, sidx, preferTrajTab = false) {
+  S.selTrack = tr; S.selModel = ml; S.selSample = sidx;
+  syncUrl();
+  renderModelGroups();
+  document.getElementById('rec-header').style.display = 'flex';
+  document.getElementById('detail-tabs').style.display = 'flex';
+  document.getElementById('rec-model-title').textContent = `[${tr}] ${ml}`;
+
+  const mObj = S.targetData.models.find(x => x.track === tr && x.model === ml);
+  const sbar = document.getElementById('sample-bar');
+  sbar.innerHTML = (mObj ? mObj.samples : []).map(s => `
+    <button class="s-btn ${s.sample_idx===sidx?'active':''} ${s.passed?'ok':''}" data-sidx="${s.sample_idx}">
+      s=${s.sample_idx} (${s.passed?'Pass':s.status})
+    </button>
+  `).join('');
+  sbar.querySelectorAll('.s-btn').forEach(b => {
+    b.onclick = () => selectRecord(tr, ml, Number(b.dataset.sidx), false);
+  });
+
+  const seq = ++S.recSeq;
+  document.getElementById('tab-overview').innerHTML = '<div class="empty">Loading evaluation &amp; 3D structure...</div>';
+  document.getElementById('dock-caption').textContent = 'Loading 3D preview...';
+  let rd = null;
+  if (S.isStatic) {
+    const recMap = (S.targetData && S.targetData.records) || {};
+    rd = recMap[`${tr}::${ml}::${sidx}`] || Object.values(recMap).find(x => x.track === tr && x.model === ml);
+    if (!rd) {
+      document.getElementById('tab-overview').innerHTML = '<div class="empty">Record not included in static bundle.</div>';
+      return;
+    }
+  } else {
+    rd = await api(
+      `/api/record?task=${encodeURIComponent(S.task)}&target_id=${encodeURIComponent(S.targetId)}&track=${encodeURIComponent(tr)}&model=${encodeURIComponent(ml)}&sample_idx=${sidx}`
+    );
+  }
+  if (seq !== S.recSeq) return;
+  S.recordData = rd;
+
+  const nSteps = rd.trajectory
+    ? (rd.trajectory.steps ? rd.trajectory.steps.length : (rd.trajectory.turns ? rd.trajectory.turns.length : 0))
+    : 0;
+  document.getElementById('traj-cnt').textContent = nSteps > 0 ? `${nSteps}` : '0';
+
+  renderOverviewTab();
+  renderTrajectoryTab();
+  renderRawTab();
+  S.dockSrc = rd.struct_3d ? 'output' : ((S.targetData && S.targetData.input_3d) ? 'input' : 'output');
+  renderStructDock();
+
+  if (preferTrajTab && nSteps > 0) switchTab('trajectory');
+  else if (S.tab === 'trajectory' && nSteps === 0) switchTab('overview');
+  else switchTab(S.tab);
+}
+
+function switchTab(name) {
+  S.tab = name;
+  document.querySelectorAll('#detail-tabs .st-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+  ['overview', 'trajectory', 'raw', 'prompt'].forEach(t => {
+    document.getElementById('tab-' + t).style.display = t === name ? 'block' : 'none';
+  });
+}
+
+function renderOverviewTab() {
+  const rd = S.recordData;
+  const ev = rd.eval || {};
+  const pm = rd.pred_meta || {};
+  const usage = pm.usage || {};
+  const vLabel = rd.passed ? 'STRICT PASS' : rd.status.toUpperCase();
+  const latStr = pm.latency_sec != null ? `${Number(pm.latency_sec).toFixed(1)}s` : '—';
+  const tokStr = usage.completion_tokens != null
+    ? `in ${(usage.prompt_tokens||0).toLocaleString()} / out ${(usage.completion_tokens||0).toLocaleString()}` : '—';
+  const costStr = usage.cost_usd != null ? `$${Number(usage.cost_usd).toFixed(4)}` : '—';
+
+  const skip = new Set(['evaluator_version','model','task_id','variant','target_id','sample_idx','clean_seq']);
+  const kvs = Object.entries(ev).filter(([k,v]) => !skip.has(k) && v !== null && v !== undefined && v !== '').map(([k, v]) => {
+    let vs = typeof v === 'number' ? (Number.isInteger(v) ? String(v) : v.toFixed(4).replace(/\.?0+$/,'')) : (typeof v === 'object' ? JSON.stringify(v) : String(v));
+    if (vs.length > 85) vs = vs.slice(0, 85) + '…';
+    return `<div class="kv"><div class="kv-k">${esc(k)}</div><div class="kv-v">${esc(vs)}</div></div>`;
+  }).join('');
+
+  const seqBlk = ev.clean_seq ? `<div class="panel"><div class="lbl">Designed Sequence (${ev.clean_seq.length})</div><div class="msg-box" style="font-family:var(--mono);">${esc(ev.clean_seq)}</div></div>` : '';
+  const errBlk = pm.error ? `<div class="panel" style="border-color:var(--warn);"><div class="lbl" style="color:var(--warn);">Provider / Execution Error</div><div class="msg-box">${esc(pm.error)}</div></div>` : '';
+
+  document.getElementById('tab-overview').innerHTML = `
+    <div class="verdict ${rd.status}">
+      <span>${vLabel} &middot; ${rd.target_id} &middot; [${rd.track}] ${esc(rd.model)} (s=${rd.sample_idx})</span>
+      <span style="font-family:var(--mono);font-size:0.75rem;">${latStr} &middot; ${tokStr} &middot; ${costStr}</span>
+    </div>
+    ${errBlk}${seqBlk}
+    <div class="panel">
+      <div class="lbl">Evaluation Metrics (BDFE-v3.0-hardened)</div>
+      <div class="kv-grid">${kvs || '<span style="color:var(--muted);">No metrics recorded.</span>'}</div>
+    </div>
+  `;
+}
+
+function renderStructDock() {
+  const rd = S.recordData;
+  const td = S.targetData;
+  document.querySelectorAll('#dock-src-seg button').forEach(b => b.classList.toggle('active', b.dataset.src === S.dockSrc));
+  const struct3d = S.dockSrc === 'output' ? (rd && rd.struct_3d) : (td && td.input_3d);
+  const canvas = document.getElementById('canvas3d');
+  const empty = document.getElementById('dock-empty');
+  const cap = document.getElementById('dock-caption');
+  const dl = document.getElementById('dl-struct-btn');
+
+  if (rd && rd.dl_ext) {
+    dl.style.display = 'inline-flex';
+    dl.textContent = `.${rd.dl_ext.toUpperCase()}`;
+    dl.href = `/api/download_struct?task=${encodeURIComponent(rd.task)}&target_id=${encodeURIComponent(rd.target_id)}&track=${encodeURIComponent(rd.track)}&model=${encodeURIComponent(rd.model)}&sample_idx=${rd.sample_idx}`;
+  } else {
+    dl.style.display = 'none';
+  }
+
+  const w2d = document.getElementById('dock-2d-wrap');
+  if (rd && rd.mol_2d_svg) {
+    w2d.style.display = 'block';
+    document.getElementById('dock-2d-svg').innerHTML = rd.mol_2d_svg;
+  } else {
+    w2d.style.display = 'none';
+  }
+
+  if (struct3d) {
+    canvas.style.display = 'block';
+    empty.style.display = 'none';
+    cap.textContent = S.dockSrc === 'output'
+      ? `Output [${rd.track}] ${rd.model} (s=${rd.sample_idx}) · Drag to rotate`
+      : `${struct3d.label || 'Input 3D context'} · Drag to rotate`;
+    init3D(struct3d);
+  } else {
+    canvas.style.display = 'none';
+    empty.style.display = 'block';
+    cap.textContent = S.dockSrc === 'output' ? 'No 3D coordinates in output' : 'No 3D input context (de novo spec)';
+    stopSpin();
+  }
+}
+
+function paint3D(quick) {
+  const v = S.viewer;
+  if (!v.R || !v.data) return;
+  v.R.paint({
+    layers: v.data.layers, atoms: v.data.atoms, palette: v.data.palette,
+    on: v.data.layers.map(() => true),
+    yaw: v.yaw, pitch: v.pitch, roll: v.roll, zoom: v.zoom,
+    view: 'cartoon', quick: quick, meshes: v.meshes, positionColors: v.pc
+  });
+}
+function stopSpin() {
+  const v = S.viewer;
+  v.spin = false;
+  if (v.spinRaf) { cancelAnimationFrame(v.spinRaf); v.spinRaf = null; }
+  const b = document.getElementById('spin-3d-btn');
+  if (b) b.classList.remove('active');
+}
+function init3D(struct3d) {
+  const canvas = document.getElementById('canvas3d');
+  if (!canvas || typeof cartoon === 'undefined' || typeof renderer === 'undefined') return;
+  const v = S.viewer;
+  stopSpin();
+  v.yaw = 0.55; v.pitch = 0.32; v.roll = 0; v.zoom = 1.08;
+  v.R = renderer(canvas);
+  v.meshes = struct3d.layers.map(l => cartoon(l, true));
+  v.data = struct3d;
+  const pc = {};
+  for (const [lk, rmap] of Object.entries(struct3d.positionColors || {})) {
+    pc[Number(lk)] = {};
+    for (const [rk, val] of Object.entries(rmap)) pc[Number(lk)][Number(rk)] = val;
+  }
+  v.pc = pc;
+  paint3D(false);
+  canvas.onmousedown = e => { stopSpin(); v.drag = true; v.lx = e.clientX; v.ly = e.clientY; };
+  window.onmouseup = () => { if (v.drag) { v.drag = false; paint3D(false); } };
+  window.onmousemove = e => {
+    if (!v.drag) return;
+    v.yaw += (e.clientX - v.lx) * 0.012;
+    v.pitch += (e.clientY - v.ly) * 0.012;
+    v.lx = e.clientX; v.ly = e.clientY;
+    paint3D(true);
+  };
+  canvas.onwheel = e => {
+    e.preventDefault();
+    v.zoom = Math.max(0.45, Math.min(2.6, v.zoom * (e.deltaY > 0 ? 0.92 : 1.08)));
+    paint3D(false);
+  };
+}
+
+function renderTrajectoryTab() {
+  const el = document.getElementById('tab-trajectory');
+  const tr = S.recordData.trajectory;
+  if (!tr) {
+    el.innerHTML = '<div class="panel empty">Single-shot (A0) or Specialist (Track B) output &mdash; no multi-turn agent trajectory. Select an <b>A1 Harbor</b> or <b>AT Text-Only</b> model above to inspect full trajectories.</div>';
+    return;
+  }
+  if (tr.kind === 'track_at') {
+    el.innerHTML = `
+      <div class="traj-bar">
+        <div>Status: <b>${esc(tr.final_status)}</b> &middot; Turns: <b>${tr.turns_used}</b> &middot; Safety events: <b>${tr.safety_events}</b> &middot; Wall time: <b>${tr.wall_time_sec}s</b></div>
+      </div>` + (tr.turns || []).map(t => `
+      <div class="step">
+        <div class="step-h">
+          <span><span class="sb-tag agent">Turn ${t.turn}</span> finish: <b>${esc(t.finish_reason)}</b></span>
+          <span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);">in ${(t.prompt_tokens||0).toLocaleString()} / out ${(t.completion_tokens||0).toLocaleString()} (reasoning ${(t.reasoning_tokens||0).toLocaleString()}) &middot; ${t.latency_sec}s</span>
+        </div>
+        ${t.error ? `<div class="step-b"><div class="obs-box">${esc(t.error)}</div></div>` : ''}
+      </div>`).join('');
+    return;
+  }
+
+  const fm = tr.final_metrics || {};
+  const steps = tr.steps || [];
+  const stepsHtml = steps.map((s, idx) => {
+    const isUser = s.source === 'user';
+    const m = s.metrics || {};
+    const mStr = m.prompt_tokens != null
+      ? `in ${(m.prompt_tokens||0).toLocaleString()} / out ${(m.completion_tokens||0).toLocaleString()}${m.cost_usd ? ' · $'+Number(m.cost_usd).toFixed(4) : ''}`
+      : (s.timestamp ? s.timestamp.slice(11,19) : '');
+    const calls = (s.tool_calls || []).map(c =>
+      `<div class="lbl" style="margin-top:8px;">Tool Call &middot; ${esc(c.name)}</div><div class="cmd-box">${esc(c.command)}</div>`
+    ).join('');
+    const prev = isUser ? 'Initial system & task instruction (click to expand)' :
+      ((s.tool_calls && s.tool_calls.length) ? s.tool_calls[0].command.split('\n')[0].slice(0, 72) : (s.message || '').split('\n')[0].slice(0, 72));
+    return `
+      <div class="step ${isUser?'collapsed':''}">
+        <div class="step-h" onclick="this.parentElement.classList.toggle('collapsed')">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:66%;">
+            <span class="sb-tag ${isUser?'':'agent'}">Step ${s.step_id || idx+1} · ${esc(s.source)}</span>
+            <span style="font-size:0.76rem;color:var(--muted);">${esc(prev)}</span>
+          </span>
+          <span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);flex:none;">${esc(mStr)}</span>
+        </div>
+        <div class="step-b">
+          ${s.reasoning ? `<div class="lbl" style="color:var(--purp);">Reasoning</div><div class="reason-box">${esc(s.reasoning)}</div>` : ''}
+          ${s.message ? `<div class="lbl" style="margin-top:${s.reasoning?8:0}px;">${isUser?'Prompt':'Agent Analysis & Plan'}</div><div class="msg-box">${esc(s.message)}</div>` : ''}
+          ${calls}
+          ${s.observation ? `<div class="lbl" style="margin-top:8px;">Terminal Observation (stdout / stderr)</div><div class="obs-box">${esc(s.observation)}</div>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+
+  const extras = `
+    ${tr.exception ? `<div class="panel" style="border-color:var(--copper);"><div class="lbl" style="color:var(--copper);">Exception Traceback (exception.txt)</div><pre class="raw">${esc(tr.exception)}</pre></div>` : ''}
+    ${tr.verifier_stdout ? `<div class="panel"><div class="lbl">Harbor Verifier Output (test-stdout.txt)</div><pre class="raw">${esc(tr.verifier_stdout)}</pre></div>` : ''}
+    ${tr.pane ? `<div class="step collapsed"><div class="step-h" onclick="this.parentElement.classList.toggle('collapsed')"><span><span class="sb-tag">Raw Pane</span> terminus_2.pane (click to expand)</span><span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);">${tr.pane.length.toLocaleString()} chars</span></div><div class="step-b"><pre class="raw">${esc(tr.pane)}</pre></div></div>` : ''}
+  `;
+
+  el.innerHTML = `
+    <div class="traj-bar">
+      <div>
+        Job <b>${esc(tr.job_dir)}</b> &middot; Steps <b>${steps.length}</b>
+        ${fm.total_prompt_tokens != null ? ` &middot; Prompt <b>${fm.total_prompt_tokens.toLocaleString()}</b>` : ''}
+        ${fm.total_completion_tokens != null ? ` &middot; Out <b>${fm.total_completion_tokens.toLocaleString()}</b>` : ''}
+        ${fm.total_cost_usd != null ? ` &middot; Cost <b>$${Number(fm.total_cost_usd).toFixed(4)}</b>` : ''}
+      </div>
+      <div style="display:flex;gap:5px;">
+        <button class="h-btn" style="padding:2px 8px;font-size:0.72rem;" onclick="document.querySelectorAll('#tab-trajectory .step').forEach(c=>c.classList.remove('collapsed'))">Expand All</button>
+        <button class="h-btn" style="padding:2px 8px;font-size:0.72rem;" onclick="document.querySelectorAll('#tab-trajectory .step').forEach(c=>c.classList.add('collapsed'))">Collapse All</button>
+      </div>
+    </div>
+    ${stepsHtml || '<div class="panel empty">No ATIF step entries (see exception / pane logs below).</div>'}
+    ${extras}
+  `;
+}
+
+function renderRawTab() {
+  const rd = S.recordData;
+  const pj = rd.parsed_json ? JSON.stringify(rd.parsed_json, null, 2) : null;
+  document.getElementById('tab-raw').innerHTML = `
+    ${pj ? `<div class="panel"><div class="lbl">Parsed Submission JSON</div><pre class="raw">${esc(pj)}</pre></div>` : ''}
+    <div class="panel"><div class="lbl">Raw Model Text Output (${(rd.raw_text||'').length.toLocaleString()} chars)</div><pre class="raw">${esc(rd.raw_text || '(empty)')}</pre></div>
+  `;
+}
+
+function renderPromptTab() {
+  const td = S.targetData;
+  const q = td.question || {};
+  const ws = q.workspace_files || [];
+  const wsHtml = ws.map(f => `
+    <div class="step collapsed" style="margin-bottom:6px;">
+      <div class="step-h" onclick="this.parentElement.classList.toggle('collapsed')">
+        <span><span class="sb-tag">Workspace</span> <b style="font-family:var(--mono);font-size:0.76rem;">${esc(f.name)}</b></span>
+        <span style="font-family:var(--mono);font-size:0.72rem;color:var(--muted);">${(f.size/1024).toFixed(1)} KB</span>
+      </div>
+      <div class="step-b"><pre class="raw">${esc(f.content)}</pre></div>
+    </div>
+  `).join('');
+
+  document.getElementById('quick-q-meta').textContent =
+    `A0 Prompt ${(q.a0_prompt_chars||0).toLocaleString()} chars · ${ws.length} workspace files`;
+  document.getElementById('quick-q-body').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+      <span class="lbl" style="margin:0;">Track A1 Harbor Instruction (instruction.md)</span>
+      <button class="h-btn" style="padding:2px 8px;font-size:0.72rem;" onclick="switchTab('prompt');document.getElementById('detail-tabs').scrollIntoView({behavior:'smooth'});">Open Full Prompt Tab &rarr;</button>
+    </div>
+    <div class="msg-box" style="max-height:280px;">${esc(q.a1_instruction || '(not available)')}</div>
+  `;
+
+  document.getElementById('tab-prompt').innerHTML = `
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <div class="lbl" style="margin:0;color:var(--ink);">1. Track A1 Harbor Instruction (instruction.md)</div>
+        <button class="h-btn" style="padding:2px 8px;font-size:0.72rem;" onclick="navigator.clipboard.writeText(S.targetData.question.a1_instruction||'')">Copy Instruction</button>
+      </div>
+      <div class="msg-box" style="max-height:420px;">${esc(q.a1_instruction || '(not found)')}</div>
+    </div>
+    ${ws.length ? `<div class="panel"><div class="lbl" style="color:var(--ink);">2. Container Workspace Input Files (${ws.length})</div>${wsHtml}</div>` : ''}
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <div class="lbl" style="margin:0;color:var(--ink);">3. Track A0 Verbatim Single-Shot Prompt (${(q.a0_prompt_chars||0).toLocaleString()} chars)</div>
+        <button class="h-btn" style="padding:2px 8px;font-size:0.72rem;" onclick="navigator.clipboard.writeText(S.targetData.question.a0_prompt||'')">Copy A0 Prompt</button>
+      </div>
+      <pre class="raw" style="max-height:520px;">${esc(q.a0_prompt || '(unavailable)')}</pre>
+    </div>
+    <div class="step collapsed">
+      <div class="step-h" onclick="this.parentElement.classList.toggle('collapsed')">
+        <span><span class="sb-tag">Metadata</span> Private PDB Provenance &amp; Raw Spec JSON</span>
+        <span style="font-size:0.72rem;color:var(--muted);">Expand</span>
+      </div>
+      <div class="step-b">
+        <div class="lbl">Private Provenance Metadata</div>
+        <pre class="raw" style="max-height:240px;">${esc(JSON.stringify(td.private_meta, null, 2))}</pre>
+        <div class="lbl" style="margin-top:8px;">Public Spec JSON</div>
+        <pre class="raw" style="max-height:280px;">${esc(JSON.stringify(td.public_spec, null, 2))}</pre>
+      </div>
+    </div>
+  `;
+}
+
+/* Event wiring */
+document.querySelectorAll('#track-seg button').forEach(b => {
+  b.onclick = async () => {
+    S.track = b.dataset.track;
+    document.querySelectorAll('#track-seg button').forEach(x => x.classList.toggle('active', x === b));
+    await loadMatrix();
+    if (S.mode === 'inspector' && S.targetData) renderModelGroups();
+  };
+});
+document.querySelectorAll('#mode-seg button').forEach(b => { b.onclick = () => setMode(b.dataset.mode); });
+document.getElementById('back-matrix-btn').onclick = () => setMode('matrix');
+document.getElementById('jump-question-btn').onclick = () => {
+  switchTab('prompt'); document.getElementById('detail-tabs').scrollIntoView({ behavior: 'smooth' });
+};
+document.getElementById('toggle-dock-btn').onclick = () => {
+  document.getElementById('insp-grid').classList.toggle('hide-dock');
+};
+document.getElementById('search-box').oninput = e => { S.search = e.target.value; renderMatrix(); renderSidebarTargets(); };
+document.querySelectorAll('#detail-tabs .st-btn').forEach(b => { b.onclick = () => switchTab(b.dataset.tab); });
+document.querySelectorAll('#dock-src-seg button').forEach(b => { b.onclick = () => { S.dockSrc = b.dataset.src; renderStructDock(); }; });
+document.getElementById('prev-tgt').onclick = () => {
+  const rows = filteredRows(); const i = rows.findIndex(r => r.target_id === S.targetId);
+  if (i > 0) openTarget(rows[i - 1].target_id);
+};
+document.getElementById('next-tgt').onclick = () => {
+  const rows = filteredRows(); const i = rows.findIndex(r => r.target_id === S.targetId);
+  if (i >= 0 && i < rows.length - 1) openTarget(rows[i + 1].target_id);
+};
+document.getElementById('reset-3d-btn').onclick = () => { stopSpin(); S.viewer.yaw = 0.55; S.viewer.pitch = 0.32; S.viewer.zoom = 1.08; paint3D(false); };
+document.getElementById('spin-3d-btn').onclick = () => {
+  const v = S.viewer;
+  if (v.spin) { stopSpin(); return; }
+  if (!v.data) return;
+  v.spin = true;
+  document.getElementById('spin-3d-btn').classList.add('active');
+  (function tick() {
+    if (!v.spin) return;
+    v.yaw += 0.025; paint3D(true); v.spinRaf = requestAnimationFrame(tick);
+  })();
+};
+document.getElementById('save-png-btn').onclick = () => {
+  const c = document.getElementById('canvas3d');
+  if (!c || c.style.display === 'none') return;
+  const a = document.createElement('a'); a.download = `${S.targetId || 'bdfe'}_${S.dockSrc}.png`; a.href = c.toDataURL('image/png'); a.click();
+};
+document.getElementById('copy-json-btn').onclick = () => {
+  if (S.recordData && S.recordData.parsed_json) navigator.clipboard.writeText(JSON.stringify(S.recordData.parsed_json, null, 2));
+};
+document.getElementById('copy-raw-btn').onclick = () => {
+  if (S.recordData) navigator.clipboard.writeText(S.recordData.raw_text || '');
+};
+
+init().catch(err => { document.getElementById('global-stats').textContent = 'Error: ' + err.message; });
+</script>
+</body>
+</html>

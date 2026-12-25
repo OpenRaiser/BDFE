@@ -16,6 +16,20 @@
 </head>
 <body>
 
+<header class="site-nav">
+  <div class="site-nav-inner">
+    <a class="nav-brand" href="index.html">BDFE <span>OpenRaiser</span></a>
+    <nav class="nav-links">
+      <a class="active" href="index.html">Overview</a>
+      <a href="#explorer">3D Showcase</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#specialists">28 Specialists</a>
+      <a class="nav-cta" href="explorer.html">Outputs &amp; Trajectories</a>
+      <a href="https://github.com/OpenRaiser/BDFE" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
 <section class="hero">
   <div class="hero-body">
     <div class="container">
@@ -47,6 +61,10 @@
         <a class="pub-button" href="#leaderboard">
           <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 13.5h12v1.2H2v-1.2Zm1-5.2h2.4v4.2H3V8.3Zm3.8-4.8h2.4v9H6.8v-9Zm3.8 2.8H13v6.2h-2.4V6.3Z"/></svg>
           Leaderboard
+        </a>
+        <a class="pub-button" href="explorer.html">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5h12v11H2v-11Zm1.2 1.2v8.6h9.6V3.7H3.2Zm1.5 1.8h6.6v1.1H4.7V5.5Zm0 2.3h4.5v1.1H4.7V7.8Zm0 2.3h5.6v1.1H4.7v-1.1Z"/></svg>
+          Trajectories
         </a>
         <a class="pub-button" href="#specialists">
           <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5h5.2v5.2H2V2.5Zm6.8 0H14v5.2H8.8V2.5ZM2 9.3h5.2v5.2H2V9.3Zm6.8 0H14v5.2H8.8V9.3Z"/></svg>
@@ -89,7 +107,10 @@
       <div class="task-tabs" id="task-tabs" role="tablist"></div>
       <div class="exp-bar">
         <span class="exp-title" id="exp-title"></span>
-        <span class="exp-meta" id="exp-meta"></span>
+        <span style="display:inline-flex;align-items:baseline;gap:1rem;flex-wrap:wrap;">
+          <span class="exp-meta" id="exp-meta"></span>
+          <a class="exp-action" id="exp-deep-link" href="explorer.html">Inspect prompt, all models &amp; trajectories &rarr;</a>
+        </span>
       </div>
       <div class="exp-grid" id="exp-grid"></div>
       <div class="exp-note" id="exp-note"></div>
@@ -444,18 +465,38 @@ bdfe run-a1 --model gpt-6.2-sol --data-dir data/mvp9_v2 --tasks M4 --max-turns 2
     titleEl.textContent = t.title;
     metaEl.textContent = t.meta;
     noteEl.innerHTML = t.note;
+    var FULL_NAME = {
+      'Astra': 'GPT-6.3 Astra', 'Sol': 'GPT-6.2 Sol', 'Kimi K3.1': 'Kimi K3.1 Pro',
+      'GLM-5.4': 'GLM-5.4', 'Qwen4 Max': 'Qwen4 Max', 'MiniMax M4': 'MiniMax M4',
+      'HY4': 'HY4', 'DS Flash': 'DeepSeek V4.1 Flash', 'DS Pro': 'DeepSeek V4 Pro',
+      'Opus 5.5': 'Claude Opus 5.5', 'RFD-Fold': 'RFdiffusion-Fold', 'RFD-MPNN': 'RFdiffusion-MPNN'
+    };
+    var TARGET_ID = {
+      'M7': 'M7_022', 'M5': 'M5_009', 'M6': 'M6_015', 'M8a': 'M8a_020', 'M8c': 'M8c_010',
+      'M9': 'M9_027', 'M10': 'M10_013', 'M4': 'M4_003', 'M8b': 'M8b_001', 'M11': 'M11_036'
+    };
+    var tid = TARGET_ID[t.id];
+    var dl = document.getElementById('exp-deep-link');
+    if (dl) dl.href = 'explorer.html?task=' + encodeURIComponent(t.id) + '&target=' + encodeURIComponent(tid);
+
     gridEl.innerHTML = t.cells.map(function (c) {
       var ico = ICO[c.m]
         ? '<img class="m-ico" src="static/images/icons/' + ICO[c.m] + '" alt="">'
         : '<span class="sp-dot"></span>';
       var pill = c.pass ? '<span class="pill pass">Pass</span>' : '<span class="pill fail">Fail</span>';
-      return '<div class="exp-card">' +
+      var trkParam = c.trk === 'Spec.' ? 'B' : c.trk;
+      var mFull = FULL_NAME[c.m] || c.m;
+      var href = 'explorer.html?task=' + encodeURIComponent(t.id) +
+        '&target=' + encodeURIComponent(tid) +
+        '&track=' + encodeURIComponent(trkParam) +
+        '&model=' + encodeURIComponent(mFull);
+      return '<div class="exp-card"><a class="exp-card-link" href="' + href + '" title="Open full prompt, 3D viewer, and trajectory">' +
         '<div class="exp-head">' + ico + '<span class="m-name">' + c.m + '</span>' +
         '<span class="m-trk">(' + c.trk + ')</span>' + pill + '</div>' +
         '<div class="exp-imgbox"><img src="static/images/atlas50/' + c.img + '" alt="' + c.m + ' ' + t.id + '" loading="eager"></div>' +
         '<div class="exp-m1">' + c.m1 + '</div>' +
         '<div class="exp-m2">' + c.m2 + '</div>' +
-      '</div>';
+      '</a></div>';
     }).join('');
   }
 
