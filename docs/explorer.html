@@ -462,10 +462,28 @@ const S = {
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 }
+const CACHE = new Map();
 async function api(url) {
+  if (CACHE.has(url)) return CACHE.get(url);
   const r = await fetch(url);
   if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r.json();
+  let data;
+  if (url.endsWith('.gz')) {
+    const buf = await r.arrayBuffer();
+    // Handle servers that already decoded gzip or return raw gzip bytes
+    const bytes = new Uint8Array(buf);
+    if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
+      const ds = new DecompressionStream('gzip');
+      const stream = new Blob([bytes]).stream().pipeThrough(ds);
+      data = await new Response(stream).json();
+    } else {
+      data = JSON.parse(new TextDecoder().decode(bytes));
+    }
+  } else {
+    data = await r.json();
+  }
+  CACHE.set(url, data);
+  return data;
 }
 function syncUrl() {
   const u = new URL(window.location.href);
@@ -492,7 +510,7 @@ async function init() {
     }
   } catch (_) {
     S.isStatic = true;
-    S.meta = await api('static/data/meta.json');
+    S.meta = await api('static/data/meta.json.gz');
   }
   const st = S.meta.stats;
   document.getElementById('global-stats').textContent = S.isStatic
@@ -538,7 +556,7 @@ async function loadMatrix() {
   if (!S.isStatic) {
     S.matrixData = await api(`/api/task_matrix?task=${encodeURIComponent(S.task)}&track=${encodeURIComponent(S.track)}`);
   } else {
-    const raw = await api(`static/data/matrix_${encodeURIComponent(S.task)}.json`);
+    const raw = await api(`static/data/matrix_${encodeURIComponent(S.task)}.json.gz`);
     if (S.track === 'all') {
       S.matrixData = raw;
     } else {
@@ -669,7 +687,7 @@ async function openTarget(tid, prefTrack = null, prefModel = null, preferTrajTab
       syncUrl();
       return;
     }
-    S.targetData = await api(`static/data/targets/${encodeURIComponent(tid)}.json`);
+    S.targetData = await api(`static/data/targets/${encodeURIComponent(tid)}.json.gz`);
   } else {
     S.targetData = await api(`/api/target?task=${encodeURIComponent(S.task)}&target_id=${encodeURIComponent(tid)}`);
   }
@@ -758,6 +776,9 @@ async function selectRecord(tr, ml, sidx, preferTrajTab = false) {
     if (!rd) {
       document.getElementById('tab-overview').innerHTML = '<div class="empty">Record not included in static bundle.</div>';
       return;
+    }
+    if (rd._parse_from_raw && !rd.parsed_json && rd.raw_text) {
+      try { rd.parsed_json = JSON.parse(rd.raw_text.trim()); } catch (_) {}
     }
   } else {
     rd = await api(

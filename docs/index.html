@@ -7,7 +7,7 @@
 <meta name="description" content="Biomolecular Design's First Exam (BDFE): comparing 10 frontier language models, air-gapped coding agents, and 28 domain specialists across 539 targets spanning proteins, RNA, DNA, and small molecules.">
 <meta property="og:title" content="Biomolecular Design's First Exam: Frontier Models and Coding Agents vs. Specialists in 3D Design">
 <meta property="og:description" content="539 targets, 13 tasks, 25,879 primary evaluations separating local chemical validity from global 3D foldability.">
-<meta property="og:image" content="static/images/fig2_matrix.png">
+<meta property="og:image" content="static/images/fig2_matrix.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -121,7 +121,7 @@
 <section class="section pt-0">
   <div class="container reveal">
     <figure class="fig">
-      <img src="static/images/fig2_matrix.png" alt="BDFE benchmark scope and stepwise motif refolding cliff">
+      <img src="static/images/fig2_matrix.webp" alt="BDFE benchmark scope and stepwise motif refolding cliff" loading="lazy" decoding="async">
       <figcaption><b>Benchmark scope and stepwise motif filtering.</b> <b>a</b>, Thirteen tasks and 539 targets spanning proteins, RNA, DNA, and small molecules across sequence, 3D structure, and joint co-design modalities. <b>b</b>, On 44 discontinuous protein motifs at Pass@4, GPT-6.3 Astra matches relaxed RFdiffusion-MPNN on local geometry (37 vs.&nbsp;38) yet collapses to 4 vs.&nbsp;25 under ESMFold and 3 vs.&nbsp;28 under independent Protenix refolding.</figcaption>
     </figure>
   </div>
@@ -231,36 +231,36 @@
 
     <p class="lead"><b>Local chemistry versus global folding.</b> Without tools, GPT-6.3 Astra ranks first outright on 11 of 13 tasks (45.74% BDFE@1, 55.78% BDFE@4), reaching 89.35% on local DNA and small-molecule tasks yet only 16.57% on proteins and 3.46% on protein co-design. Across the seven macromolecular 3D tasks, all 16 non-GPT runs average below 2.0%.</p>
     <figure class="fig">
-      <img src="static/images/fig3_landscape.png" alt="Per-task Pass@1 across 13 tasks and output token length">
+      <img src="static/images/fig3_landscape.webp" alt="Per-task Pass@1 across 13 tasks and output token length" loading="lazy" decoding="async">
       <figcaption><b>Per-task landscape and reasoning length.</b> <b>a</b>, Strict Pass@1 (%) across all 13 tasks; the highlighted block marks seven macromolecular 3D tasks where non-GPT models average below 2%. <b>b</b>, No-tool completion tokens versus BDFE@1 (marker size indicates truncation rate).</figcaption>
     </figure>
 
     <p class="lead"><b>Coding agents lift verifiable local chemistry, not folding.</b> Across ten paired models, an air-gapped Harbor container equipped with Python, RDKit, Biopython, and local geometric checkers raises local chemistry by <b>+11.49 percentage points</b> while shifting protein and RNA folding by only <b>+0.33 points</b>. Meanwhile, safety filters terminated 82 of 539 Astra agent trajectories (costing &minus;9.75 points), whereas removing shell access in a 48-target multi-turn text-only control eliminated all Astra refusals (13 &rarr; 0, <i>p</i>&nbsp;=&nbsp;0.00024).</p>
     <figure class="fig">
-      <img src="static/images/fig4_agentic.png" alt="Coding-agent shifts across regimes and Astra 539-target accounting">
+      <img src="static/images/fig4_agentic.webp" alt="Coding-agent shifts across regimes and Astra 539-target accounting" loading="lazy" decoding="async">
       <figcaption><b>Coding-agent forensics.</b> <b>a</b>, Paired Agent minus No-Tool BDFE@1 shifts with 95% cluster CIs. <b>b</b>, Regime shifts across 9 cells (+3.10 pp), 4 local tasks (+11.49 pp), 9 folding tasks (+0.33 pp), and 7 macro-3D tasks (+0.64 pp). <b>c</b>, Root-cause accounting of Astra&rsquo;s &minus;10.61-point drop across all 539 targets.</figcaption>
     </figure>
 
     <p class="lead"><b>Specialists lead proteins; pocket ligands reveal a chemical tradeoff.</b> Selecting the strongest audited specialist per task across 28 models yields 42.05% BDFE@1 (44.70% vs.&nbsp;42.37% under equal 13-task weighting) and dominates every protein task (46.98% vs.&nbsp;16.57%). On pocket ligands, Astra clears tightened Vina gates via planar polyaromatic scaffolds (median Fsp<sup>3</sup>&nbsp;0.077), whereas specialists such as MolPilot and DiffSBDD yield 3D-rich drug-like scaffolds (Fsp<sup>3</sup>&nbsp;0.312&ndash;0.438). On &ge;3-stem RNA junctions, conditional refolding drops to 12.0% for Astra while ODesign holds 59.3%.</p>
     <figure class="fig">
-      <img src="static/images/fig5_3d_atlas.png" alt="3D specialist versus frontier contrasts across proteins, pockets, and RNA">
+      <img src="static/images/fig5_3d_atlas.webp" alt="3D specialist versus frontier contrasts across proteins, pockets, and RNA" loading="lazy" decoding="async">
       <figcaption><b>3D specialist versus frontier contrasts.</b> <b>a</b>, Fold-conditioned RFdiffusion-Fold &beta;-sandwich (0.55&nbsp;&Aring;, TM&nbsp;0.96) vs. Astra agent PDB&nbsp;24OQ motif drift (8.11&nbsp;&Aring;). <b>b</b>, Pocket PDB&nbsp;33EQ planar 4-ring scaffold (Astra, Fsp<sup>3</sup>&nbsp;0.00) vs. 3D scaffold (MolPilot, Fsp<sup>3</sup>&nbsp;0.53, QED&nbsp;0.89). <b>c</b>, Multi-contact RNA junction and conditional refolding by stem count.</figcaption>
     </figure>
 
     <p class="lead"><b>Side-chain representation leakage and joint co-design probes.</b> Exposing experimental side-chain centroid directions on a 25-target protein inverse-folding probe inflates first-attempt recovery across all ten models (33.1% &rarr; 57.5% for Astra; 19.8% &rarr; 42.9% for Sol) while total strict passes fall from 22 to 15. Separate identity and geometry arms also fail to transfer to joint protein-motif co-design (0 of 180 joint trials pass).</p>
     <figure class="fig">
-      <img src="static/images/fig6_probes.png" alt="Side-chain leakage and joint co-design retention probes">
+      <img src="static/images/fig6_probes.webp" alt="Side-chain leakage and joint co-design retention probes" loading="lazy" decoding="async">
       <figcaption><b>Diagnostic probes.</b> <b>a</b>, First-attempt zero-imputed recovery across all ten models under canonical backbone, virtual-C<sub>&beta;</sub>, and experimental centroid prompts. <b>b</b>, Separate identity, geometry, and joint Pass@1 across four tasks.</figcaption>
     </figure>
 
     <p class="lead"><b>Qualitative macromolecular contrasts and full task taxonomy.</b> Flanking-context loops, VHH antibody CDR3 co-design, discontinuous protein motifs, and all-atom binders highlight how local geometric closure diverges from scaffold-coherent global folding.</p>
     <figure class="fig">
-      <img src="static/images/fig7_loop_vhh.png" alt="Eight 3D macromolecular case studies across loops, antibodies, motifs, binders, and folds">
+      <img src="static/images/fig7_loop_vhh.webp" alt="Eight 3D macromolecular case studies across loops, antibodies, motifs, binders, and folds" loading="lazy" decoding="async">
       <figcaption><b>Macromolecular case studies.</b> <b>a</b>, Flanking-context loops on PDB&nbsp;25CM (fail, 6.36&nbsp;&Aring; context drift) vs. PDB&nbsp;27EA (pass, 1.58&nbsp;&Aring;). <b>b</b>, VHH CDR3 on PDB&nbsp;9UO0 (BoltzGen 1.03&nbsp;&Aring; vs. Astra 11.36&nbsp;&Aring;). <b>c</b>, Discontinuous motif PDB&nbsp;37XM (RFD-MPNN 1.18&nbsp;&Aring; vs. Astra 6.88&nbsp;&Aring;). <b>d</b>, Peptide binder PDB&nbsp;21CP (BoltzGen) and coding-agent &alpha;/&beta; fold M5_031 (Astra).</figcaption>
     </figure>
 
     <figure class="fig">
-      <img src="static/images/fig8_task_guide.png" alt="Visual taxonomy of all 13 BDFE tasks">
+      <img src="static/images/fig8_task_guide.webp" alt="Visual taxonomy of all 13 BDFE tasks" loading="lazy" decoding="async">
       <figcaption><b>Complete 13-task visual taxonomy.</b> All four sequence tasks (M1&ndash;M4), three 3D structure generation tasks (M5, M6, M9), and six joint sequence&ndash;structure co-design tasks (M7, M8a&ndash;c, M10, M11) with input-to-output mappings and primary verification gates.</figcaption>
     </figure>
   </div>
@@ -481,7 +481,7 @@ bdfe run-a1 --model gpt-6.2-sol --data-dir data/mvp9_v2 --tasks M4 --max-turns 2
 
     gridEl.innerHTML = t.cells.map(function (c) {
       var ico = ICO[c.m]
-        ? '<img class="m-ico" src="static/images/icons/' + ICO[c.m] + '" alt="">'
+        ? '<img class="m-ico" src="static/images/icons/' + ICO[c.m].replace(/\.png$/, '.webp') + '" alt="" decoding="async">'
         : '<span class="sp-dot"></span>';
       var pill = c.pass ? '<span class="pill pass">Pass</span>' : '<span class="pill fail">Fail</span>';
       var trkParam = c.trk === 'Spec.' ? 'B' : c.trk;
@@ -493,7 +493,7 @@ bdfe run-a1 --model gpt-6.2-sol --data-dir data/mvp9_v2 --tasks M4 --max-turns 2
       return '<div class="exp-card"><a class="exp-card-link" href="' + href + '" title="Open full prompt, 3D viewer, and trajectory">' +
         '<div class="exp-head">' + ico + '<span class="m-name">' + c.m + '</span>' +
         '<span class="m-trk">(' + c.trk + ')</span>' + pill + '</div>' +
-        '<div class="exp-imgbox"><img src="static/images/atlas50/' + c.img + '" alt="' + c.m + ' ' + t.id + '" loading="eager"></div>' +
+        '<div class="exp-imgbox"><img src="static/images/atlas50/' + c.img.replace(/\.png$/, '.webp') + '" alt="' + c.m + ' ' + t.id + '" decoding="async"></div>' +
         '<div class="exp-m1">' + c.m1 + '</div>' +
         '<div class="exp-m2">' + c.m2 + '</div>' +
       '</a></div>';
@@ -568,7 +568,7 @@ bdfe run-a1 --model gpt-6.2-sol --data-dir data/mvp9_v2 --tasks M4 --max-turns 2
     });
     tbody.innerHTML = list.map(function (r) {
       var m = r.ico
-        ? '<span class="mcell"><img src="static/images/icons/' + r.ico + '" alt="">' + r.model + '</span>'
+        ? '<span class="mcell"><img src="static/images/icons/' + r.ico.replace(/\.png$/, '.webp') + '" alt="" loading="lazy" decoding="async">' + r.model + '</span>'
         : '<span class="mcell">' + r.model + '</span>';
       return '<tr class="' + r.cls + '">' +
         '<td>' + m + '</td>' +
