@@ -240,6 +240,30 @@ table.lb .mcell img { width: 14px; height: 14px; object-fit: contain; }
 .pos { color: var(--jade); font-weight: 600; }
 .neg { color: var(--copper); font-weight: 600; }
 
+/* ------------------------------------------------------- specialist coverage */
+
+.cov-strip {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--rule); margin: 1.1rem 0 1.25rem;
+}
+.cov-cell { padding: 0.85rem 0.9rem; }
+.cov-cell + .cov-cell { border-left: 1px solid var(--rule-soft); }
+.cov-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.25rem; }
+.cov-dom { font-size: 0.8rem; font-weight: 700; color: var(--ink); }
+.cov-cnt { font-size: 0.78rem; font-weight: 700; color: var(--jade); font-variant-numeric: tabular-nums; }
+.cov-list { font-size: 0.74rem; line-height: 1.48; color: var(--muted); }
+.best-badge {
+  display: inline-block; font-size: 0.66rem; font-weight: 700;
+  padding: 1px 5px; border-radius: 3px; margin-left: 5px;
+  background: var(--jade-bg); color: var(--jade); vertical-align: 1px;
+}
+
+@media (max-width: 780px) {
+  .cov-strip { grid-template-columns: repeat(2, 1fr); }
+  .cov-cell:nth-child(3) { border-left: none; border-top: 1px solid var(--rule-soft); }
+  .cov-cell:nth-child(4) { border-top: 1px solid var(--rule-soft); }
+}
+
 /* ------------------------------------------------------------- footer */
 
 .footer {

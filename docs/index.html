@@ -26,9 +26,9 @@
         <span class="author"><a href="https://github.com/OpenRaiser">OpenRaiser Team</a></span>
       </div>
       <div class="affils">
-        <span>Dataset BDFE-v3.1 (2026 Temporal Split)</span>
-        <span>539 Targets &middot; 13 Tasks &middot; 4 Molecular Classes</span>
-        <span>25,879 Primary Evaluations</span>
+        <span><b>38 Models Evaluated</b> (10 Frontier LLMs + 28 Domain Specialists)</span>
+        <span>539 2026 Targets &middot; 13 Tasks &middot; 4 Molecular Classes</span>
+        <span>25,879 Frontier + 36 Audited Specialist Pairs</span>
       </div>
 
       <div class="buttons-row">
@@ -48,9 +48,9 @@
           <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 13.5h12v1.2H2v-1.2Zm1-5.2h2.4v4.2H3V8.3Zm3.8-4.8h2.4v9H6.8v-9Zm3.8 2.8H13v6.2h-2.4V6.3Z"/></svg>
           Leaderboard
         </a>
-        <a class="pub-button" href="#get-started">
-          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2.5 3h11A1.5 1.5 0 0 1 15 4.5v7A1.5 1.5 0 0 1 13.5 13h-11A1.5 1.5 0 0 1 1 11.5v-7A1.5 1.5 0 0 1 2.5 3Zm0 1.2a.3.3 0 0 0-.3.3v7c0 .17.13.3.3.3h11a.3.3 0 0 0 .3-.3v-7a.3.3 0 0 0-.3-.3h-11Zm1.8 1.8 2.8 2-2.8 2-.7-.95L5.1 8 3.6 6.95l.7-.95Zm3.5 3.3h4v1.1h-4V9.3Z"/></svg>
-          Get Started
+        <a class="pub-button" href="#specialists">
+          <svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M2 2.5h5.2v5.2H2V2.5Zm6.8 0H14v5.2H8.8V2.5ZM2 9.3h5.2v5.2H2V9.3Zm6.8 0H14v5.2H8.8V9.3Z"/></svg>
+          28 Specialists
         </a>
       </div>
     </div>
@@ -61,16 +61,16 @@
   <div class="container">
     <div class="kpi-strip">
       <div class="kpi-cell">
-        <div class="kpi-num accent">+11.5 pp</div>
-        <div class="kpi-lbl">Coding-agent gain on<br>local chemistry (4 tasks)</div>
+        <div class="kpi-num">38 Models</div>
+        <div class="kpi-lbl">10 frontier LLMs (A0 &amp; A1) +<br><b>28 domain specialists</b> (36 pairs)</div>
       </div>
       <div class="kpi-cell">
-        <div class="kpi-num">+0.3 pp</div>
-        <div class="kpi-lbl">Coding-agent shift on<br>global folding (9 tasks)</div>
+        <div class="kpi-num accent">+11.5 vs +0.3</div>
+        <div class="kpi-lbl">Coding-agent shift (pp):<br>local chemistry vs. global folding</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-num jade">47.0% vs 16.6%</div>
-        <div class="kpi-lbl">Specialists vs. GPT-6.3 Astra<br>across 6 protein tasks</div>
+        <div class="kpi-lbl">Specialists vs. GPT-6.3 Astra<br>across all 6 protein tasks</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-num">37 &rarr; 4 / 44</div>
@@ -145,6 +145,60 @@
           </tr>
         </thead>
         <tbody id="lb-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0" id="specialists">
+  <div class="container reveal">
+    <h2 class="sec-title">Comprehensive Specialist Coverage: 28 Pre-2026 Models (36 Audited Pairs)</h2>
+    <p class="lead">Rather than relying on a single baseline per domain, BDFE audits <b>28 specialized biomolecular generators</b> with pre-2026 training cutoffs across <b>36 model&ndash;task pairs</b> covering every single task in the 4-class &times; 3-modality matrix&mdash;including 12 protein inverse-folding models, 7 protein 3D structure/binder/antibody generators, 5 RNA &amp; DNA models, and 5 small-molecule pharmacophore, linker, and pocket generators.</p>
+
+    <div class="cov-strip">
+      <div class="cov-cell">
+        <div class="cov-top"><span class="cov-dom">Protein Sequence (M1)</span><span class="cov-cnt">12 models</span></div>
+        <div class="cov-list">ESM3, PiFold, ESM-IF1, KW-Design, ProteinMPNN, LigandMPNN, ComplexMPNN, SolubleMPNN, CA-ProteinMPNN, LM-Design, SaProt, DPLM-2</div>
+      </div>
+      <div class="cov-cell">
+        <div class="cov-top"><span class="cov-dom">Protein 3D &amp; Antibody</span><span class="cov-cnt">7 models &middot; 10 pairs</span></div>
+        <div class="cov-list">RFdiffusion, RFdiffusion-Fold, RFdiffusion-MPNN (M6/M7/M8a), BoltzGen (M8a/M8c), IgGM v1.0, DiffAb, dyMEAN</div>
+      </div>
+      <div class="cov-cell">
+        <div class="cov-top"><span class="cov-dom">RNA &amp; DNA</span><span class="cov-cnt">5 models &middot; 7 pairs</span></div>
+        <div class="cov-list">ComplexMPNN (M2/M3), RDesign, gRNAde, R3Design, ODesign (M9/M10)</div>
+      </div>
+      <div class="cov-cell">
+        <div class="cov-top"><span class="cov-dom">Small Molecules</span><span class="cov-cnt">5 models &middot; 7 pairs</span></div>
+        <div class="cov-list">PGMG (M4), DiffLinker (M8b), MolPilot (M11), DrugFlow (M11), DiffSBDD (M4/M8b/M11)</div>
+      </div>
+    </div>
+
+    <div class="lb-controls">
+      <div class="seg-group" id="sp-filter">
+        <button class="seg-btn active" data-filter="all">All 36 Pairs</button>
+        <button class="seg-btn" data-filter="prot_if">Protein IF (12)</button>
+        <button class="seg-btn" data-filter="prot_3d">Protein 3D (10)</button>
+        <button class="seg-btn" data-filter="na">RNA &amp; DNA (7)</button>
+        <button class="seg-btn" data-filter="mol">Small Mol. (7)</button>
+      </div>
+      <span class="lb-hint">Pre-2026 weights &middot; Strict BDFE-v3.0-hardened gates &middot; vs. GPT-6.3 Astra (A0)</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="lb" id="sp-table">
+        <thead>
+          <tr>
+            <th data-col="model">Specialist Model</th>
+            <th data-col="task">Task</th>
+            <th data-col="domain">Class</th>
+            <th data-col="p1" class="sorted">Pass@1 (%) &darr;</th>
+            <th data-col="p4">Pass@4 (%)</th>
+            <th data-col="astra">Astra @1</th>
+            <th data-col="delta">Spec. &minus; Astra</th>
+          </tr>
+        </thead>
+        <tbody id="sp-body"></tbody>
       </table>
     </div>
   </div>
@@ -518,6 +572,110 @@ bdfe run-a1 --model gpt-6.2-sol --data-dir data/mvp9_v2 --tasks M4 --max-turns 2
     });
   });
   render();
+})();
+
+/* Interactive 28-Specialist (36 Model-Task Pairs) Coverage Table */
+(function () {
+  var SP = [
+    // Protein IF (M1) — 12 specialists (Astra A0 = 19.5%)
+    { model: 'ESM3',             task: 'M1 · Prot. IF',    domain: 'Protein', grp: 'prot_if', p1: 61.0, p4: 68.3, astra: 19.5, best: true  },
+    { model: 'PiFold',           task: 'M1 · Prot. IF',    domain: 'Protein', grp: 'prot_if', p1: 56.1, p4: 63.4, astra: 19.5, best: false },
+    { model: 'ESM-IF1',          task: 'M1 · Prot. IF',    domain: 'Protein', grp: 'prot_if', p1: 51.2, p4: 61.0, astra: 19.5, best: false },
+    { model: 'KW-Design',        task: 'M1 · Prot. IF',    domain: 'Protein', grp: 'prot_if', p1: 51.2, p4: 61.0, astra: 19.5, best: false },
+    { model: 'ProteinMPNN',      task: 'M1 · Prot. IF',    domain: 'Protein', grp: 'prot_if', p1: 48.8, p4: 51.2, astra: 19.5, best: false },
+    { model: 'LigandMPNN',       task: 'M1 · Prot. IF',    domain: 'Protein', grp: 'prot_if', p1: 48.8, p4: 56.1, astra: 19.5, best: false },
+    { model: 'ComplexMPNN',      task: 'M1 · Prot. IF',    domain: 'Protein', grp: 'prot_if', p1: 48.8, p4: 56.1, astra: 19.5, best: false },
+    { model: 'SolubleMPNN',      task: 'M1 · Prot. IF',    domain: 'Protein', grp: 'prot_if', p1: 46.3, p4: 58.5, astra: 19.5, best: false },
+    { model: 'CA-ProteinMPNN',   task: 'M1 · Prot. IF',    domain: 'Protein', grp: 'prot_if', p1: 43.9, p4: 58.5, astra: 19.5, best: false },
+    { model: 'LM-Design',        task: 'M1 · Prot. IF',    domain: 'Protein', grp: 'prot_if', p1: 36.6, p4: 51.2, astra: 19.5, best: false },
+    { model: 'SaProt',           task: 'M1 · Prot. IF',    domain: 'Protein', grp: 'prot_if', p1: 34.1, p4: 39.0, astra: 19.5, best: false },
+    { model: 'DPLM-2',           task: 'M1 · Prot. IF',    domain: 'Protein', grp: 'prot_if', p1: 26.8, p4: 39.0, astra: 19.5, best: false },
+    // Protein 3D & Co-Design (M5, M6, M7, M8a, M8c) — 10 pairs
+    { model: 'RFdiffusion-Fold', task: 'M5 · Backbone',    domain: 'Protein', grp: 'prot_3d', p1: 66.0, p4: 86.0, astra: 32.0, best: true  },
+    { model: 'RFdiffusion',      task: 'M5 · Backbone',    domain: 'Protein', grp: 'prot_3d', p1:  4.0, p4: 20.0, astra: 32.0, best: false },
+    { model: 'RFdiffusion-MPNN', task: 'M6 · Loop',        domain: 'Protein', grp: 'prot_3d', p1: 41.7, p4: 56.3, astra: 37.5, best: true  },
+    { model: 'RFdiffusion-MPNN', task: 'M7 · Motif',       domain: 'Protein', grp: 'prot_3d', p1: 34.1, p4: 56.8, astra:  4.5, best: true  },
+    { model: 'BoltzGen',         task: 'M8a · Binder',     domain: 'Protein', grp: 'prot_3d', p1: 22.5, p4: 32.5, astra:  2.5, best: true  },
+    { model: 'RFdiffusion-MPNN', task: 'M8a · Binder',     domain: 'Protein', grp: 'prot_3d', p1:  0.0, p4:  2.5, astra:  2.5, best: false },
+    { model: 'BoltzGen',         task: 'M8c · VHH CDR3',   domain: 'Protein', grp: 'prot_3d', p1: 56.7, p4: 66.7, astra:  3.3, best: true  },
+    { model: 'DiffAb',           task: 'M8c · VHH CDR3',   domain: 'Protein', grp: 'prot_3d', p1:  6.7, p4: 10.0, astra:  3.3, best: false },
+    { model: 'IgGM v1.0',        task: 'M8c · VHH CDR3',   domain: 'Protein', grp: 'prot_3d', p1:  3.3, p4: 13.3, astra:  3.3, best: false },
+    { model: 'dyMEAN',           task: 'M8c · VHH CDR3',   domain: 'Protein', grp: 'prot_3d', p1:  0.0, p4:  0.0, astra:  3.3, best: false },
+    // RNA & DNA (M2, M3, M9, M10) — 7 pairs
+    { model: 'RDesign',          task: 'M2 · RNA IF',      domain: 'RNA',     grp: 'na',      p1: 12.0, p4: 14.0, astra: 14.0, best: true  },
+    { model: 'gRNAde',           task: 'M2 · RNA IF',      domain: 'RNA',     grp: 'na',      p1: 12.0, p4: 12.0, astra: 14.0, best: true  },
+    { model: 'ComplexMPNN',      task: 'M2 · RNA IF',      domain: 'RNA',     grp: 'na',      p1: 10.0, p4: 14.0, astra: 14.0, best: false },
+    { model: 'R3Design',         task: 'M2 · RNA IF',      domain: 'RNA',     grp: 'na',      p1: 10.0, p4: 12.0, astra: 14.0, best: false },
+    { model: 'ODesign',          task: 'M9 · RNA Fold',    domain: 'RNA',     grp: 'na',      p1: 40.0, p4: 55.0, astra: 55.0, best: true  },
+    { model: 'ODesign',          task: 'M10 · RNA Motif',  domain: 'RNA',     grp: 'na',      p1:  2.5, p4:  5.0, astra: 25.0, best: true  },
+    { model: 'ComplexMPNN',      task: 'M3 · DNA Site',    domain: 'DNA',     grp: 'na',      p1: 79.6, p4: 81.6, astra: 81.6, best: true  },
+    // Small Molecules (M4, M8b, M11) — 7 pairs
+    { model: 'PGMG',             task: 'M4 · Pharm.',      domain: 'SmallMol', grp: 'mol',    p1: 21.4, p4: 38.1, astra: 83.3, best: true  },
+    { model: 'DiffSBDD',         task: 'M4 · Pharm.',      domain: 'SmallMol', grp: 'mol',    p1:  2.4, p4:  2.4, astra: 83.3, best: false },
+    { model: 'DiffLinker',       task: 'M8b · Linker',     domain: 'SmallMol', grp: 'mol',    p1: 84.0, p4: 96.0, astra:100.0, best: true  },
+    { model: 'DiffSBDD',         task: 'M8b · Linker',     domain: 'SmallMol', grp: 'mol',    p1:  8.0, p4: 28.0, astra:100.0, best: false },
+    { model: 'MolPilot',         task: 'M11 · Pocket',     domain: 'SmallMol', grp: 'mol',    p1: 62.5, p4: 92.5, astra: 95.0, best: true  },
+    { model: 'DiffSBDD',         task: 'M11 · Pocket',     domain: 'SmallMol', grp: 'mol',    p1: 57.5, p4: 77.5, astra: 95.0, best: false },
+    { model: 'DrugFlow',         task: 'M11 · Pocket',     domain: 'SmallMol', grp: 'mol',    p1: 45.0, p4: 82.5, astra: 95.0, best: false }
+  ];
+  SP.forEach(function (r) { r.delta = +(r.p1 - r.astra).toFixed(1); });
+
+  var st = { filter: 'all', col: 'p1', dir: -1 };
+  var tbody = document.getElementById('sp-body');
+  var ths = document.querySelectorAll('#sp-table thead th');
+
+  function renderSp() {
+    var list = SP.filter(function (r) { return st.filter === 'all' || r.grp === st.filter; }).slice();
+    list.sort(function (a, b) {
+      var av = a[st.col], bv = b[st.col];
+      if (typeof av === 'string') return av.localeCompare(bv) * st.dir;
+      return (av - bv) * st.dir;
+    });
+    tbody.innerHTML = list.map(function (r) {
+      var badge = r.best ? '<span class="best-badge">Best</span>' : '';
+      var dStr = r.delta > 0 ? '<span class="pos">+' + r.delta.toFixed(1) + '</span>'
+               : (r.delta < 0 ? '<span class="neg">' + r.delta.toFixed(1) + '</span>' : '0.0');
+      var cls = r.best ? 'hl-spec' : '';
+      return '<tr class="' + cls + '">' +
+        '<td><span class="mcell">' + r.model + badge + '</span></td>' +
+        '<td>' + r.task + '</td>' +
+        '<td><span class="tag-trk">' + r.domain + '</span></td>' +
+        '<td><b>' + r.p1.toFixed(1) + '</b></td>' +
+        '<td>' + r.p4.toFixed(1) + '</td>' +
+        '<td>' + r.astra.toFixed(1) + '</td>' +
+        '<td>' + dStr + '</td>' +
+      '</tr>';
+    }).join('');
+    ths.forEach(function (th) {
+      var c = th.getAttribute('data-col');
+      var base = th.textContent.replace(/ [↑↓]$/, '');
+      if (c === st.col) {
+        th.classList.add('sorted');
+        th.textContent = base + (st.dir < 0 ? ' ↓' : ' ↑');
+      } else {
+        th.classList.remove('sorted');
+        th.textContent = base;
+      }
+    });
+  }
+
+  ths.forEach(function (th) {
+    th.addEventListener('click', function () {
+      var c = th.getAttribute('data-col');
+      if (st.col === c) st.dir *= -1;
+      else { st.col = c; st.dir = (c === 'model' || c === 'task' || c === 'domain') ? 1 : -1; }
+      renderSp();
+    });
+  });
+  document.querySelectorAll('#sp-filter .seg-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#sp-filter .seg-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      st.filter = btn.getAttribute('data-filter');
+      renderSp();
+    });
+  });
+  renderSp();
 })();
 </script>
 </body>
