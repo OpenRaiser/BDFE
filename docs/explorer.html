@@ -272,6 +272,72 @@ pre.raw {
 }
 .empty { padding: 26px 12px; text-align: center; color: var(--muted); font-size: 0.82rem; }
 
+/* Per-Record Comments */
+.cmt-panel {
+  border: 1px solid var(--rule); background: var(--paper);
+  padding: 13px 14px; margin-top: 14px;
+}
+.cmt-head {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding-bottom: 9px; border-bottom: 1px solid var(--rule-soft); margin-bottom: 10px;
+}
+.cmt-title { display: flex; align-items: center; gap: 7px; font-size: 0.84rem; font-weight: 700; color: var(--ink); }
+.cmt-key {
+  font-family: var(--mono); font-size: 0.72rem; color: var(--muted);
+  background: var(--tint); border: 1px solid var(--rule-soft); padding: 2px 7px;
+}
+.cmt-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+.cmt-item {
+  border: 1px solid var(--rule-soft); background: var(--tint); padding: 9px 11px;
+}
+.cmt-item.local-note { background: #fffdf7; border-color: #ead7b1; }
+.cmt-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 5px; font-size: 0.73rem; color: var(--muted);
+}
+.cmt-author { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--ink); text-decoration: none; }
+.cmt-author img { width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--rule); }
+.cmt-tag {
+  font-size: 0.67rem; font-weight: 700; padding: 1px 6px; border: 1px solid var(--rule);
+  background: var(--paper); color: var(--accent); text-transform: uppercase; letter-spacing: 0.03em;
+}
+.cmt-tag.local { color: var(--warn); border-color: #e6c78c; background: #fff8ea; }
+.cmt-tag.gh { color: var(--jade); border-color: #b7dfd1; background: var(--jade-bg); }
+.cmt-body { font-size: 0.81rem; line-height: 1.55; color: var(--body); white-space: pre-wrap; word-break: break-word; }
+.cmt-body code {
+  font-family: var(--mono); font-size: 0.75rem; background: rgba(15,23,42,.06); padding: 1px 4px;
+}
+.cmt-body a { color: var(--accent); text-decoration: underline; }
+.cmt-del {
+  border: none; background: transparent; color: var(--muted); font-size: 0.71rem; cursor: pointer; padding: 0 4px;
+}
+.cmt-del:hover { color: var(--copper); }
+
+.cmt-form { display: flex; flex-direction: column; gap: 8px; }
+.cmt-form-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.cmt-in {
+  border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+  font-family: inherit; font-size: 0.78rem; padding: 6px 9px; outline: none;
+}
+.cmt-in:focus { border-color: var(--accent); }
+.cmt-ta {
+  width: 100%; min-height: 76px; resize: vertical;
+  border: 1px solid var(--rule); background: var(--paper); color: var(--ink);
+  font-family: inherit; font-size: 0.81rem; line-height: 1.5; padding: 8px 10px; outline: none;
+}
+.cmt-ta:focus { border-color: var(--accent); }
+.cmt-actions {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.cmt-status { font-size: 0.74rem; color: var(--muted); }
+.cmt-status.ok { color: var(--jade); font-weight: 600; }
+.cmt-status.err { color: var(--copper); font-weight: 600; }
+.cmt-token-box {
+  border: 1px dashed var(--rule); background: var(--tint); padding: 8px 10px;
+  font-size: 0.74rem; color: var(--body); display: none; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.cmt-token-box.open { display: flex; }
+
 @media (max-width: 1120px) {
   .insp-grid { grid-template-columns: 1fr; }
   .dock { position: static; }
@@ -368,6 +434,7 @@ pre.raw {
         <div class="sub" id="insp-tgt-meta"></div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="h-btn" id="jump-comments-btn">Comments (<span id="head-cmt-cnt">0</span>)</button>
         <button class="h-btn" id="toggle-dock-btn">Toggle 3D Dock</button>
         <button class="h-btn accent-outline" id="jump-question-btn">Full Prompt (A0 / A1)</button>
         <button class="h-btn" id="back-matrix-btn">&larr; Back to Matrix</button>
@@ -408,6 +475,56 @@ pre.raw {
         <div id="tab-trajectory" style="display:none;"></div>
         <div id="tab-raw" style="display:none;"></div>
         <div id="tab-prompt" style="display:none;"></div>
+
+        <!-- Per-Record / Per-Target Comments Section -->
+        <section class="cmt-panel" id="comments-panel" style="display:none;">
+          <div class="cmt-head">
+            <div class="cmt-title">
+              <span>Comments &amp; Audit Notes</span>
+              <span class="st-badge" id="cmt-cnt-badge">0</span>
+              <span class="cmt-key" id="cmt-key-lbl"></span>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <div class="seg-group" id="cmt-scope-seg">
+                <button class="seg-btn active" data-scope="record" style="padding:3px 8px;font-size:0.71rem;">This Record</button>
+                <button class="seg-btn" data-scope="target" style="padding:3px 8px;font-size:0.71rem;">Target (All Models)</button>
+              </div>
+              <button class="h-btn" id="cmt-refresh-btn" style="padding:3px 8px;font-size:0.72rem;" title="Refresh comments">Refresh</button>
+              <a class="h-btn" id="cmt-gh-link" target="_blank" rel="noopener" style="padding:3px 8px;font-size:0.72rem;display:none;">GitHub Thread &nearr;</a>
+            </div>
+          </div>
+
+          <div class="cmt-list" id="cmt-list"></div>
+
+          <form class="cmt-form" id="cmt-form">
+            <div class="cmt-form-row">
+              <input class="cmt-in" id="cmt-author" type="text" placeholder="Your name / handle (optional)" style="width:190px;" maxlength="60">
+              <select class="cmt-in" id="cmt-tag">
+                <option value="General">General</option>
+                <option value="3D Geometry">3D Geometry</option>
+                <option value="Verifier / Metric">Verifier / Metric</option>
+                <option value="Trajectory">Trajectory</option>
+                <option value="Bug / Dispute">Bug / Dispute</option>
+              </select>
+              <span id="cmt-mode-hint" style="font-size:0.73rem;color:var(--muted);"></span>
+            </div>
+            <textarea class="cmt-ta" id="cmt-body" placeholder="Leave a comment, geometry observation, or audit note for this item... (Markdown supported)"></textarea>
+            <div class="cmt-actions">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                <button class="h-btn primary" type="submit" id="cmt-submit-btn">Post Comment</button>
+                <button class="h-btn" type="button" id="cmt-local-btn" style="display:none;">Save Local Note</button>
+                <button class="h-btn" type="button" id="cmt-token-toggle" style="display:none;font-size:0.72rem;">Direct Inline Post (PAT)</button>
+              </div>
+              <span class="cmt-status" id="cmt-status"></span>
+            </div>
+            <div class="cmt-token-box" id="cmt-token-box">
+              <span>GitHub PAT (<code>issues:write</code>, kept only in this tab&rsquo;s <code>sessionStorage</code>):</span>
+              <input class="cmt-in" id="cmt-gh-token" type="password" placeholder="ghp_... or github_pat_..." style="width:230px;padding:4px 7px;">
+              <button class="h-btn" type="button" id="cmt-token-save" style="padding:3px 8px;font-size:0.72rem;">Save for Session</button>
+              <button class="h-btn" type="button" id="cmt-token-clear" style="padding:3px 8px;font-size:0.72rem;">Clear</button>
+            </div>
+          </form>
+        </section>
       </div>
 
       <aside class="dock" id="struct-dock">
@@ -456,6 +573,11 @@ const S = {
   recSeq: 0,
   tab: 'overview',
   dockSrc: 'output',
+  cmtScope: 'record',
+  cmtGhIssuesCache: null,
+  cmtGhThreadCache: new Map(),
+  cmtActiveIssue: null,
+  cmtSeq: 0,
   viewer: { yaw: 0.55, pitch: 0.32, roll: 0, zoom: 1.08, drag: false, lx: 0, ly: 0, spin: false, spinRaf: null, R: null, meshes: null, data: null, pc: null }
 };
 
@@ -684,7 +806,11 @@ async function openTarget(tid, prefTrack = null, prefModel = null, preferTrajTab
       document.getElementById('canvas3d').style.display = 'none';
       document.getElementById('dock-empty').style.display = 'block';
       document.getElementById('dock-2d-wrap').style.display = 'none';
+      S.selTrack = prefTrack || null;
+      S.selModel = prefModel || null;
+      S.cmtScope = (S.selTrack && S.selModel) ? 'record' : 'target';
       syncUrl();
+      loadComments(false);
       return;
     }
     S.targetData = await api(`static/data/targets/${encodeURIComponent(tid)}.json.gz`);
@@ -802,6 +928,8 @@ async function selectRecord(tr, ml, sidx, preferTrajTab = false) {
   if (preferTrajTab && nSteps > 0) switchTab('trajectory');
   else if (S.tab === 'trajectory' && nSteps === 0) switchTab('overview');
   else switchTab(S.tab);
+
+  loadComments(false);
 }
 
 function switchTab(name) {
@@ -1127,6 +1255,377 @@ document.getElementById('copy-json-btn').onclick = () => {
 };
 document.getElementById('copy-raw-btn').onclick = () => {
   if (S.recordData) navigator.clipboard.writeText(S.recordData.raw_text || '');
+};
+
+/* ================= PER-RECORD / PER-TARGET COMMENTS ================= */
+const GH_REPO = 'OpenRaiser/BDFE';
+const LOCAL_CMT_STORAGE = 'bdfe_explorer_local_comments_v1';
+const AUTHOR_STORAGE = 'bdfe_explorer_comment_author_v1';
+const GH_TOKEN_STORAGE = 'bdfe_explorer_gh_token_v1';
+
+function getCommentKey() {
+  if (!S.targetId) return '';
+  if (S.cmtScope === 'record' && S.selTrack && S.selModel) {
+    return `${S.targetId} · ${S.selTrack} · ${S.selModel}`;
+  }
+  return S.targetId;
+}
+function getGhIssueTitle(key) {
+  return `[BDFE] ${key}`;
+}
+function getLocalCommentsMap() {
+  try { return JSON.parse(localStorage.getItem(LOCAL_CMT_STORAGE) || '{}') || {}; }
+  catch (_) { return {}; }
+}
+function saveLocalCommentsMap(mp) {
+  try { localStorage.setItem(LOCAL_CMT_STORAGE, JSON.stringify(mp)); } catch (_) {}
+}
+function getGhToken() {
+  try { return (sessionStorage.getItem(GH_TOKEN_STORAGE) || '').trim(); } catch (_) { return ''; }
+}
+function renderCommentBody(raw) {
+  // Strip hidden metadata header if present in GitHub issue body
+  let clean = String(raw || '').replace(/<!--\s*bdfe-meta[\s\S]*?-->\s*/g, '').trim();
+  let h = esc(clean);
+  h = h.replace(/`([^`\n]+)`/g, '<code>$1</code>');
+  h = h.replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
+  h = h.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
+  return h;
+}
+function fmtTime(iso) {
+  if (!iso) return '';
+  try {
+    const d = new Date(iso);
+    return isNaN(d.getTime()) ? String(iso) : d.toISOString().replace('T', ' ').slice(0, 16) + ' UTC';
+  } catch (_) { return String(iso); }
+}
+function parseTagFromBody(raw) {
+  const m = String(raw || '').match(/<!--\s*bdfe-meta[^\n]*?tag="([^"]+)"/);
+  return m ? m[1] : 'GitHub';
+}
+
+async function fetchGhIssues(force = false) {
+  if (!force && S.cmtGhIssuesCache) return S.cmtGhIssuesCache;
+  const headers = { 'Accept': 'application/vnd.github+json' };
+  const tok = getGhToken();
+  if (tok) headers['Authorization'] = `Bearer ${tok}`;
+  const r = await fetch(`https://api.github.com/repos/${GH_REPO}/issues?state=all&per_page=100`, { headers });
+  if (!r.ok) throw new Error(`GitHub API ${r.status}`);
+  const arr = await r.json();
+  S.cmtGhIssuesCache = Array.isArray(arr) ? arr.filter(x => !x.pull_request && String(x.title || '').startsWith('[BDFE]')) : [];
+  return S.cmtGhIssuesCache;
+}
+
+async function fetchGhThread(issue, force = false) {
+  const ck = `${issue.number}:${issue.comments}`;
+  if (!force && S.cmtGhThreadCache.has(ck)) return S.cmtGhThreadCache.get(ck);
+  const out = [{
+    id: `gh-issue-${issue.number}`,
+    source: 'github',
+    author: issue.user ? issue.user.login : 'github-user',
+    author_url: issue.user ? issue.user.html_url : `https://github.com/${GH_REPO}/issues/${issue.number}`,
+    avatar: (issue.user && String(issue.user.avatar_url || '').startsWith('https://')) ? issue.user.avatar_url : '',
+    tag: parseTagFromBody(issue.body),
+    body: issue.body || '',
+    created_at: issue.created_at,
+    url: issue.html_url
+  }];
+  if (issue.comments > 0) {
+    const headers = { 'Accept': 'application/vnd.github+json' };
+    const tok = getGhToken();
+    if (tok) headers['Authorization'] = `Bearer ${tok}`;
+    const r = await fetch(`https://api.github.com/repos/${GH_REPO}/issues/${issue.number}/comments?per_page=100`, { headers });
+    if (r.ok) {
+      const list = await r.json();
+      (list || []).forEach(c => {
+        out.push({
+          id: `gh-cmt-${c.id}`,
+          source: 'github',
+          author: c.user ? c.user.login : 'github-user',
+          author_url: c.user ? c.user.html_url : c.html_url,
+          avatar: (c.user && String(c.user.avatar_url || '').startsWith('https://')) ? c.user.avatar_url : '',
+          tag: parseTagFromBody(c.body),
+          body: c.body || '',
+          created_at: c.created_at,
+          url: c.html_url
+        });
+      });
+    }
+  }
+  S.cmtGhThreadCache.set(ck, out);
+  return out;
+}
+
+function updateCommentControlsUI() {
+  const recBtn = document.querySelector('#cmt-scope-seg button[data-scope="record"]');
+  const canRec = Boolean(S.selTrack && S.selModel);
+  if (recBtn) {
+    recBtn.disabled = !canRec;
+    recBtn.style.opacity = canRec ? '1' : '0.45';
+  }
+  if (!canRec && S.cmtScope === 'record') S.cmtScope = 'target';
+  document.querySelectorAll('#cmt-scope-seg button').forEach(b => b.classList.toggle('active', b.dataset.scope === S.cmtScope));
+
+  const subBtn = document.getElementById('cmt-submit-btn');
+  const locBtn = document.getElementById('cmt-local-btn');
+  const tokBtn = document.getElementById('cmt-token-toggle');
+  const hint = document.getElementById('cmt-mode-hint');
+  const authorIn = document.getElementById('cmt-author');
+
+  if (!S.isStatic) {
+    subBtn.textContent = 'Post Comment';
+    locBtn.style.display = 'none';
+    tokBtn.style.display = 'none';
+    authorIn.style.display = 'inline-block';
+    hint.textContent = 'Saved live to local server (comments.jsonl)';
+  } else {
+    const hasTok = Boolean(getGhToken());
+    subBtn.textContent = hasTok ? 'Post Inline to GitHub' : 'Post Publicly via GitHub';
+    locBtn.style.display = 'inline-flex';
+    tokBtn.style.display = 'inline-flex';
+    authorIn.style.display = hasTok ? 'none' : 'inline-block';
+    hint.textContent = hasTok
+      ? 'Direct inline GitHub Issues posting enabled (session PAT)'
+      : 'Public comments sync via OpenRaiser/BDFE GitHub Issues';
+  }
+}
+
+async function loadComments(force = false) {
+  const panel = document.getElementById('comments-panel');
+  const key = getCommentKey();
+  if (!key) { panel.style.display = 'none'; return; }
+  panel.style.display = 'block';
+  updateCommentControlsUI();
+  document.getElementById('cmt-key-lbl').textContent = key;
+
+  const seq = ++S.cmtSeq;
+  const listEl = document.getElementById('cmt-list');
+  const ghLink = document.getElementById('cmt-gh-link');
+  const statusEl = document.getElementById('cmt-status');
+  ghLink.style.display = 'none';
+  S.cmtActiveIssue = null;
+
+  let items = [];
+  if (!S.isStatic) {
+    try {
+      const r = await fetch(`/api/comments?key=${encodeURIComponent(key)}`);
+      const d = await r.json();
+      items = (d.comments || []).map(c => ({ ...c, source: 'server' }));
+    } catch (e) {
+      statusEl.textContent = 'Could not load server comments: ' + e.message;
+      statusEl.className = 'cmt-status err';
+    }
+  } else {
+    // 1. Local browser notes
+    const lmap = getLocalCommentsMap();
+    const localItems = (lmap[key] || []).map(c => ({ ...c, source: 'local' }));
+    // 2. Public GitHub Issues thread
+    let ghItems = [];
+    try {
+      const issues = await fetchGhIssues(force);
+      const wantTitle = getGhIssueTitle(key).toLowerCase();
+      const match = issues.find(x => String(x.title || '').trim().toLowerCase() === wantTitle);
+      if (match) {
+        S.cmtActiveIssue = match;
+        ghLink.href = match.html_url;
+        ghLink.style.display = 'inline-flex';
+        ghItems = await fetchGhThread(match, force);
+      }
+    } catch (e) {
+      statusEl.textContent = 'GitHub API rate-limited or offline (local notes still work).';
+      statusEl.className = 'cmt-status';
+    }
+    items = [...ghItems, ...localItems];
+  }
+
+  if (seq !== S.cmtSeq) return;
+  document.getElementById('cmt-cnt-badge').textContent = String(items.length);
+  document.getElementById('head-cmt-cnt').textContent = String(items.length);
+
+  if (!items.length) {
+    listEl.innerHTML = `<div class="empty" style="padding:14px 8px;border:1px dashed var(--rule-soft);">No comments on <b>${esc(key)}</b> yet. Be the first to leave a note or audit comment below.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = items.map(c => {
+    const isGh = c.source === 'github';
+    const isLoc = c.source === 'local';
+    const av = c.avatar ? `<img src="${esc(c.avatar)}" alt="">` : '';
+    const who = isGh
+      ? `<a class="cmt-author" href="${esc(c.author_url)}" target="_blank" rel="noopener noreferrer">${av}@${esc(c.author)}</a>`
+      : `<span class="cmt-author">${esc(c.author || 'Anonymous')}</span>`;
+    const srcBadge = isGh
+      ? `<span class="cmt-tag gh">GitHub</span>`
+      : (isLoc ? `<span class="cmt-tag local">Local Browser Note</span>` : `<span class="cmt-tag">Server</span>`);
+    const tagBadge = (c.tag && c.tag !== 'GitHub') ? `<span class="cmt-tag">${esc(c.tag)}</span>` : '';
+    const delBtn = (!isGh) ? `<button class="cmt-del" data-del-src="${c.source}" data-del-id="${esc(c.id)}" title="Delete comment">&times; Delete</button>` : '';
+    return `
+      <div class="cmt-item ${isLoc ? 'local-note' : ''}">
+        <div class="cmt-meta">
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">${who}${tagBadge}${srcBadge}</div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span>${esc(fmtTime(c.created_at))}</span>
+            ${delBtn}
+          </div>
+        </div>
+        <div class="cmt-body">${renderCommentBody(c.body)}</div>
+      </div>`;
+  }).join('');
+
+  listEl.querySelectorAll('.cmt-del').forEach(btn => {
+    btn.onclick = async () => {
+      const id = btn.dataset.delId;
+      if (btn.dataset.delSrc === 'server') {
+        await fetch(`/api/comments?id=${encodeURIComponent(id)}`, { method: 'DELETE' });
+      } else {
+        const mp = getLocalCommentsMap();
+        mp[key] = (mp[key] || []).filter(x => x.id !== id);
+        if (!mp[key].length) delete mp[key];
+        saveLocalCommentsMap(mp);
+      }
+      await loadComments(false);
+    };
+  });
+}
+
+function buildFormattedGhBody(key, tag, body) {
+  const verdict = S.recordData ? (S.recordData.passed ? 'PASS' : String(S.recordData.status || '').toUpperCase()) : 'MATRIX';
+  const permalink = window.location.href;
+  return `<!-- bdfe-meta key="${key}" tag="${tag}" -->\n${body}\n\n---\n<sub>BDFE Explorer &middot; Item: \`${key}\` &middot; Tag: **${tag}** &middot; Status: **${verdict}** &middot; [Open Record](${permalink})</sub>`;
+}
+
+function saveLocalDraft(key, author, tag, body) {
+  const mp = getLocalCommentsMap();
+  mp[key] = mp[key] || [];
+  mp[key].push({
+    id: 'loc-' + Date.now().toString(36),
+    key, author: author || 'Anonymous', tag, body,
+    created_at: new Date().toISOString()
+  });
+  saveLocalCommentsMap(mp);
+}
+
+document.getElementById('cmt-author').value = localStorage.getItem(AUTHOR_STORAGE) || '';
+document.getElementById('cmt-author').addEventListener('change', e => {
+  try { localStorage.setItem(AUTHOR_STORAGE, e.target.value.trim()); } catch (_) {}
+});
+
+document.querySelectorAll('#cmt-scope-seg button').forEach(b => {
+  b.onclick = () => {
+    if (b.disabled) return;
+    S.cmtScope = b.dataset.scope;
+    loadComments(false);
+  };
+});
+document.getElementById('cmt-refresh-btn').onclick = () => loadComments(true);
+document.getElementById('jump-comments-btn').onclick = () => {
+  const p = document.getElementById('comments-panel');
+  if (p) { p.scrollIntoView({ behavior: 'smooth', block: 'start' }); document.getElementById('cmt-body').focus(); }
+};
+document.getElementById('cmt-token-toggle').onclick = () => {
+  document.getElementById('cmt-token-box').classList.toggle('open');
+  document.getElementById('cmt-gh-token').value = getGhToken();
+};
+document.getElementById('cmt-token-save').onclick = () => {
+  const v = document.getElementById('cmt-gh-token').value.trim();
+  try { if (v) sessionStorage.setItem(GH_TOKEN_STORAGE, v); else sessionStorage.removeItem(GH_TOKEN_STORAGE); } catch (_) {}
+  document.getElementById('cmt-token-box').classList.remove('open');
+  updateCommentControlsUI();
+  const st = document.getElementById('cmt-status');
+  st.textContent = v ? 'Session token saved — comments will post inline to GitHub.' : 'Token cleared.';
+  st.className = 'cmt-status ok';
+};
+document.getElementById('cmt-token-clear').onclick = () => {
+  try { sessionStorage.removeItem(GH_TOKEN_STORAGE); } catch (_) {}
+  document.getElementById('cmt-gh-token').value = '';
+  updateCommentControlsUI();
+};
+
+document.getElementById('cmt-local-btn').onclick = async () => {
+  const key = getCommentKey();
+  const body = document.getElementById('cmt-body').value.trim();
+  const author = document.getElementById('cmt-author').value.trim() || 'Anonymous';
+  const tag = document.getElementById('cmt-tag').value;
+  const st = document.getElementById('cmt-status');
+  if (!body) { st.textContent = 'Please enter a comment first.'; st.className = 'cmt-status err'; return; }
+  saveLocalDraft(key, author, tag, body);
+  document.getElementById('cmt-body').value = '';
+  st.textContent = 'Saved as local browser note.';
+  st.className = 'cmt-status ok';
+  await loadComments(false);
+};
+
+document.getElementById('cmt-form').onsubmit = async e => {
+  e.preventDefault();
+  const key = getCommentKey();
+  const body = document.getElementById('cmt-body').value.trim();
+  const author = document.getElementById('cmt-author').value.trim() || 'Anonymous';
+  const tag = document.getElementById('cmt-tag').value;
+  const st = document.getElementById('cmt-status');
+  if (!body) { st.textContent = 'Please enter a comment first.'; st.className = 'cmt-status err'; return; }
+
+  if (!S.isStatic) {
+    try {
+      const r = await fetch('/api/comments', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ key, author, tag, body, meta: { task: S.task, target: S.targetId, track: S.selTrack, model: S.selModel } })
+      });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      document.getElementById('cmt-body').value = '';
+      st.textContent = 'Comment posted.';
+      st.className = 'cmt-status ok';
+      await loadComments(false);
+    } catch (err) {
+      st.textContent = 'Failed to post: ' + err.message;
+      st.className = 'cmt-status err';
+    }
+    return;
+  }
+
+  // Static GitHub Pages mode
+  const formatted = buildFormattedGhBody(key, tag, body);
+  const tok = getGhToken();
+  if (tok) {
+    st.textContent = 'Posting to GitHub...';
+    st.className = 'cmt-status';
+    try {
+      const headers = { 'Accept': 'application/vnd.github+json', 'Authorization': `Bearer ${tok}`, 'Content-Type': 'application/json' };
+      let r;
+      if (S.cmtActiveIssue) {
+        r = await fetch(`https://api.github.com/repos/${GH_REPO}/issues/${S.cmtActiveIssue.number}/comments`, {
+          method: 'POST', headers, body: JSON.stringify({ body: formatted })
+        });
+      } else {
+        r = await fetch(`https://api.github.com/repos/${GH_REPO}/issues`, {
+          method: 'POST', headers, body: JSON.stringify({ title: getGhIssueTitle(key), body: formatted })
+        });
+      }
+      if (!r.ok) throw new Error(`GitHub API ${r.status}`);
+      document.getElementById('cmt-body').value = '';
+      st.textContent = 'Published directly to OpenRaiser/BDFE GitHub Issues!';
+      st.className = 'cmt-status ok';
+      S.cmtGhIssuesCache = null;
+      await loadComments(true);
+    } catch (err) {
+      st.textContent = 'GitHub API error: ' + err.message;
+      st.className = 'cmt-status err';
+    }
+    return;
+  }
+
+  // Zero-setup public flow: open pre-filled GitHub Issue or existing thread
+  if (S.cmtActiveIssue) {
+    try { await navigator.clipboard.writeText(formatted); } catch (_) {}
+    window.open(`${S.cmtActiveIssue.html_url}#new_comment_field`, '_blank', 'noopener');
+    st.textContent = 'Comment copied to clipboard & GitHub thread opened — paste, submit, then click Refresh.';
+    st.className = 'cmt-status ok';
+  } else {
+    const url = `https://github.com/${GH_REPO}/issues/new?title=${encodeURIComponent(getGhIssueTitle(key))}&body=${encodeURIComponent(formatted)}`;
+    window.open(url, '_blank', 'noopener');
+    st.textContent = 'Opened pre-filled GitHub Issue — click Submit on GitHub, then click Refresh here.';
+    st.className = 'cmt-status ok';
+  }
 };
 
 init().catch(err => { document.getElementById('global-stats').textContent = 'Error: ' + err.message; });
